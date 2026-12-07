@@ -1,0 +1,133 @@
+{
+  "registered_date": "2026-12-08",
+  "recorded_utc": "2026-12-07T22:17:58.694789+00:00",
+  "grade": "DIAGNOSTIC_ONLY",
+  "status": "SYNTHETIC_PYTHON_PASS_C_UNVALIDATED",
+  "synthetic_checks": [
+    {
+      "test": "synthetic_shape_st.py",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/synthetic_shape_st.py"
+      ],
+      "returncode": 0,
+      "wall_ns": 110070560,
+      "log": "synthetic_shape_st.log",
+      "log_sha256": "e96447ab6eae99eacb2de72da5aed26f988aea6c1c28e140127b61f936fb0088",
+      "real_H33_integral": false
+    },
+    {
+      "test": "synthetic_stage.py",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/synthetic_stage.py"
+      ],
+      "returncode": 0,
+      "wall_ns": 159771038,
+      "log": "synthetic_stage.log",
+      "log_sha256": "c40eb8fcc8f7ebf55a7af201cafbf82050bf9aa10ad48337a1ff14bd39cab8e5",
+      "real_H33_integral": false
+    },
+    {
+      "test": "synthetic_schedule.py",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/synthetic_schedule.py"
+      ],
+      "returncode": 0,
+      "wall_ns": 136714414,
+      "log": "synthetic_schedule.log",
+      "log_sha256": "7d5c2860f4c9fd736ca2ebecb0c3c7b72e3d1323272c04baf519036619888ff8",
+      "real_H33_integral": false
+    },
+    {
+      "test": "smoke_e4.py",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/smoke_e4.py"
+      ],
+      "returncode": 0,
+      "wall_ns": 142934443,
+      "log": "smoke_e4.log",
+      "log_sha256": "f8fa839cd6143c1d943216745908ef07cf400d12b19fe9ad05c59c9013ab7941",
+      "real_H33_integral": false
+    }
+  ],
+  "python_AST_files": [
+    "src/bench_e4.py",
+    "src/check_e4.py",
+    "src/e4_kernel.py",
+    "src/e4_support.py",
+    "src/interval_math.py",
+    "src/run_e4.py",
+    "src/run_intervals.py",
+    "src/samples.py",
+    "src/shape_st.py",
+    "tests/smoke_e4.py",
+    "tests/synthetic_schedule.py",
+    "tests/synthetic_shape_st.py",
+    "tests/synthetic_stage.py"
+  ],
+  "shell_syntax_files": [
+    "build.sh",
+    "preflight.sh",
+    "synthetic_c.sh",
+    "synthetic_python.sh"
+  ],
+  "shell_syntax_returncode": 0,
+  "C_build": "NOT_RUN_DEPENDENCY_MISSING",
+  "C_synthetic": "NOT_RUN_DEPENDENCY_MISSING",
+  "E1": "NOT_RUN",
+  "E2": "NOT_RUN",
+  "E3": "NOT_RUN",
+  "E4": "NOT_RUN",
+  "research_PC_access": false,
+  "reference_implementation_or_values_access": false,
+  "long_computation": false,
+  "shell_syntax_checks": [
+    {
+      "file": "build.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "preflight.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "synthetic_c.sh",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "synthetic_python.sh",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "source_snapshot_sha256": {
+    "src/bench_e4.py": "c366f5592b1e398d863923274d0384609f6fdf3f4bbcc3159e393700c2d20b6f",
+    "src/check_e4.py": "a6f7df0f3ccf04ef4c144adb8f644e780993e9b2c26a550fd30fb5c53dea02f6",
+    "src/e4_kernel.py": "1195e76947f41ad11c950dc6b459404913e1f924b76d7ac177f08e53bb14c564",
+    "src/e4_support.py": "ddb46ef4706d1e069e929a780804a88975fe61431795bb637d14dee9e36fddc3",
+    "src/interval.h": "4e4fa1c749546fef94bcf2dd71be523e484c95a033a2b4b082c3165607d75434",
+    "src/interval_math.py": "7f8486fb6f4a40e2c5d49decb9d974f40a9528c9b0d9e05ddf4bed23923d8a53",
+    "src/jets.h": "c761a18def0cff3e11ba3898f6a71e6e4d6e20ae54baa97e9940e9b68e19c538",
+    "src/kernel.c": "53a9f6b151f8bbd8925b7f2264d46b6da3ec2256390095ce50fc6f7972a2c0e1",
+    "src/run_e4.py": "1278d208f46cbc6897ffeff3617c58e3f880c05e89c9fdcc2d5649d168cd4822",
+    "src/run_intervals.py": "0f599aef7103ae03498190fa7d965301551f875ec7144badb78df68e0cecdf4c",
+    "src/samples.py": "c2804e8d3badfe0d98d399c28c78d4ff8700f48420a208fced0656a88e304361",
+    "src/shape_st.py": "95bc78d9246f2de79944de9dbfe2c748a19e2637ff35e5ead866e927b1a33347",
+    "src/stage_io.c": "5c7bf3f65c6315e2fc41a63e11d1ef587a8a31df6541050e0c98db3c788903be",
+    "tests/smoke_e4.py": "a9e17a163690eebdc49b3c1a0857464c1b32a0b6f2051fd6d34a526ef09fe95d",
+    "tests/synthetic_jets.c": "888cae745dc9436a6a4687f98797313f0c140971b38db4cd0780c23a2fb1ebea",
+    "tests/synthetic_schedule.py": "9ed745c7d3d7d79986dc8323651ddb6a9784203fdc5ddcb2814b1fd31204d0a4",
+    "tests/synthetic_shape_st.py": "cdf8d3531999ff73b6417bbbea189fac7efd0eef3792a5fcca7ad227f6e2ebbf",
+    "tests/synthetic_stage.py": "ad7066b8f926d046d60572a421352ba5f918fd3fd84dfa52a7e9187c4cdf6192"
+  }
+}

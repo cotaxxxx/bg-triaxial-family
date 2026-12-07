@@ -1,0 +1,144 @@
+{
+  "scope_commit": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+  "design_ref": "6526cfd",
+  "design_audit_ref": "da750f7",
+  "e2_reference_values_accessed": false,
+  "external_implementations_accessed": false,
+  "originals": [
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/BENCH_RECEIPT.template.json",
+      "git_blob": "5ee1ee900f927abf6d7cb7bfd7afa473df5b2a9a",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/BENCH_RECEIPT.template.json"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/build.sh",
+      "git_blob": "d1d4ed65baab833159fe8e3bf46091230c257ec0",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/build.sh"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/inputs/E4_CASES.json",
+      "git_blob": "1e4a5e2e22d2cb4146ee740551ab2784925d8a39",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/inputs/E4_CASES.json"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/inputs/samples_v60.json",
+      "git_blob": "74c6e9ee30bb8dc63d363878d3f685e1589420cc",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/inputs/samples_v60.json"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/bench_e4.py",
+      "git_blob": "e2de44e0a31b0236d9bb9bedee7de04c5c570f99",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/bench_e4.py"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/check_e4.py",
+      "git_blob": "4bc13311ddc094773e475c27af93eba9c814e298",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/check_e4.py"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/e4_kernel.py",
+      "git_blob": "cd21c7ba96c4b38ac23f359ecbadf7dd2880eaff",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/e4_kernel.py"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/e4_support.py",
+      "git_blob": "a60d7351864ff0abeff925d341a71ffe9c36e2d0",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/e4_support.py"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/interval.h",
+      "git_blob": "988d94c67cfb72b8c47bbb1acab048d197364930",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/interval.h"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/jets.h",
+      "git_blob": "5d0d66b3bc77bf9cbd723439d7ba1be8a87a003c",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/jets.h"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/kernel.c",
+      "git_blob": "056fde6738a826dcd2533560a2fb819527f18215",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/kernel.c"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/run_e4.py",
+      "git_blob": "c505c28ea44de0981529a702c3003d51524cceb5",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/run_e4.py"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/run_intervals.py",
+      "git_blob": "02f9adc814dfad64e022e9f953632891b1c4179e",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/run_intervals.py"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/samples.py",
+      "git_blob": "26c18b9e45614fe8333a4b166d236bd7d40f0a18",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/samples.py"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/stage_io.c",
+      "git_blob": "8239ede9aa12e4fa3071893dcc2a1ff6d773bddc",
+      "materialized_path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/E4_BUNDLE_20261125/E4_PC_BUNDLE/src/stage_io.c"
+    }
+  ],
+  "fixed_documents": [
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/PLAN_TESTS_EQUATOR.md",
+      "git_blob": "0faca1878527823481552ac9f8fa828b25c31464",
+      "copy": "baseline/PLAN_TESTS_EQUATOR.md"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/DERIVATION.md",
+      "git_blob": "e001bb7e5b83c82c73e2230cf9d29c4adc6fe13c",
+      "copy": "baseline/DERIVATION.md"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/astra/2026-11-22/PRODUCTION_KERNEL_I_II/equator/BUILD_EQUATOR.md",
+      "git_blob": "8efa126e2223a9e9680d7bc4f350dc26507d1895",
+      "copy": "baseline/BUILD_EQUATOR.md"
+    },
+    {
+      "ref": "6526cfd",
+      "path": "evidence/astra/2026-11-26/EQUATOR_SHAPE_ST_DESIGN/DESIGN_SHAPE_ST.md",
+      "git_blob": "3be9509c02b4e4215fed9557da461ef682eb4af8",
+      "copy": "baseline/DESIGN_SHAPE_ST.md"
+    },
+    {
+      "ref": "ededccd1fdffe66c92aaf1215278e0e27822d26b",
+      "path": "evidence/chat/2026-12-08/ASTRA_SCOPE_SHAPE_ST_IMPLEMENTATION_20261208.md",
+      "git_blob": "d6394f12a396cedd8c60a7aafbdd7c97624445f3",
+      "copy": "baseline/SCOPE_APPROVAL.md"
+    },
+    {
+      "ref": "da750f7",
+      "path": "evidence/chat/2026-11-26/CHAT_AUDIT_SHAPE_ST_DESIGN_6526cfd.md",
+      "git_blob": "7c8b6fc3824ee49911fc558c637c01cfd8a54596",
+      "copy": "baseline/DESIGN_AUDIT.md"
+    }
+  ],
+  "e3_geometry": {
+    "ref": "c157cc661dab02ddd2b8936868f9ecad74a9e25f",
+    "path": "evidence/chat/2026-11-22/E3_INPUT_EQUATOR/E3_BOXES_PUBLIC.jsonl",
+    "git_blob": "763412ac957e92039a1c4b6f3e6d5afc00d747fa",
+    "copy": "inputs/E3_BOXES_PUBLIC.jsonl",
+    "sha256": "183bc5412593c223e5b799a8f08b6aec24077e2bbd5860bb02843c2353b04a80"
+  }
+}

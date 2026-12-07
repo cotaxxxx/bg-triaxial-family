@@ -1,0 +1,4 @@
+PASS exact extrema: constant, bilinear, convex, concave, singular, flat, saddle
+PASS signed curvature, zero crossing, zero-width directions, exact outward conversion
+PASS 15-integral plan and artificial polynomial assembly; partial rows retained
+SYNTHETIC_ONLY: no H33 angular integral and no E1-E4 execution

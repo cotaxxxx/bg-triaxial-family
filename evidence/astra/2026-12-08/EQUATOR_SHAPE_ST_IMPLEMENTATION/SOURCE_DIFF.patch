@@ -1,0 +1,2468 @@
+--- baseline/build.sh
++++ shape_st/build.sh
+@@ -1,8 +1,7 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ cd "$(dirname "$0")"
+-sha256sum -c MANIFEST.sha256
+-python3 -B src/run_e4.py --check-inputs >/dev/null
++bash preflight.sh
+ 
+ if ! packages=$(dpkg-query -W -f='${binary:Package}\t${db:Status-Status}\t${Version}\n' libmpfr-dev libgmp-dev); then
+   printf '%s\n' "$packages"
+--- baseline/src/check_e4.py
++++ shape_st/src/check_e4.py
+@@ -7,7 +7,7 @@
+ 
+ from e4_kernel import read_interval
+ from e4_support import (
+-    MAX_DEPTH, STAGES, box_json, fixed_cases, norm_bounds_squared, read_box, read_json,
++    MAX_DEPTH, STAGES, box_json, box_volume, fixed_cases, norm_bounds_squared, read_box, read_json,
+     read_jsonl, sha256, split_axis, split_box, verify_manifest,
+ )
+ 
+@@ -69,12 +69,35 @@
+         raise ValueError("completion flag disagrees with the status")
+     if summary["complete"] and (pending or not leaves):
+         raise ValueError("a completed case has pending geometry or no positive leaves")
++    covered_volume = sum((box_volume(read_box(row["box"])) for row in leaves), Fraction(0))
++    pending_volume = sum((box_volume(read_box(row["box"])) for row in pending), Fraction(0))
++    if (summary["positive_lower_bound_boxes"] != len(leaves)
++            or summary["covered_volume"] != str(covered_volume)
++            or summary["pending_volume"] != str(pending_volume)
++            or summary["root_volume"] != str(box_volume(root))):
++        raise ValueError("exact volume/positive-box accounting differs")
++    if norm_bounds_squared(root)[1] < 1 and covered_volume + pending_volume != box_volume(root):
++        raise ValueError("covered and pending volume do not partition the interior root")
+ 
+     measurements = read_jsonl(case_directory / "r2.jsonl")
+     complete = [row for row in measurements if row["evaluation"] == "COMPLETE"]
+     partial = [row for row in measurements if row["evaluation"] == "MISSING_PARTIAL"]
+     if len(complete) + len(partial) != len(measurements):
+         raise ValueError("unexpected stage measurement state")
++    for row in measurements:
++        timing = row["timing"]
++        if (row["wall_ns"] != timing["wall_ns"] or timing["wall_ns"] < 0
++                or timing["unfinished_work_missing"] != (row["evaluation"] == "MISSING_PARTIAL")
++                or Fraction(timing["equivalent_seconds"]) < 0):
++            raise ValueError("invalid measured-stage timing")
++        if row.get("decision") == "NONPOSITIVE":
++            witness = row.get("nonpositive_witness")
++            decision_interval = row["interval"] if witness is None else witness["interval"]
++            if read_interval(decision_interval)[1] > 0:
++                raise ValueError("NONPOSITIVE row has no nonpositive enclosure witness")
++        if row["evaluation"] == "MISSING_PARTIAL" and (
++                row["interval"] is not None or "shape_st" not in row):
++            raise ValueError("partial row dropped its missing enclosure/shape record")
+     if (len(complete), len(partial), len(leaves), len(pending)) != (
+             summary["evaluations"], summary["partial_evaluations"], summary["leaves"],
+             summary["pending_boxes"]):
+@@ -90,7 +113,8 @@
+         if record["interval"] != leaf["interval"] or record["box"] != leaf["box"]:
+             raise ValueError("leaf measurement does not match the partition")
+     return {"id": expected["id"], "status": summary["status"],
+-            "leaves": len(leaves), "pending": len(pending)}
++            "leaves": len(leaves), "pending": len(pending),
++            "covered_volume": str(covered_volume), "pending_volume": str(pending_volume)}
+ 
+ 
+ def main():
+--- baseline/src/e4_kernel.py
++++ shape_st/src/e4_kernel.py
+@@ -9,8 +9,8 @@
+ from fractions import Fraction as F
+ 
+ from e4_support import AXES, STAGES, box_json, norm_bounds_squared
+-from run_intervals import add, arr, encode, intersect, ivjson, mul, ri, rounded, unpack
+-from samples import deg, middle
++from interval_math import arr, encode, intersect, ivjson, rounded, unpack
++from shape_st import assemble_interior, interior_jobs, partial_diagnostics
+ 
+ 
+ class EvaluationStopped(Exception):
+@@ -45,7 +45,11 @@
+         self.stage = 0
+         self.waiting = False
+         self.previous_calls = 0
++        self.previous_cpu_ns = 0
++        self.previous_integrand_wall_ns = 0
++        self.previous_integrand_cpu_ns = 0
+         self.buffer = b""
++        self.last_raw_line = None
+         self.errors = tempfile.TemporaryFile()
+         read_fd, self.permit = os.pipe()
+         try:
+@@ -69,6 +73,7 @@
+         return EvaluationStopped(state, f"kernel rc={self.process.poll()}: {message}")
+ 
+     def advance(self, panels, clock):
++        started_ns = time.monotonic_ns()
+         clock.poll()
+         if panels != STAGES[self.stage]:
+             raise ValueError("integral advanced out of order")
+@@ -84,6 +89,7 @@
+                     raise self.failure()
+                 self.buffer += data
+         line, self.buffer = self.buffer.split(b"\n", 1)
++        self.last_raw_line = line.decode("utf-8", errors="replace")
+         if self.buffer:
+             raise EvaluationStopped("PARTIAL", "kernel emitted an unrequested stage")
+         clock.poll()
+@@ -101,6 +107,7 @@
+                     continue
+             if self.process.returncode or os.read(fd, 1):
+                 raise self.failure()
++        record["new_wall_ns"] = time.monotonic_ns() - started_ns
+         return record
+ 
+     def validate(self, raw, panels):
+@@ -128,11 +135,27 @@
+         if contact:
+             for key in ("cap", "rho", "eta", "delta"):
+                 read_interval(raw[key])
++        for key in ("integrand_calls", "integrand_wall_ns", "integrand_cpu_ns", "process_cpu_ns"):
++            if type(raw.get(key)) is not int or raw[key] < 0:
++                raise ValueError("missing or invalid kernel timing/counter field: " + key)
++        if raw["integrand_calls"] != 7 * raw["panel_calls"]:
++            raise ValueError("integrand call count differs from registered panel formula")
++        cpu_ns = raw["process_cpu_ns"] - self.previous_cpu_ns
++        integrand_wall_ns = raw["integrand_wall_ns"] - self.previous_integrand_wall_ns
++        integrand_cpu_ns = raw["integrand_cpu_ns"] - self.previous_integrand_cpu_ns
++        if min(cpu_ns, integrand_wall_ns, integrand_cpu_ns) < 0:
++            raise ValueError("nonmonotone kernel timer")
++        self.previous_cpu_ns = raw["process_cpu_ns"]
++        self.previous_integrand_wall_ns = raw["integrand_wall_ns"]
++        self.previous_integrand_cpu_ns = raw["integrand_cpu_ns"]
+         calls = raw["panel_calls"] - self.previous_calls
+         self.previous_calls = raw["panel_calls"]
+         return dict(raw, args=self.args, width=width(interval), natural_only_cells=False,
+                     new_panel_calls=calls, new_gauss_nodes=4 * calls,
+-                    new_integrand_calls=7 * calls)
++                    new_integrand_calls=7 * calls, new_cpu_ns=cpu_ns,
++                    new_integrand_wall_ns=integrand_wall_ns,
++                    new_integrand_cpu_ns=integrand_cpu_ns,
++                    mean_integrand_wall_ns_exact=str(F(integrand_wall_ns, 7 * calls)))
+ 
+     def close(self):
+         os.close(self.permit)
+@@ -178,24 +201,34 @@
+         self.processes = {}
+         self.records = {}
+         self.active = None
+-        self.add_job("D", box, 2, mode=2 if self.contact else 0)
+-        if not self.contact:
+-            self.add_job("I0", tuple(deg(middle(p)) for p in box), 2)
+-            self.add_job("base", box[:4] + (deg(0),), 2)
+-            if box[4][1]:
+-                tube = box[:4] + ((F(0), box[4][1]),)
+-                if norm_bounds_squared(tube)[1] >= 1:
+-                    raise EvaluationStopped("PARTIAL", "even-formula tube meets the boundary")
+-                self.add_job("Haa", tube, 4)
+-            for i, name in enumerate(AXES):
+-                if box[i][0] < box[i][1]:
+-                    if i < 4:
+-                        self.add_job("I_" + name, box, 2, i)
+-                    else:
+-                        self.add_job("I_a", box, 3)
+-
+-    def add_job(self, key, box, order, axis=-1, mode=0):
+-        self.jobs[key] = tuple([str(mode), str(order), str(axis), *arr(box)])
++        self.old_previous = None
++        if self.contact:
++            self.jobs["D"] = tuple(["2", "2", "-1", *arr(box)])
++        else:
++            self.jobs = interior_jobs(box)
++
++    def telemetry_partial(self):
++        def available(name):
++            try:
++                return self.value(name)
++            except (KeyError, TypeError):
++                return None
++        diagnostic = partial_diagnostics(self.box, available)
++        if self.contact:
++            diagnostic["status"] = "NOT_APPLICABLE_CONTACT"
++            diagnostic["reason"] = "legacy contact route; equation (9) not used"
++        diagnostic["interrupted_raw"] = None
++        if self.active is not None and self.jobs[self.active] in self.processes:
++            integral = self.processes[self.jobs[self.active]]
++            integral.errors.seek(0)
++            diagnostic["interrupted_raw"] = {
++                "name": self.active, "args": list(self.jobs[self.active]),
++                "last_stdout_line": integral.last_raw_line,
++                "completed_stage_count": integral.stage,
++                "stdout_partial": integral.buffer.decode("utf-8", errors="replace"),
++                "stderr": integral.errors.read().decode("utf-8", errors="replace"),
++            }
++        return diagnostic
+ 
+     def advance(self, panels, previous, clock):
+         self.records = {}
+@@ -213,54 +246,27 @@
+             self.records[name] = self.processes[spec].advance(panels, clock)
+             aliases[spec] = name
+         self.active = None
+-
+-        direct = self.value("D")
+-        if self.contact:
+-            raw = {"direct": direct}
+-            r2 = {
+-                "status": "NOT_APPLICABLE", "axis_order": AXES,
+-                "parameter_widths": ["NOT_APPLICABLE"] * 5,
+-                "angle_width": "NOT_APPLICABLE", "outside": self.records["D"]["outer"],
+-                "outside_width": width(read_interval(self.records["D"]["outer"])),
+-                "cap": self.records["D"]["cap"],
+-            }
+-        else:
+-            center = self.value("I0")
+-            terms = []
+-            for axis, (lo, hi) in zip(AXES, self.box):
+-                term = (F(0), F(0))
+-                if lo < hi:
+-                    mid = (lo + hi) / 2
+-                    term = mul(ri(lo - mid, hi - mid), self.value("I_" + axis))
+-                    center = add(center, term)
+-                terms.append(term)
+-            alo, ahi = self.box[4]
+-            correction = (F(0), F(0))
+-            if ahi:
+-                correction = mul(ri(alo ** 2 / 2, ahi ** 2 / 2), self.value("Haa"))
+-            raw = {"direct": direct, "center": center, "even": add(self.value("base"), correction)}
+-            r2 = {
+-                "status": "MEASURED", "axis_order": AXES,
+-                "parameter_widths": [width(iv) for iv in terms],
+-                "parameter_terms": [ivjson(iv) for iv in terms],
+-                "angle_width": width(self.value("I0")),
+-                "center_width_before_intersection": width(center),
+-                "omitted_zero_width_axes": [a for a in AXES if "I_" + a not in self.jobs],
+-            }
+-        components = {name: ivjson(iv) for name, iv in raw.items()}
+         try:
+-            within_stage = intersect(*raw.values())
+-            result = intersect(previous, within_stage) if previous is not None else within_stage
++            if self.contact:
++                direct = self.value("D")
++                result = direct if previous is None else intersect(previous, direct)
++                data = {
++                    "R2": {"status": "NOT_APPLICABLE", "axis_order": AXES,
++                           "parameter_widths": ["NOT_APPLICABLE"] * 5,
++                           "angle_width": "NOT_APPLICABLE", "outside": self.records["D"]["outer"],
++                           "outside_width": width(read_interval(self.records["D"]["outer"])),
++                           "cap": self.records["D"]["cap"], "intersection_width": width(result)},
++                    "shape_st": self.telemetry_partial(),
++                    "components": {"direct": ivjson(direct)},
++                    "stage_interval": ivjson(direct), "interval": ivjson(result),
++                }
++            else:
++                result, data = assemble_interior(self.box, self.value, previous, self.old_previous)
++                self.old_previous = unpack(data["shape_st"]["old_cumulative_interval"])
+         except RuntimeError as exc:
+-            prior = None if previous is None else ivjson(previous)
+-            raise EvaluationStopped("INCONSISTENT", f"{exc}; {components=}; {prior=}") from exc
++            raise EvaluationStopped("INCONSISTENT", str(exc)) from exc
+         clock.poll()
+-        r2["intersection_width"] = width(result)
+-        return result, {
+-            "box": box_json(self.box), "contact": self.contact, "R2": r2,
+-            "components": components, "stage_interval": ivjson(within_stage),
+-            "interval": ivjson(result), "integrals": self.records,
+-        }
++        return result, dict(data, box=box_json(self.box), contact=self.contact, integrals=self.records)
+ 
+     def value(self, name):
+         entry = self.records[name]
+--- baseline/src/e4_support.py
++++ shape_st/src/e4_support.py
+@@ -3,6 +3,7 @@
+ import hashlib
+ import json
+ import os
++import re
+ from datetime import datetime, timezone
+ from fractions import Fraction
+ from pathlib import Path
+@@ -10,12 +11,16 @@
+ from samples import tile
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+-SOURCE_COMMIT = "66afe3ad4c0d76442370df49174077f601733c6c"
+-E1_E3_AUDIT = "1b7c758bcf529dab5867467d16987b60d5ba6558"
++SOURCE_COMMIT = "ededccd1fdffe66c92aaf1215278e0e27822d26b"
++DESIGN_REF = "6526cfd"
++RETIRED_E1_E3_AUDIT = "1b7c758bcf529dab5867467d16987b60d5ba6558"
+ V60_SAMPLE_COMMIT = "c25ba7bc2b044356896e948f6201f8ade77eb06d"
+ V60_SAMPLE_SHA = "6cd544a58266c61cd9e080bd151622724efcb1d2ef860c03de042568f77a372b"
+-PLAN_SHA = "7f628c6e83ae68c8067dcd57d70f64ba2e0b7293035ca301c209d50f153a705d"
+-KERNEL_SOURCE_SHA = "6cae72fdd9c1a30e4a759a49b3814d098941fa80056fd40001e6c24220d6fed3"
++BASELINE_PLAN_SHA = "7f628c6e83ae68c8067dcd57d70f64ba2e0b7293035ca301c209d50f153a705d"
++LOCKED_FILES = frozenset({
++    "baseline/PLAN_TESTS_EQUATOR.md", "PLAN_TESTS_SHAPE_ST.md", "src/kernel.c",
++    "src/jets.h", "src/interval.h", "inputs/E4_CASES.json", "inputs/samples_v60.json",
++})
+ MAX_DEPTH = 40
+ STAGES = (128, 512, 2048)
+ AXES = ("s", "t", "q1", "q2", "a")
+@@ -75,6 +80,16 @@
+     return [[str(lo), str(hi)] for lo, hi in box]
+ 
+ 
++def box_volume(box):
++    """Lebesgue volume in the five stored coordinates, as an exact rational."""
++    volume = Fraction(1)
++    for lo, hi in box:
++        if lo > hi:
++            raise ValueError("reversed box in volume")
++        volume *= hi - lo
++    return volume
++
++
+ def norm_bounds_squared(box):
+     # Only for the nonnegative reference octant used by the equator plan.
+     return tuple(sum(pair[side] ** 2 for pair in box[2:]) for side in (0, 1))
+@@ -111,11 +126,26 @@
+     cases = source_cases(directory)
+     if read_json(directory / "inputs/E4_CASES.json") != cases:
+         raise ValueError("E4 roots differ from the eight V60 samples in plan order")
+-    if sha256(directory / "PLAN_TESTS_EQUATOR.md") != PLAN_SHA:
++    if sha256(directory / "baseline/PLAN_TESTS_EQUATOR.md") != BASELINE_PLAN_SHA:
+         raise ValueError("frozen plan checksum differs")
+-    if sha256(directory / "src/kernel.c") != KERNEL_SOURCE_SHA:
+-        raise ValueError("frozen kernel source checksum differs")
++    source_lock(directory)
+     return cases
++
++
++def source_lock(directory=ROOT):
++    """Check the new source snapshot; no old kernel/audit can satisfy this gate."""
++    lock = read_json(directory / "SOURCE_LOCK.json")
++    files = lock["files"]
++    if (lock["scope_commit"] != SOURCE_COMMIT or lock["design_ref"] != DESIGN_REF
++            or not isinstance(files, dict) or not LOCKED_FILES <= files.keys()):
++        raise ValueError("source lock omits the approved scope or required files")
++    for name, digest in files.items():
++        path = Path(name)
++        if (path.is_absolute() or ".." in path.parts
++                or not re.fullmatch("[0-9a-f]{64}", digest)
++                or sha256(directory / path) != digest):
++            raise ValueError(f"source lock checksum/path differs: {name}")
++    return lock
+ 
+ 
+ def split_box(box, axis):
+--- baseline/src/interval_math.py
++++ shape_st/src/interval_math.py
+@@ -0,0 +1,31 @@
++"""Unchanged 128-bit outward rational arithmetic from the registered runner."""
++import hashlib, json, os, tempfile
++from fractions import Fraction as F
++
++def rounded(x,up):
++    if not x:return F(0)
++    e=x.numerator.bit_length()-x.denominator.bit_length()
++    if abs(x)<F(2)**e:e-=1
++    unit=F(2)**(e-127); a=x/unit
++    return (-(-a.numerator//a.denominator) if up else a.numerator//a.denominator)*unit
++def ri(a,b):return (rounded(a,False),rounded(b,True))
++def add(A,B):return ri(A[0]+B[0],A[1]+B[1])
++def mul(A,B):
++    a=[x*y for x in A for y in B];return ri(min(a),max(a))
++def intersect(*iv):
++    a,b=max(q[0] for q in iv),min(q[1] for q in iv)
++    if a>b:raise RuntimeError(f'INCONSISTENT: {a} > {b}')
++    return a,b
++def encode(x):
++    if not x:return ['0',0]
++    n=x.numerator;ex=1-x.denominator.bit_length()
++    while n%2==0:n//=2;ex+=1
++    return [str(n),ex]
++def ivjson(iv):return [encode(x) for x in iv]
++def unpack(ab):return tuple(F(int(n))*F(2)**e for n,e in ab)
++def idigest(obj):return hashlib.sha256(json.dumps(obj,separators=(',',':')).encode()).hexdigest()
++def atomic(path,s):
++    with tempfile.NamedTemporaryFile(mode='w',dir=path.parent,prefix=path.name+'.',delete=False) as tmp:
++        tmp.write(s);name=tmp.name
++    os.replace(name,path)
++def arr(b):return [str(v) for ab in b for v in ab]
+--- baseline/src/jets.h
++++ shape_st/src/jets.h
+@@ -97,3 +97,36 @@
+  for(int j=ndeg-1;j>=0;j--)result=jplus(jmul(result,delta),constant(d[j]));
+  return result;
+ }
++
++/* Taylor jet of F^(derivative)(g), F=acos^2, using the same positive
++ * coefficient series and n>=97 tail as fun().  The coefficient multiplying
++ * delta^j is F^(derivative+j)(g0)/j!, hence the factorial ratio below.
++ * Only the constant argument is intersected with the geometric range.
++ * Existing fun() is deliberately unchanged for the original code paths. */
++static J fun_derivative(J g,int derivative){
++ if(derivative==0)return fun(g);
++ int ndeg=na+np+nv;
++ assert(derivative>=1&&derivative<=2&&derivative+ndeg<=8);
++ I y=minus(one,meet(g.c[0],(I){iz.lo,one.hi})),d[9];
++ for(int j=0;j<=ndeg;j++){
++  int k=derivative+j;
++  Num l=coeff[k][96].lo;
++  Num h=rn_add(coeff[k][96].hi,rn_mul(rn_mul(coeff[k][97].hi,num(5),UP),rn_mul(y.hi,dyadic(.5).hi,UP),UP),UP);
++  for(int n=95;n>=k;n--){
++   l=rn_add(coeff[k][n].lo,rn_mul(y.lo,l,DOWN),DOWN);
++   h=rn_add(coeff[k][n].hi,rn_mul(y.hi,h,UP),UP);
++  }
++  d[j]=times((I){l,h},quotient(fact[k],fact[j]));
++  if(k%2)d[j]=neg(d[j]);
++ }
++ J delta=g;delta.mask&=~UINT64_C(1);
++ J result=constant(d[ndeg]);
++ for(int j=ndeg-1;j>=0;j--)result=jplus(jmul(result,delta),constant(d[j]));
++ return result;
++}
++
++/* Proven pointwise range restrictions never clip derivative coefficients. */
++static J jconstant_bound(J x,I bound){
++ x.c[0]=meet(x.c[0],bound);
++ return x;
++}
+--- baseline/src/kernel.c
++++ shape_st/src/kernel.c
+@@ -1,5 +1,6 @@
+ /* Independent equator quadrature, pre-registered angular revision at fixed precision. */
+ #include "jets.h"
++#include <inttypes.h>
+ #include <time.h>
+ typedef struct {
+  I p[5], gap,bmin,frame[3][3],rho,delta,eta,cap;
+@@ -38,8 +39,57 @@
+  if(np&&i==pdir)entry(&j,ix(0,1,0),one);
+  return j;
+ }
+-static I integrand(Problem *p,I u,I v,int angular){
+- axis=angular;pdir=p->which;layout(p->order,pdir>=0,angular>=0?4:0);
++
++/* Design 6526cfd, (6): group the nine nonnegative terms by the exponent
++ * -2,0,+2 of the selected shape variable.  This routine does not
++ * differentiate s or t in the jet algebra: the shape derivatives are the
++ * exact analytic identities (7)-(8).  a and the selected angle remain jets. */
++static void shape_groups(J xsq[3],J ysq[3],J S,J T,int direction,J group[3]){
++ assert(direction==0||direction==1);
++ J sp=jsq(S),sm=invroot(sp,0),tp=jsq(T),tm=invroot(tp,0);
++ for(int g=0;g<3;g++)group[g]=constant(iz);
++ for(int i=0;i<3;i++)for(int j=0;j<3;j++){
++  int alpha=(i>=1)-(j>=1),beta=(i==2)-(j==2);
++  J term=jmul(xsq[i],ysq[j]);
++  if(alpha)term=jmul(term,alpha>0?sp:sm);
++  if(beta)term=jmul(term,beta>0?tp:tm);
++  int exponent=direction==0?alpha:beta;
++  group[exponent+1]=jplus(group[exponent+1],term);
++ }
++}
++typedef struct {J P,A,B,T;} ShapeRatios;
++static ShapeRatios shape_ratios(J group[3],I p_lower){
++ ShapeRatios r;
++ r.P=jplus(jplus(group[0],group[1]),group[2]);
++ r.P=jconstant_bound(r.P,(I){p_lower.lo,r.P.c[0].hi});
++ r.A=jdiv(jscale(jsub(group[2],group[0]),integer(2)),r.P);
++ r.B=jdiv(jplus(jscale(group[2],integer(2)),jscale(group[0],integer(6))),r.P);
++ r.A=jconstant_bound(r.A,(I){num(-2),num(2)});
++ r.B=jconstant_bound(r.B,(I){num(0),num(6)});
++ r.T=jsub(jscale(jsq(r.A),dyadic(.75)),jscale(r.B,dyadic(.5)));
++ r.T=jconstant_bound(r.T,(I){quotient(integer(-25),integer(12)).lo,num(2)});
++ return r;
++}
++static J shape_formula(J jac,J k,J sigma,ShapeRatios r){
++ J gamma=jdiv(k,invroot(r.P,1));
++ gamma=jconstant_bound(gamma,(I){iz.lo,one.hi});
++ J first=jscale(jmul(jmul(jsq(gamma),fun_derivative(gamma,2)),jsq(r.A)),dyadic(.25));
++ J second=jmul(jmul(gamma,fun_derivative(gamma,1)),r.T);
++ return jmul(jdiv(jmul(jac,k),jsq(sigma)),jplus(first,second));
++}
++static J shape_second(Problem *p,J x[3],J vertical,J X,J Y,J S,J T,J jac,J k){
++ int direction=p->which-5;
++ J xsq[3]={jsq(jsub(x[0],X)),jsq(jsub(x[1],Y)),jsq(vertical)};
++ J ysq[3]={jsq(x[0]),jsq(x[1]),jsq(x[2])},groups[3];
++ shape_groups(xsq,ysq,S,T,direction,groups);
++ I lower=times(square(pt(p->gap.lo)),square(pt(p->bmin.lo)));
++ ShapeRatios r=shape_ratios(groups,lower);
++ J sigma=direction==0?S:T;
++ return shape_formula(jac,k,sigma,r);
++}
++static I integrand_value(Problem *p,I u,I v,int angular){
++ int curvature=p->which==5||p->which==6;
++ axis=angular;pdir=curvature?-1:p->which;layout(p->order,pdir>=0,angular>=0?4:0);
+  J S=with_derivative(p->p[0],0),T=with_derivative(p->p[1],1),L=jmul(S,T);
+  J X=with_derivative(p->p[2],2),Y=with_derivative(p->p[3],3),a=with_derivative(p->p[4],4),U=constant(one);
+  J su=angle(u,0,angular==0),cu=angle(u,1,angular==0),sv=angle(v,0,angular==1),cv=angle(v,1,angular==1),x[3],jac,vertical;
+@@ -53,6 +103,13 @@
+   jac=su;vertical=jsub(x[2],a);
+  }
+  J k=jsub(U,jplus(jplus(jmul(X,x[0]),jmul(Y,x[1])),jmul(a,x[2])));
++ if(curvature){
++  /* The CLI rejects contact and non-H requests before any computation. */
++  assert(p->contact==0&&p->order==2&&np==0);
++  J value=shape_second(p,x,vertical,X,Y,S,T,jac,k);
++  I coef=at(&value,ix(na,0,nv));
++  return times(times(times(coef,fact[na]),fact[nv]),times(pii,dyadic(.25)));
++ }
+  J d2=jplus(jplus(jsq(jsub(x[0],X)),jsq(jmul(S,jsub(x[1],Y)))),jsq(jmul(L,vertical)));
+  d2.c[0].lo=max2(d2.c[0].lo,square(pt(p->gap.lo)).lo);
+  J b2=jplus(jplus(jsq(x[0]),jsq(jdiv(x[1],S))),jsq(jdiv(x[2],L)));
+@@ -63,6 +120,28 @@
+  // u and v are angles in units of pi. Two Jacobian factors of pi
+  // combine with 1/(4*pi), and jets are factorial-normalized.
+  return times(times(times(coef,fact[na]),fact[nv]),times(pii,dyadic(.25)));
++}
++
++/* Instrumentation only: no timer or counter enters a quadrature decision. */
++static uint64_t integrand_calls,integrand_wall_ns,integrand_cpu_ns;
++static struct timespec process_started;
++static void read_clock(clockid_t id,struct timespec *stamp){
++ if(clock_gettime(id,stamp)){perror("clock_gettime");exit(4);}
++}
++static uint64_t elapsed_ns(struct timespec start,struct timespec stop){
++ int64_t seconds=(int64_t)stop.tv_sec-(int64_t)start.tv_sec;
++ int64_t nanos=seconds*INT64_C(1000000000)+(int64_t)stop.tv_nsec-(int64_t)start.tv_nsec;
++ if(nanos<0){fputs("nonmonotonic measurement clock\n",stderr);exit(4);}
++ return (uint64_t)nanos;
++}
++static I integrand(Problem *p,I u,I v,int angular){
++ struct timespec ws,cs,we,ce;
++ read_clock(CLOCK_MONOTONIC,&ws);read_clock(CLOCK_PROCESS_CPUTIME_ID,&cs);
++ I result=integrand_value(p,u,v,angular);
++ read_clock(CLOCK_PROCESS_CPUTIME_ID,&ce);read_clock(CLOCK_MONOTONIC,&we);
++ integrand_calls++;
++ integrand_wall_ns+=elapsed_ns(ws,we);integrand_cpu_ns+=elapsed_ns(cs,ce);
++ return result;
+ }
+ typedef struct {double x0,x1,y0,y1;int root;uint64_t path;int depth;I sum,legacy;Num wid, legacy_radius, micro_radius; int nx;} Cell;
+ static I span(double x,double y){return (I){dyadic(x).lo,dyadic(y).hi};}
+@@ -159,6 +238,9 @@
+    printf("{\"panels\":%d,\"outer\":",q);printi(sum);
+    printf(",\"legacy_outer\":");printi(legacy_sum);
+    printf(",\"panel_calls\":%lu,\"grids\":{\"contact\":%d,\"1x4\":%d,\"2x2\":%d,\"4x1\":%d}",panel_calls,grids[0],grids[1],grids[2],grids[4]);
++   printf(",\"integrand_calls\":%" PRIu64 ",\"integrand_wall_ns\":%" PRIu64 ",\"integrand_cpu_ns\":%" PRIu64,integrand_calls,integrand_wall_ns,integrand_cpu_ns);
++   struct timespec process_now;read_clock(CLOCK_PROCESS_CPUTIME_ID,&process_now);
++   printf(",\"process_cpu_ns\":%" PRIu64,elapsed_ns(process_started,process_now));
+    printf(",\"coarse_2R_sum\":");printnum(rn_mul(num(2),base_r,UP));
+    printf(",\"composite_2R_sum\":");printnum(rn_mul(num(2),micro_r,UP));
+    if(p->contact){printf(",\"rho\":");printi(p->rho);printf(",\"eta\":");printi(p->eta);printf(",\"delta\":");printi(p->delta);printf(",\"cap\":");printi(p->cap);sum=plus(sum,(I){rn_neg(p->cap.hi,DOWN),p->cap.hi});}
+@@ -175,11 +257,22 @@
+  }
+ }
+ int main(int argc,char**argv){
+- if(argc!=14){fprintf(stderr,"usage: kernel contact(0/1/2=auto) a_order other_axis(-1..3) ten-rational-endpoints\n");return 2;}
++ if(argc!=14){fprintf(stderr,"usage: kernel contact(0/1/2=auto) a_order other_axis(-1..3,5=K_s,6=K_t) ten-rational-endpoints\n");return 2;}
++ read_clock(CLOCK_PROCESS_CPUTIME_ID,&process_started);
+  tables();gl[1]=recip(root(integer(3)));gl[0]=neg(gl[1]);
+  Problem p={.contact=atoi(argv[1]),.order=atoi(argv[2]),.which=atoi(argv[3])};
+- if(p.order<2||p.order>4||p.which< -1||p.which>3)return 2;
++ int curvature=p.which==5||p.which==6;
++ if(p.order<2||p.order>4||(!curvature&&(p.which< -1||p.which>3)))return 2;
++ if(curvature&&(p.contact!=0||p.order!=2)){
++  fputs("shape curvature requires explicit interior mode and a_order=2\n",stderr);return 2;
++ }
+  for(int i=0;i<5;i++){I l=valueq(argv[4+2*i]),h=valueq(argv[5+2*i]);p.p[i]=(I){l.lo,h.hi};if(cmp(l.lo,h.hi)>0)return 2;}
++ if(curvature){
++  for(int i=0;i<5;i++)if(!numfinite(p.p[i].lo)||!numfinite(p.p[i].hi))return 2;
++  if(cmp(p.p[0].lo,one.lo)<0||cmp(p.p[1].lo,one.lo)<0||cmp(mag(p.p[4]),dyadic(1./32).hi)>0){
++   fputs("shape curvature requires s,t>=1 and |a|<=1/32\n",stderr);return 2;
++  }
++ }
+  if(p.contact==2)p.contact=cmp(norm3(p.p+2).hi,one.lo)>=0;
+  solve(&p);return 0;
+ }
+--- baseline/src/run_e4.py
++++ shape_st/src/run_e4.py
+@@ -12,16 +12,19 @@
+ import time
+ from fractions import Fraction
+ from pathlib import Path
++from types import SimpleNamespace
+ 
+ from bench_e4 import WORKERS, make_budget, validate_receipt
+ from check_e4 import replay_partition
+ from e4_kernel import BoxEvaluation, Clock, EvaluationStopped, read_interval
+ from e4_support import (
+-    E1_E3_AUDIT, KERNEL_SOURCE_SHA, MAX_DEPTH, PLAN_SHA, ROOT, SOURCE_COMMIT, STAGES,
+-    box_json, fixed_cases, json_line, norm_bounds_squared, read_box, read_json, read_jsonl,
+-    sha256, split_axis, split_box, timestamp, verify_manifest, write_json, write_manifest,
++    DESIGN_REF, MAX_DEPTH, RETIRED_E1_E3_AUDIT, ROOT, SOURCE_COMMIT, STAGES,
++    box_json, box_volume, fixed_cases, json_line, norm_bounds_squared, read_box,
++    read_json, read_jsonl, sha256, source_lock, split_axis, split_box, timestamp,
++    verify_manifest, write_json, write_manifest,
+ )
+-from run_intervals import encode
++from interval_math import encode
++from shape_st import partial_diagnostics
+ 
+ STATUSES = {"COVERED", "BUDGET", "UNRESOLVED", "NONPOSITIVE", "INCONSISTENT", "PARTIAL"}
+ 
+@@ -69,6 +72,75 @@
+             continue
+         for counter in ("panel_calls", "gauss_nodes", "integrand_calls"):
+             counts[counter] += record["new_" + counter]
++
++
++def stage_timing(records, wall_ns, python_cpu_ns, skew, complete):
++    """Observed timing only; no timing or width here controls the search."""
++    unique = {name: row for name, row in records.items() if "same_as" not in row}
++
++    def total(field, names=None):
++        selected = unique.values() if names is None else (
++            row for name, row in unique.items() if name in names)
++        values = [row.get(field) for row in selected]
++        if any(type(value) is not int or value < 0 for value in values):
++            return None
++        return sum(values)
++
++    calls = total("new_integrand_calls")
++    integrand_wall = total("new_integrand_wall_ns")
++    kernel_cpu = total("new_cpu_ns")
++    curvature = {"K_s", "K_t"}
++    cpu_ns = None if kernel_cpu is None else python_cpu_ns + kernel_cpu
++    equivalent = Fraction(wall_ns, 10**9) / skew
++    observed = {
++        "integral_wall_ns": total("new_wall_ns"),
++        "integrand_calls": calls,
++        "integrand_wall_ns": integrand_wall,
++        "integrand_cpu_ns": total("new_integrand_cpu_ns"),
++        "curvature_integral_wall_ns": total("new_wall_ns", curvature),
++        "curvature_integral_cpu_ns": total("new_cpu_ns", curvature),
++        "curvature_integrand_calls": total("new_integrand_calls", curvature),
++        "curvature_integrand_wall_ns": total("new_integrand_wall_ns", curvature),
++        "curvature_integrand_cpu_ns": total("new_integrand_cpu_ns", curvature),
++    }
++    # An unfinished integral can have done work without publishing any counters.
++    # Keep completed-record sums as lower bounds, never as stage totals.
++    result = {
++        "status": "MEASURED" if complete else "MISSING_PARTIAL",
++        "wall_ns": wall_ns, "wall_seconds": wall_ns / 1e9,
++        "equivalent_seconds": str(equivalent),
++        "python_cpu_ns": python_cpu_ns,
++        "cpu_ns": cpu_ns if complete else None,
++        "cpu_seconds": cpu_ns / 1e9 if complete and cpu_ns is not None else None,
++        "cpu_accounting": "Python process plus kernel stage CPU; unfinished totals unknown",
++        "observed_completed_kernel_cpu_ns": kernel_cpu,
++        "observed_python_plus_completed_kernel_cpu_ns": cpu_ns,
++        "mean_integrand_wall_ns": (
++            str(Fraction(integrand_wall, calls))
++            if complete and integrand_wall is not None and calls else None),
++        "observed_completed_mean_integrand_wall_ns": (
++            str(Fraction(integrand_wall, calls))
++            if integrand_wall is not None and calls else None),
++        "unfinished_work_missing": not complete,
++        "missing_reason": None if complete else "active integral may lack its final counters/timing",
++    }
++    for name, value in observed.items():
++        result[name] = value if complete else None
++        result["observed_completed_" + name] = value
++    return result
++
++
++def partial_shape_telemetry(work):
++    if hasattr(work, "telemetry_partial"):
++        try:
++            return work.telemetry_partial()
++        except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
++            telemetry_error = str(exc)
++    else:
++        telemetry_error = None
++    result = partial_diagnostics(work.box, lambda _: None)
++    result.update(reason="evaluation did not complete", telemetry_error=telemetry_error)
++    return result
+ 
+ 
+ def run_case(case, destination, build, budget, stopped, ready=None, evaluator=BoxEvaluation):
+@@ -119,7 +191,24 @@
+                         raise EvaluationStopped("UNRESOLVED", "contact geometry needs a position split")
+                     bisect(node, box, axis, "POSITION_BEFORE_CONTACT")
+                     continue
+-                work = evaluator(build / "kernel", build / "stage_io.so", box, memory.children.add)
++                setup_started = time.monotonic_ns()
++                setup_cpu = time.process_time_ns()
++                try:
++                    work = evaluator(build / "kernel", build / "stage_io.so", box, memory.children.add)
++                except (EvaluationStopped, ValueError, OSError, KeyError, TypeError) as err:
++                    partial += 1
++                    boxes_evaluated.add(path)
++                    stop_panels = STAGES[0]
++                    elapsed = time.monotonic_ns() - setup_started
++                    placeholder = SimpleNamespace(box=box)
++                    log(measurements, dict(
++                        node, panels=STAGES[0], evaluation="MISSING_PARTIAL", decision="STOP",
++                        setup_failed=True, R2={"status": "MISSING_PARTIAL"}, error=str(err),
++                        shape_st=partial_shape_telemetry(placeholder),
++                        integrals_completed_before_stop={}, interrupted_integral=None,
++                        contact=high >= 1, interval=None, wall_ns=elapsed,
++                        timing=stage_timing({}, elapsed, time.process_time_ns() - setup_cpu, skew, False)))
++                    raise
+                 previous = None
+                 try:
+                     for panels in STAGES:
+@@ -127,18 +216,23 @@
+                         clock.poll()
+                         boxes_evaluated.add(path)
+                         stage_started = time.monotonic_ns()
++                        stage_cpu_started = time.process_time_ns()
+                         try:
+                             interval, data = work.advance(panels, previous, clock)
+                         except (EvaluationStopped, ValueError, OSError, KeyError, TypeError) as err:
+                             partial += 1
+                             collect_calls(counts, work.records)
++                            elapsed = time.monotonic_ns() - stage_started
++                            cpu_elapsed = time.process_time_ns() - stage_cpu_started
+                             log(measurements, dict(
+                                 node, panels=panels, evaluation="MISSING_PARTIAL",
+                                 decision="DEADLINE" if getattr(err, "state", None) == "BUDGET" else "STOP",
+                                 R2={"status": "MISSING_PARTIAL"}, error=str(err),
++                                shape_st=partial_shape_telemetry(work),
+                                 integrals_completed_before_stop=work.records,
+                                 interrupted_integral=work.active, contact=work.contact,
+-                                interval=None, wall_ns=time.monotonic_ns() - stage_started,
++                                interval=None, wall_ns=elapsed,
++                                timing=stage_timing(work.records, elapsed, cpu_elapsed, skew, False),
+                             ))
+                             raise
+                         complete += 1
+@@ -147,15 +241,19 @@
+                         axis = None
+                         if interval[0] > 0:
+                             decision = "LEAF"
+-                        elif interval[1] <= 0:
++                        elif interval[1] <= 0 or data.get("nonpositive_witness") is not None:
+                             decision = "NONPOSITIVE"
+                         elif panels != STAGES[-1]:
+                             decision = "NEXT_STAGE"
+                         else:
+                             axis = split_axis(box, root)
+                             decision = "SPLIT" if len(path) < MAX_DEPTH and axis is not None else "UNRESOLVED"
+-                        log(measurements, dict(data, **node, panels=panels, evaluation="COMPLETE",
+-                                               decision=decision, wall_ns=time.monotonic_ns() - stage_started))
++                        elapsed = time.monotonic_ns() - stage_started
++                        cpu_elapsed = time.process_time_ns() - stage_cpu_started
++                        log(measurements, dict(
++                            data, **node, panels=panels, evaluation="COMPLETE",
++                            decision=decision, wall_ns=elapsed,
++                            timing=stage_timing(work.records, elapsed, cpu_elapsed, skew, True)))
+                         if decision == "LEAF":
+                             log(partitions, dict(node, decision=decision, panels=panels,
+                                                  interval=data["interval"]))
+@@ -165,7 +263,7 @@
+                                    interval=data["interval"])
+                             break
+                         if decision == "NONPOSITIVE":
+-                            raise EvaluationStopped(decision, "enclosure upper endpoint <= 0")
++                            raise EvaluationStopped(decision, "a valid enclosure upper endpoint <= 0")
+                         if decision == "UNRESOLVED":
+                             raise EvaluationStopped(decision, "maximum depth or no nonzero coordinate")
+                 finally:
+@@ -186,12 +284,28 @@
+     write_rows(destination / "leaves.jsonl", leaves)
+     write_rows(destination / "pending.jsonl", pending)
+     min_lower = min((read_interval(leaf["interval"])[0] for leaf in leaves), default=None)
++    covered_volume = sum((box_volume(read_box(leaf["box"])) for leaf in leaves), Fraction(0))
++    pending_volume = sum((box_volume(read_box(row["box"])) for row in pending), Fraction(0))
++    root_volume = box_volume(root)
++    if norm_bounds_squared(root)[1] < 1 and covered_volume + pending_volume != root_volume:
++        status, reason = "PARTIAL", "exact interior root volume accounting failed"
++    measurements = read_jsonl(destination / "r2.jsonl")
++    timing_rows = [row["timing"] for row in measurements]
++
++    def observed_total(field):
++        values = [row[field] for row in timing_rows]
++        return None if any(value is None for value in values) else sum(values)
++
+     cpu_sec, peak_process_rss = usage()
+     saved_ns = time.monotonic_ns()
+     wall_ns = stopped_ns - before
+     summary = dict(
+         id=case["id"], root=case["box"], status=status, reason=reason, complete=status == "COVERED",
+         leaves=len(leaves), pending_boxes=len(pending), evaluations=complete,
++        positive_lower_bound_boxes=len(leaves), covered_volume=str(covered_volume),
++        pending_volume=str(pending_volume), root_volume=str(root_volume),
++        volume_basis="five-coordinate rectangular measure",
++        volume_is_domain_measure=norm_bounds_squared(root)[1] < 1,
+         partial_evaluations=partial, distinct_evaluated_boxes=len(boxes_evaluated),
+         stop_node=stop_node if status != "COVERED" else None,
+         stop_panels=stop_panels if status != "COVERED" else None,
+@@ -200,8 +314,16 @@
+         observed_completed_gauss_nodes=counts["gauss_nodes"],
+         observed_completed_integrand_calls=counts["integrand_calls"],
+         unobserved_midstage_work=bool(partial),
++        observed_completed_integral_wall_ns=observed_total("observed_completed_integral_wall_ns"),
++        observed_completed_integrand_wall_ns=observed_total("observed_completed_integrand_wall_ns"),
++        observed_completed_integrand_cpu_ns=observed_total("observed_completed_integrand_cpu_ns"),
++        observed_completed_curvature_integral_wall_ns=observed_total("observed_completed_curvature_integral_wall_ns"),
++        observed_completed_curvature_integral_cpu_ns=observed_total("observed_completed_curvature_integral_cpu_ns"),
++        observed_completed_curvature_integrand_wall_ns=observed_total("observed_completed_curvature_integrand_wall_ns"),
++        observed_completed_curvature_integrand_calls=observed_total("observed_completed_curvature_integrand_calls"),
+         wall_ns=wall_ns, wall_seconds=wall_ns / 1e9, equivalent_seconds=float(Fraction(wall_ns, 10**9) / skew),
+         cpu_seconds=cpu_sec - start_cpu, wall_budget_seconds=budget["wall_budget_seconds"],
++        equivalent_seconds_exact=str(Fraction(wall_ns, 10**9) / skew),
+         deadline_excess_ns=max(0, stopped_ns - clock.end_ns), save_ns=saved_ns - stopped_ns,
+         elapsed_after_deadline_at_save_ns=max(0, saved_ns - clock.end_ns),
+         max_single_process_rss_kib=peak_process_rss, max_sampled_case_rss_sum_kib=memory.sampled_sum_kib,
+@@ -220,8 +342,9 @@
+           end="", flush=True)
+ 
+ 
+-def run_all(output, bench, audit_commit, judge_commit):
++def run_all(output, bench, audit_commit, e1_e3_approval, e1_e3_audit, judge_commit):
+     cases = fixed_cases()
++    lock = source_lock()
+     verify_manifest(ROOT, "MANIFEST.sha256")
+     build = ROOT / "build"
+     verify_manifest(build, "BUILD.sha256")
+@@ -233,14 +356,20 @@
+     shutil.copyfile(build / "ENVIRONMENT.txt", output / "BUILD_ENVIRONMENT.txt")
+     shutil.copyfile(build / "BUILD.sha256", output / "BUILD.sha256")
+     shutil.copyfile(ROOT / "inputs/E4_CASES.json", output / "E4_CASES.json")
++    shutil.copyfile(ROOT / "SOURCE_LOCK.json", output / "SOURCE_LOCK.json")
+     (output / "cases").mkdir()
+     write_json(output / "RUN.json", {
+         "status": "DIAGNOSTIC_ONLY", "workers": WORKERS, "host": platform.node(),
+         "cpu_affinity": sorted(os.sched_getaffinity(0)), "platform": platform.platform(),
+         "python": sys.version, "started_utc": timestamp(), "build_scope_commit": SOURCE_COMMIT,
+-        "e1_e3_audit_commit": E1_E3_AUDIT, "bundle_audit_commit": audit_commit,
+-        "judge_execution_approval_commit": judge_commit, "plan_sha256": PLAN_SHA,
+-        "kernel_source_sha256": KERNEL_SOURCE_SHA, "kernel_sha256": sha256(build / "kernel"),
++        "design_ref": DESIGN_REF, "e1_e3_audit_commit": e1_e3_audit,
++        "judge_e1_e3_approval_commit": e1_e3_approval, "bundle_audit_commit": audit_commit,
++        "judge_execution_approval_commit": judge_commit,
++        "plan_sha256": lock["files"]["PLAN_TESTS_SHAPE_ST.md"],
++        "baseline_plan_sha256": lock["files"]["baseline/PLAN_TESTS_EQUATOR.md"],
++        "source_lock_sha256": sha256(ROOT / "SOURCE_LOCK.json"),
++        "kernel_source_sha256": lock["files"]["src/kernel.c"],
++        "kernel_sha256": sha256(build / "kernel"),
+         "stage_io_sha256": sha256(build / "stage_io.so"),
+         "bundle_manifest_sha256": sha256(ROOT / "MANIFEST.sha256"),
+         "input_sha256": sha256(ROOT / "inputs/E4_CASES.json"), "budget": budget,
+@@ -291,16 +420,21 @@
+     parser.add_argument("--bench", type=Path)
+     parser.add_argument("--output", type=Path)
+     parser.add_argument("--bundle-audit")
++    parser.add_argument("--judge-e1-e3-approval")
++    parser.add_argument("--e1-e3-audit")
+     parser.add_argument("--judge-execution-approval")
+     args = parser.parse_args()
+     if args.check_inputs:
+         print(json_line(fixed_cases()), end="")
+         return 0
+-    commits = (args.bundle_audit, args.judge_execution_approval)
++    commits = (args.bundle_audit, args.judge_e1_e3_approval, args.e1_e3_audit,
++               args.judge_execution_approval)
+     if (args.output is None or args.bench is None
+             or any(c is None or not re.fullmatch("[0-9a-f]{40}", c) for c in commits)
+-            or len(set(commits + (SOURCE_COMMIT, E1_E3_AUDIT))) != 4):
+-        parser.error("supply the bench directory, new output directory and the two new approval commits")
++            or len(set(commits)) != 4
++            or any(c in {SOURCE_COMMIT, RETIRED_E1_E3_AUDIT} for c in commits)):
++        parser.error("supply bench, a new output directory, and four distinct new commits: "
++                     "bundle audit, E1-E3 execution approval, E1-E3 result audit, E4 approval")
+     return run_all(args.output.resolve(), args.bench.resolve(), *commits)
+ 
+ 
+--- baseline/src/run_intervals.py
++++ shape_st/src/run_intervals.py
+@@ -1,120 +1,474 @@
+-"""Schedule identical integrals once; aggregate using exact fractions and 128-bit outward rounding."""
+-import argparse, concurrent.futures as cf, hashlib, json, os, subprocess, tempfile, time
++"""Fixed E1--E3 interval schedule. References are never opened or executed here."""
++import argparse
++import concurrent.futures as cf
++import hashlib
++import json
++import os
++import re
++import resource
++import select
++import signal
++import subprocess
++import threading
++import time
++from datetime import datetime, timezone
+ from fractions import Fraction as F
+-from pathlib import Path
+-from samples import ROOT, points, contacts, e1, public_boxes, HAA, deg, middle
+-OUT=ROOT/'results'/'revision_20261123'
+-MAXSTAGES=(128,512,2048)
+-def rounded(x,up):
+-    if not x:return F(0)
+-    e=x.numerator.bit_length()-x.denominator.bit_length()
+-    if abs(x)<F(2)**e:e-=1
+-    unit=F(2)**(e-127); a=x/unit
+-    return (-(-a.numerator//a.denominator) if up else a.numerator//a.denominator)*unit
+-def ri(a,b):return (rounded(a,False),rounded(b,True))
+-def add(A,B):return ri(A[0]+B[0],A[1]+B[1])
+-def mul(A,B):
+-    a=[x*y for x in A for y in B];return ri(min(a),max(a))
+-def intersect(*iv):
+-    a,b=max(q[0] for q in iv),min(q[1] for q in iv)
+-    if a>b:raise RuntimeError(f'INCONSISTENT: {a} > {b}')
+-    return a,b
+-def encode(x):
+-    if not x:return ['0',0]
+-    n=x.numerator;ex=1-x.denominator.bit_length()
+-    while n%2==0:n//=2;ex+=1
+-    return [str(n),ex]
+-def ivjson(iv):return [encode(x) for x in iv]
+-def unpack(ab):return tuple(F(int(n))*F(2)**e for n,e in ab)
+-def idigest(obj):return hashlib.sha256(json.dumps(obj,separators=(',',':')).encode()).hexdigest()
+-def atomic(path,s):
+-    with tempfile.NamedTemporaryFile(mode='w',dir=path.parent,prefix=path.name+'.',delete=False) as tmp:
+-        tmp.write(s);name=tmp.name
+-    os.replace(name,path)
+-def arr(b):return [str(v) for ab in b for v in ab]
+-def tasks():
+-    jobs={};cases=[]
+-    def req(b,order,side=-1,mode=0):
+-        args=[str(mode),str(order),str(side)]+arr(b);k=idigest(args)
+-        jobs[k]=args;return k
+-    def hcase(id,b):
+-        mid=[deg(middle(x)) for x in b];base=b[:4]+[deg(0)];tube=b[:4]+[(F(0),b[4][1])]
+-        return dict(id=id,kind='H',box=b,D=req(b,2),center=req(mid,2),base=req(base,2),four=req(tube,4) if b[4][1] else None,
+-                    gradients=[req(b,2,i) if i<4 else req(b,3) for i in range(5) if b[i][1]>b[i][0]],
+-                    grad_axes=[i for i in range(5) if b[i][1]>b[i][0]])
+-    for label,b in [('center',[deg(middle(x)) for x in e1()]),('box',e1())]:
+-        tube=b[:4]+[(F(0),b[4][1])]
+-        cases.append(dict(id='E1_'+label,kind='E1',box=b,D=req(b,3),four=req(tube,4)))
+-    for i,b in enumerate(points()):cases.append(hcase('V62_'+str(i),b))
+-    for id,b in public_boxes():cases.append(hcase(id,b))
+-    for i in HAA:cases.append(dict(id='Haa_'+str(i),kind='Haa',box=points()[i],D=req(points()[i],4)))
+-    for i,(pts,b) in enumerate(contacts()):
+-        for n,pt in enumerate(pts):cases.append(dict(id='E2c_point_'+str(2*i+n),kind='contact_point',box=pt,D=req(pt,2,mode=1)))
+-        cases.append(dict(id='E2c_box_'+str(i),kind='contact_box',box=b,D=req(b,2,mode=2)))
+-    return jobs,cases
+-def combine(c,stage,outcomes):
+-    def val(k):return unpack(outcomes[k][stage]['interval'])
+-    b=c['box'];d=val(c['D']);kind=c['kind'];raw={'direct':d}
+-    if kind=='H':
+-        C=val(c['center'])
+-        for i,k in zip(c['grad_axes'],c['gradients']):
+-            lo,hi=b[i];m=middle(b[i]);C=add(C,mul(ri(lo-m,hi-m),val(k)))
+-        a=b[4];term=(F(0),F(0)) if not c['four'] else mul(ri(a[0]**2/2,a[1]**2/2),val(c['four']))
+-        raw.update(center=C,even=add(val(c['base']),term))
+-    if kind=='E1':raw['even']=mul(ri(*b[4]),val(c['four']))
+-    return raw,intersect(*raw.values())
+-def main():
+-    ap=argparse.ArgumentParser();ap.add_argument('--workers',type=int,default=6);ap.add_argument('--aggregate',action='store_true')
+-    args=ap.parse_args()
+-    jobs,cases=tasks();kernel=ROOT/'kernel';binhash=hashlib.sha256(kernel.read_bytes()).hexdigest()
+-    destination=OUT/binhash
+-    cache=destination/'integrals';cache.mkdir(parents=True,exist_ok=True)
+-    atomic(cache/'jobs.json',json.dumps(jobs,sort_keys=True)+'\n')
+-    def run(k):
+-        path=cache/(k+'.json')
+-        if path.exists():return
+-        before=time.monotonic();cmd=[str(kernel)]+jobs[k]
+-        p=subprocess.run(cmd,capture_output=True,text=True)
+-        if p.returncode:
+-            raise RuntimeError(f'{k}: {cmd} {p.returncode} {p.stderr}')
+-        rows=[json.loads(s) for s in p.stdout.splitlines()]
+-        if [row['panels'] for row in rows]!=list(MAXSTAGES):raise RuntimeError('missing stages')
+-        atomic(path,json.dumps(dict(args=jobs[k],seconds=time.monotonic()-before,stages=rows))+'\n')
+-    if not args.aggregate:
+-        with cf.ThreadPoolExecutor(args.workers) as pool:
+-            for _ in pool.map(run,jobs):pass
+-    result={}
+-    for k,expected in jobs.items():
+-        path=cache/(k+'.json')
+-        if not path.exists():continue
+-        record=json.loads(path.read_text())
+-        if record['args']!=expected or [row['panels'] for row in record['stages']]!=list(MAXSTAGES):
+-            raise ValueError(f'invalid cached integral {k}')
+-        result[k]=record['stages']
+-    if len(result)!=len(jobs):
+-        raise SystemExit(f'PARTIAL: {len(result)}/{len(jobs)} integrals; aggregate withheld')
+-    rows=[]
+-    for c in cases:
+-        cumulative=None;stages=[]
++
++# Public reexports preserve the E4 runner's existing imports.
++from interval_math import (add, arr, atomic, encode, idigest, intersect, ivjson,
++                           mul, ri, rounded, unpack)
++from samples import ROOT, HAA, contacts, deg, e1, middle, points, public_boxes
++from shape_st import assemble_interior, interior_jobs, partial_diagnostics, width
++
++OUT = ROOT / "results" / "shape_st_20261208"
++MAXSTAGES = (128, 512, 2048)
++WORKERS = 6
++PUBLIC_SHA = "183bc5412593c223e5b799a8f08b6aec24077e2bbd5860bb02843c2353b04a80"
++SCOPE_COMMIT = "ededccd1fdffe66c92aaf1215278e0e27822d26b"
++COUNTERS = ("panel_calls", "integrand_calls", "integrand_wall_ns",
++            "integrand_cpu_ns", "process_cpu_ns")
++
++
++def stamp():
++    return datetime.now(timezone.utc).isoformat()
++
++
++def sha256(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def tasks(*, e1_box=None, h_points=None, h_boxes=None, haa_indices=None, contact_cases=None):
++    """Explicit arguments permit tiny artificial schedule checks."""
++    E = e1() if e1_box is None else e1_box
++    P = points() if h_points is None else h_points
++    B = public_boxes() if h_boxes is None else h_boxes
++    A = HAA if haa_indices is None else haa_indices
++    C = contacts() if contact_cases is None else contact_cases
++    jobs, cases = {}, []
++
++    def register(spec):
++        args = list(spec)
++        key = idigest(args)
++        if key in jobs and jobs[key] != args:
++            raise ValueError("job digest collision")
++        jobs[key] = args
++        return key
++
++    def req(box, order, side=-1, mode=0):
++        return register([str(mode), str(order), str(side), *arr(box)])
++
++    def hcase(case_id, box):
++        return dict(id=case_id, kind="H", box=box,
++                    jobs={name: register(spec) for name, spec in interior_jobs(box).items()})
++
++    for label, box in (("center", [deg(middle(x)) for x in E]), ("box", E)):
++        tube = list(box[:4]) + [(F(0), box[4][1])]
++        cases.append(dict(id="E1_" + label, kind="E1", box=box,
++                          jobs={"D": req(box, 3), "Haa": req(tube, 4)}))
++    cases.extend(hcase("V62_" + str(i), box) for i, box in enumerate(P))
++    cases.extend(hcase(case_id, box) for case_id, box in B)
++    cases.extend(dict(id="Haa_" + str(i), kind="Haa", box=P[i],
++                      jobs={"D": req(P[i], 4)}) for i in A)
++    for i, (pts, box) in enumerate(C):
++        cases.extend(dict(id="E2c_point_" + str(2 * i + n), kind="contact_point", box=pt,
++                          jobs={"D": req(pt, 2, mode=1)}) for n, pt in enumerate(pts))
++        cases.append(dict(id="E2c_box_" + str(i), kind="contact_box", box=box,
++                          jobs={"D": req(box, 2, mode=2)}))
++    if len({case["id"] for case in cases}) != len(cases):
++        raise ValueError("duplicate case ID")
++    return jobs, cases
++
++
++def exact_number(raw):
++    if (not isinstance(raw, list) or len(raw) != 2 or type(raw[0]) is not str
++            or type(raw[1]) is not int or not re.fullmatch(r"-?[0-9]+", raw[0])):
++        raise ValueError("expected exact two-part binary endpoint")
++    return F(int(raw[0])) * F(2) ** raw[1]
++
++
++def exact_interval(raw):
++    if not isinstance(raw, list) or len(raw) != 2:
++        raise ValueError("expected two finite endpoints")
++    lo, hi = map(exact_number, raw)
++    if lo > hi:
++        raise RuntimeError("INCONSISTENT: reversed interval")
++    return lo, hi
++
++
++def validate_stage(raw, args, number, previous=None, observed_wall_ns=0):
++    """Validate the fixed angular stages and cumulative C counters."""
++    if number >= len(MAXSTAGES) or raw.get("panels") != MAXSTAGES[number]:
++        raise ValueError("unexpected angular stage")
++    panels = raw["panels"]
++    interval, outer, legacy = [exact_interval(raw[k]) for k in ("interval", "outer", "legacy_outer")]
++    if not legacy[0] <= outer[0] <= outer[1] <= legacy[1]:
++        raise RuntimeError("INCONSISTENT: outer is outside legacy_outer")
++    contact, grids = "cap" in raw, raw["grids"]
++    expected = (32 + 4 * ((panels - 32) // 3)) * (1 if contact else 5)
++    if (set(grids) != {"contact", "1x4", "2x2", "4x1"}
++            or any(type(n) is not int or n < 0 for n in grids.values())
++            or sum(grids.values()) != panels
++            or grids["contact"] != (panels if contact else 0)
++            or raw["panel_calls"] != expected or raw["integrand_calls"] != 7 * expected
++            or (args[0] == "0" and contact)
++            or (args[0] in ("1", "2") and not contact)
++            or (not contact and interval != outer)):
++        raise ValueError("invalid stage counters, grid, contact mode or interval")
++    if any(exact_number(raw[k]) < 0 for k in ("coarse_2R_sum", "composite_2R_sum")):
++        raise ValueError("negative remainder width")
++    if contact:
++        for key in ("cap", "rho", "eta", "delta"):
++            exact_interval(raw[key])
++    delta = {}
++    for key in COUNTERS:
++        value, before = raw[key], 0 if previous is None else previous[key]
++        if type(value) is not int or value < before:
++            raise ValueError("non-monotone cumulative counter: " + key)
++        delta["new_" + key] = value - before
++    before = 0 if previous is None else previous["observed_wall_ns"]
++    if type(observed_wall_ns) is not int or observed_wall_ns < before:
++        raise ValueError("non-monotone stage observation time")
++    calls = delta["new_integrand_calls"]
++    return dict(raw, **delta, width=width(interval), natural_only_cells=False,
++                observed_wall_ns=observed_wall_ns, new_observed_wall_ns=observed_wall_ns - before,
++                new_gauss_nodes=4 * delta["new_panel_calls"],
++                new_integrand_wall_ns_per_call=str(F(delta["new_integrand_wall_ns"], calls)) if calls else None,
++                new_integrand_cpu_ns_per_call=str(F(delta["new_integrand_cpu_ns"], calls)) if calls else None)
++
++
++def combine(case, stage, outcomes, previous=None, old_previous=None):
++    def value(name):
++        return exact_interval(outcomes[case["jobs"][name]]["stages"][stage]["interval"])
++
++    if case["kind"] == "H":
++        interval, data = assemble_interior(case["box"], value, previous, old_previous)
++        return data, interval
++    raw = {"direct": value("D")}
++    if case["kind"] == "E1":
++        raw["even"] = mul(ri(*case["box"][4]), value("Haa"))
++    within = intersect(*raw.values())
++    interval = within if previous is None else intersect(previous, within)
++    data = dict(components={name: ivjson(iv) for name, iv in raw.items()},
++                stage_interval=ivjson(within), interval=ivjson(interval))
++    if case["kind"].startswith("contact"):
++        data["contact_data"] = outcomes[case["jobs"]["D"]]["stages"][stage]
++        data["shape_st"] = {"status": "NOT_APPLICABLE", "reason": "contact path"}
++    return data, interval
++
++
++def available_stage(outcomes, key, stage):
++    record = outcomes.get(key)
++    return None if record is None or len(record.get("stages", [])) <= stage else record["stages"][stage]
++
++
++def stage_measurements(case, stage, outcomes):
++    unique = list(dict.fromkeys(case["jobs"].values()))
++    curvature = {key for name, key in case["jobs"].items() if name in ("K_s", "K_t")}
++    metrics = {}
++    for label, selected in (("all", set(unique)), ("curvature", curvature), ("other", set(unique) - curvature)):
++        got = {key: available_stage(outcomes, key, stage) for key in unique if key in selected}
++        good = [r for r in got.values() if r is not None]
++        missing = [key for key, row in got.items() if row is None]
++        metrics[label] = dict(status="MEASURED" if not missing else "MISSING_PARTIAL",
++                              missing_jobs=missing, available_unique_jobs=len(good),
++                              planned_unique_jobs=len(selected),
++                              **{("new_" + k): sum(r["new_" + k] for r in good) for k in COUNTERS},
++                              sum_integral_observed_wall_ns=sum(r["new_observed_wall_ns"] for r in good))
++        calls = metrics[label]["new_integrand_calls"]
++        metrics[label]["integrand_wall_ns_per_call"] = str(F(metrics[label]["new_integrand_wall_ns"], calls)) if calls else None
++        if missing:
++            # Available partial totals are useful evidence but are not the
++            # unavailable complete measurement. Never report missing time as 0.
++            keys = ["new_" + key for key in COUNTERS] + ["sum_integral_observed_wall_ns", "integrand_wall_ns_per_call"]
++            metrics[label]["available_partial_totals"] = {key: metrics[label][key] for key in keys}
++            for key in keys:
++                metrics[label][key] = None
++    metrics["counting_note"] = "unique jobs within this case; cross-case aliases are shared"
++    return metrics
++
++
++def aggregate_cases(cases, outcomes):
++    """Keep every case and all three stages, including partial failures."""
++    rows = []
++    for case in cases:
++        previous = old_previous = None
++        inconsistent_jobs = [key for key in dict.fromkeys(case["jobs"].values())
++                             if outcomes.get(key, {}).get("status") == "INCONSISTENT"]
++        stages, case_error = [], "INCONSISTENT" if inconsistent_jobs else None
++        complete = all(outcomes.get(k, {}).get("status") == "COMPLETE" for k in set(case["jobs"].values()))
++        for index, panels in enumerate(MAXSTAGES):
++            integrals = {name: dict(job_id=key, row=available_stage(outcomes, key, index))
++                         for name, key in case["jobs"].items()}
++            missing = [name for name, rec in integrals.items() if rec["row"] is None]
++            for entry in integrals.values():
++                entry["status"] = "MEASURED" if entry["row"] is not None else "MISSING_PARTIAL"
++            row = dict(panels=panels, status="MISSING_PARTIAL", interval=None, stage_interval=None,
++                       width=None, components={}, integrals=integrals,
++                       measurements=stage_measurements(case, index, outcomes))
++
++            def get(name):
++                item = integrals.get(name, {}).get("row")
++                return None if item is None else exact_interval(item["interval"])
++
++            if case["kind"] == "H":
++                row["shape_st"] = partial_diagnostics(case["box"], get)
++            elif case["kind"].startswith("contact"):
++                row["shape_st"] = {"status": "NOT_APPLICABLE", "reason": "contact path"}
++            if missing:
++                row.update(missing_integrals=missing, reason="required integral stage unavailable")
++                case_error = case_error or "MISSING_PARTIAL"
++                if inconsistent_jobs:
++                    row.update(status="INCONSISTENT", inconsistent_jobs=inconsistent_jobs,
++                               reason="required integral process reported INCONSISTENT; stages incomplete")
++            else:
++                try:
++                    data, interval = combine(case, index, outcomes, previous, old_previous)
++                    row.update(data, status="ENCLOSED", width=width(interval), reason=None)
++                    previous = interval
++                    if case["kind"] == "H":
++                        old_previous = exact_interval(data["shape_st"]["old_cumulative_interval"])
++                except (KeyError, ValueError, RuntimeError) as error:
++                    state = "INCONSISTENT" if "INCONSISTENT" in str(error) else "MISSING_PARTIAL"
++                    row.update(status=state, reason=str(error))
++                    case_error = state if state == "INCONSISTENT" else case_error or state
++            stages.append(row)
++        if not complete and case_error is None:
++            case_error = "MISSING_PARTIAL"
++        rows.append(dict(id=case["id"], kind=case["kind"], box=arr(case["box"]),
++                         status=case_error or "ENCLOSED_PENDING_CHAT", stages=stages,
++                         precision_bits=128, all_integral_processes_complete=complete, job_ids=case["jobs"]))
++    return rows
++
++
++def persist_aggregates(destination, cases, outcomes, identity, execution=None):
++    rows = aggregate_cases(cases, outcomes)
++    for name, kind in (("E1", "E1"), ("Haa", "Haa"), ("H", "H"), ("E2c", "contact")):
++        selected = [r for r in rows if r["kind"] == kind or (kind == "contact" and r["kind"].startswith(kind))]
++        atomic(destination / (name + "_stages.jsonl"),
++               "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in selected))
++    endpoints = [dict(id=r["id"], geometry=r["box"],
++                      interval=r["stages"][-1]["interval"] if r["status"] == "ENCLOSED_PENDING_CHAT" else None,
++                      precision_bits=128, input_sha256=PUBLIC_SHA if "," in r["id"] else idigest(r["box"]),
++                      status=r["status"], kernel_sha256=identity["kernel_sha256"],
++                      reference_registration=identity["reference_registration"])
++                 for r in rows if r["kind"] == "H"]
++    atomic(destination / "E3_ASTRA_ENDPOINTS.jsonl",
++           "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in endpoints))
++    summary = dict(status="INCONSISTENT" if any(r["status"] == "INCONSISTENT" for r in rows)
++                   else "INTERVALS_COMPLETE_PENDING_CHAT" if all(r["status"] == "ENCLOSED_PENDING_CHAT" for r in rows)
++                   else "PARTIAL",
++                   completed_integrals=sum(r.get("status") == "COMPLETE" for r in outcomes.values()),
++                   planned_integrals=identity["planned_integrals"],
++                   enclosed_cases=sum(r["status"] == "ENCLOSED_PENDING_CHAT" for r in rows),
++                   planned_cases=len(cases), kernel_sha256=identity["kernel_sha256"],
++                   generated_at=stamp(), execution=execution,
++                   E2_reference_comparison="NOT_PERFORMED: chat checks registered originals read-only",
++                   E3_comparison="NOT_PERFORMED: chat performs the fixed 92 intersections")
++    atomic(destination / "SUMMARY.json", json.dumps(summary, sort_keys=True) + "\n")
++    return summary
++
++
++def run_job(key, args, cache, kernel, stop):
++    path, outpath, errpath = [cache / (key + suffix) for suffix in (".json", ".stdout", ".stderr")]
++    record = dict(args=args, job_id=key, status="MISSING_PARTIAL", stages=[],
++                  stage_observation_wall_ns=[], started_at=None, finished_at=None,
++                  returncode=None, error=None, seconds=0.0)
++    started, process, buffer = time.monotonic_ns(), None, b""
++    try:
++        with outpath.open("xb") as output, errpath.open("xb") as errors:
++            if stop.is_set():
++                record["error"] = "not started: another job failed or operator stopped"
++            else:
++                record["started_at"] = stamp()
++                process = subprocess.Popen([str(kernel), *args], stdout=subprocess.PIPE,
++                                           stderr=errors, env=dict(os.environ, LC_ALL="C"))
++                while True:
++                    if stop.is_set():
++                        raise InterruptedError("operator stop or another job failure")
++                    ready, _, _ = select.select([process.stdout], [], [], 0.2)
++                    if not ready:
++                        continue
++                    chunk = os.read(process.stdout.fileno(), 65536)
++                    if not chunk:
++                        break
++                    output.write(chunk)
++                    output.flush()
++                    buffer += chunk
++                    while b"\n" in buffer:
++                        line, buffer = buffer.split(b"\n", 1)
++                        elapsed = time.monotonic_ns() - started
++                        previous = record["stages"][-1] if record["stages"] else None
++                        stage = validate_stage(json.loads(line), args, len(record["stages"]), previous, elapsed)
++                        record["stage_observation_wall_ns"].append(elapsed)
++                        record["stages"].append(stage)
++                        atomic(path, json.dumps(record, sort_keys=True) + "\n")
++                process.wait(timeout=5)
++                record["returncode"] = process.returncode
++                if buffer or process.returncode or len(record["stages"]) != 3:
++                    raise RuntimeError("incomplete output or kernel failure: rc=" + str(process.returncode))
++                record["status"] = "COMPLETE"
++    except (OSError, KeyError, TypeError, ValueError, RuntimeError, subprocess.SubprocessError, InterruptedError) as error:
++        record["error"] = str(error)
++        stop.set()
++    finally:
++        if process is not None:
++            if process.poll() is None:
++                process.terminate()
++                try:
++                    process.wait(timeout=5)
++                except subprocess.TimeoutExpired:
++                    process.kill()
++                    process.wait()
++            record["returncode"] = process.returncode
++            if process.stdout is not None:
++                trailing = process.stdout.read()
++                if trailing:
++                    with outpath.open("ab") as output:
++                        output.write(trailing)
++                process.stdout.close()
++        record.update(finished_at=stamp(), seconds=(time.monotonic_ns() - started) / 1_000_000_000)
++        for name, rawpath in (("stdout", outpath), ("stderr", errpath)):
++            if rawpath.exists():
++                record[name + "_sha256"] = sha256(rawpath)
++        if ((errpath.exists() and b"INCONSISTENT" in errpath.read_bytes())
++                or (record["error"] and "INCONSISTENT" in record["error"])):
++            record["status"] = "INCONSISTENT"
++        atomic(path, json.dumps(record, sort_keys=True) + "\n")
++    return record
++
++
++def load_records(cache, jobs):
++    """Verify stored bytes and stages without filling missing computations."""
++    outcomes = {}
++    for key, args in jobs.items():
++        path = cache / (key + ".json")
+         try:
+-            for i,L in enumerate(MAXSTAGES):
+-                data,iv=combine(c,i,result);cumulative=iv if cumulative is None else intersect(cumulative,iv)
+-                row=dict(panels=L,components={k:ivjson(v) for k,v in data.items()},interval=ivjson(cumulative),width=ivjson(ri(cumulative[1]-cumulative[0],cumulative[1]-cumulative[0]))[1])
+-                if c['kind'].startswith('contact'):row['contact_data']=result[c['D']][i]
+-                stages.append(row)
+-        except KeyError:continue
+-        rows.append(dict(id=c['id'],kind=c['kind'],box=arr(c['box']),stages=stages,precision_bits=128))
+-    for name,subset in [('E1',[r for r in rows if r['kind']=='E1']),('E2c',[r for r in rows if r['kind'].startswith('contact')]),('Haa',[r for r in rows if r['kind']=='Haa']),('H',[r for r in rows if r['kind']=='H'])]:
+-        if subset:atomic(destination/(name+'_stages.jsonl'),''.join(json.dumps(r,separators=(',',':'))+'\n' for r in subset))
+-    H=[r for r in rows if r['kind']=='H']
+-    if len(H)==92:
+-        f=destination/'E3_ASTRA_ENDPOINTS.jsonl'
+-        public_hash='183bc5412593c223e5b799a8f08b6aec24077e2bbd5860bb02843c2353b04a80'
+-        lines=[]
+-        for r in H:
+-            lines.append(json.dumps({'id':r['id'],'geometry':r['box'],'interval':r['stages'][-1]['interval'],
+-                      'precision_bits':128,'input_sha256':public_hash if ',' in r['id'] else idigest(r['box']),
+-                      'status':'ENCLOSED_PENDING_CHAT'},separators=(',',':')))
+-        atomic(f,'\n'.join(lines)+'\n')
+-    print(json.dumps(dict(completed=len(result),planned=len(jobs),finished_cases=len(rows),total_cases=len(cases),kernel_sha256=binhash)))
+-if __name__=='__main__':main()
++            record = json.loads(path.read_text())
++            if record["args"] != args or record["job_id"] != key:
++                raise ValueError("job identity differs")
++            for name in ("stdout", "stderr"):
++                if name + "_sha256" in record and sha256(cache / (key + "." + name)) != record[name + "_sha256"]:
++                    raise ValueError(name + " checksum differs")
++            lines = (cache / (key + ".stdout")).read_bytes().splitlines()
++            checked = []
++            for index, stage in enumerate(record["stages"]):
++                new = validate_stage(json.loads(lines[index]), args, index, checked[-1] if checked else None,
++                                     record["stage_observation_wall_ns"][index])
++                if new != stage:
++                    raise ValueError("stored stage differs from raw stdout")
++                checked.append(new)
++            if record["status"] == "COMPLETE" and (len(checked) != 3 or len(lines) != 3 or record["returncode"] != 0):
++                raise ValueError("incomplete process marked complete")
++            outcomes[key] = record
++        except (OSError, KeyError, TypeError, ValueError, RuntimeError, IndexError) as error:
++            outcomes[key] = dict(args=args, job_id=key, status="MISSING_PARTIAL", stages=[],
++                                 error="cached record missing/rejected: " + str(error))
++    return outcomes
++
++
++def write_results_manifest(destination):
++    target = destination / "RESULT_SHA256SUMS.txt"
++    lines = [sha256(p) + "  " + p.relative_to(destination).as_posix() + "\n"
++             for p in sorted(destination.rglob("*")) if p.is_file() and p != target]
++    atomic(target, "".join(lines))
++
++
++def approval_ids(args):
++    values = {name: getattr(args, name) for name in
++              ("bundle_audit", "judge_execution_approval", "reference_registration")}
++    if any(not v or re.fullmatch(r"[0-9a-f]{40}", v) is None for v in values.values()):
++        raise ValueError("execution requires full 40-hex audit, Judge execution approval and reference registration")
++    if len(set(values.values())) != len(values):
++        raise ValueError("audit, execution approval and reference registration must be distinct commits")
++    if values["judge_execution_approval"] == SCOPE_COMMIT:
++        raise ValueError("implementation-scope approval is not E1--E3 execution approval")
++    return values
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--workers", type=int, choices=(WORKERS,), default=WORKERS)
++    parser.add_argument("--aggregate", action="store_true", help="read existing output; never run kernel")
++    parser.add_argument("--bundle-audit")
++    parser.add_argument("--judge-execution-approval")
++    parser.add_argument("--reference-registration")
++    args = parser.parse_args(argv)
++    approvals = None if args.aggregate else approval_ids(args)
++    from e4_support import source_lock, verify_manifest
++    source_lock(ROOT)
++    verify_manifest(ROOT, "MANIFEST.sha256")
++    verify_manifest(ROOT / "build", "BUILD.sha256")
++    jobs, cases = tasks()
++    kernel = ROOT / "build" / "kernel"
++    binhash = sha256(kernel)
++    destination, cache = OUT / binhash, OUT / binhash / "integrals"
++    public_cases = [{**case, "box": arr(case["box"])} for case in cases]
++    schedule_hash = idigest({"jobs": jobs, "cases": public_cases})
++    if args.aggregate:
++        if not destination.is_dir():
++            raise ValueError("no output exists to aggregate")
++        identity = json.loads((destination / "identity.json").read_text())
++        if (identity["kernel_sha256"] != binhash or identity["schedule_sha256"] != schedule_hash
++                or identity["manifest_sha256"] != sha256(ROOT / "MANIFEST.sha256")
++                or identity["source_lock_sha256"] != sha256(ROOT / "SOURCE_LOCK.json")
++                or json.loads((cache / "jobs.json").read_text()) != jobs):
++            raise ValueError("registered run identity or schedule differs")
++        execution_path = destination / "EXECUTION.json"
++        execution = json.loads(execution_path.read_text()) if execution_path.exists() else None
++        summary = persist_aggregates(destination, cases, load_records(cache, jobs), identity, execution)
++        write_results_manifest(destination)
++        print(json.dumps(summary, sort_keys=True))
++        return 0 if summary["status"] == "INTERVALS_COMPLETE_PENDING_CHAT" else 2
++
++    destination.mkdir(parents=True, exist_ok=False)
++    cache.mkdir()
++    identity = dict(schema="equator_shape_st_E1_E3_v1", scope_commit=SCOPE_COMMIT,
++                    kernel_sha256=binhash, schedule_sha256=schedule_hash,
++                    manifest_sha256=sha256(ROOT / "MANIFEST.sha256"),
++                    source_lock_sha256=sha256(ROOT / "SOURCE_LOCK.json"),
++                    input_sha256={"E3_BOXES_PUBLIC.jsonl": sha256(ROOT / "inputs/E3_BOXES_PUBLIC.jsonl")},
++                    workers=WORKERS, angular_stages=MAXSTAGES, precision_bits=128,
++                    planned_integrals=len(jobs), planned_cases=len(cases),
++                    started_at=stamp(), **approvals,
++                    reference_access="NOT_OPENED; identity recorded for read-only chat audit")
++    atomic(destination / "identity.json", json.dumps(identity, sort_keys=True) + "\n")
++    atomic(cache / "jobs.json", json.dumps(jobs, sort_keys=True) + "\n")
++    atomic(destination / "cases.json", json.dumps(public_cases, sort_keys=True) + "\n")
++    stop, handlers = threading.Event(), {}
++    for signum in (signal.SIGTERM, signal.SIGINT):
++        handlers[signum] = signal.signal(signum, lambda _s, _f: stop.set())
++    started, cpu_before, self_before = time.monotonic_ns(), resource.getrusage(resource.RUSAGE_CHILDREN), time.process_time_ns()
++    outcomes = {}
++    try:
++        with cf.ThreadPoolExecutor(max_workers=WORKERS) as pool:
++            futures = {pool.submit(run_job, key, spec, cache, kernel, stop): key for key, spec in jobs.items()}
++            for future in cf.as_completed(futures):
++                key = futures[future]
++                try:
++                    outcomes[key] = future.result()
++                except BaseException as error:
++                    stop.set()
++                    outcomes[key] = dict(args=jobs[key], job_id=key, status="MISSING_PARTIAL", stages=[],
++                                         error="worker failure: " + str(error))
++                    atomic(cache / (key + ".json"), json.dumps(outcomes[key], sort_keys=True) + "\n")
++    finally:
++        for signum, handler in handlers.items():
++            signal.signal(signum, handler)
++    cpu_after = resource.getrusage(resource.RUSAGE_CHILDREN)
++    execution = dict(finished_at=stamp(), wall_seconds=(time.monotonic_ns() - started) / 1_000_000_000,
++                     child_cpu_seconds=cpu_after.ru_utime + cpu_after.ru_stime - cpu_before.ru_utime - cpu_before.ru_stime,
++                     runner_cpu_seconds=(time.process_time_ns() - self_before) / 1_000_000_000,
++                     stop_requested=stop.is_set(), equivalent_seconds=None,
++                     equivalent_seconds_status="NOT_APPLICABLE: E1--E3 use operator wall-clock timeout")
++    atomic(destination / "EXECUTION.json", json.dumps(execution, sort_keys=True) + "\n")
++    summary = persist_aggregates(destination, cases, outcomes, identity, execution)
++    write_results_manifest(destination)
++    print(json.dumps(summary, sort_keys=True))
++    return 0 if summary["status"] == "INTERVALS_COMPLETE_PENDING_CHAT" else 2
++
++
++if __name__ == "__main__":
++    try:
++        raise SystemExit(main())
++    except (OSError, ValueError, RuntimeError) as error:
++        raise SystemExit(str(error)) from error
+--- baseline/src/shape_st.py
++++ shape_st/src/shape_st.py
+@@ -0,0 +1,250 @@
++"""Design 6526cfd: exact quadratic extrema and interior shape/position assembly.
++
++All inputs to the extrema are exact rational endpoints of finite enclosures.
++Only the final extrema and interval additions are rounded outwards to 128 bits.
++Diagnostic widths never select a tree, an angular stage, a split or a budget.
++"""
++
++from fractions import Fraction as F
++from itertools import product
++
++from interval_math import add, arr, encode, intersect, ivjson, mul, ri, rounded
++
++AXES = ("s", "t", "q1", "q2", "a")
++ZERO = (F(0), F(0))
++
++
++def width(iv):
++    return encode(rounded(iv[1] - iv[0], True))
++
++
++def interior_jobs(box):
++    """Return the fixed, ordered integral specifications for one interior H box.
++
++    Old-center jobs precede the additional shape jobs. Identical specifications
++    are aliases, including the four corners of a degenerate shape rectangle.
++    K_t is evaluated on all of S (no edge-only optimization).
++    """
++    if len(box) != 5 or any(lo > hi for lo, hi in box):
++        raise ValueError("expected five ordered rational intervals")
++    if box[0][0] < 1 or box[1][0] < 1 or box[4][0] < 0 or box[4][1] > F(1, 32):
++        raise ValueError("shape enclosure requires the registered interior domain")
++    if sum(max(abs(lo), abs(hi)) ** 2 for lo, hi in box[2:]) >= 1:
++        raise ValueError("shape enclosure cannot be used on a contact box")
++    jobs = {}
++
++    def req(name, b, order=2, axis=-1):
++        jobs[name] = tuple(["0", str(order), str(axis), *arr(b)])
++
++    mid = tuple(((lo + hi) / 2,) * 2 for lo, hi in box)
++    req("D", box)
++    req("I0", mid)
++    req("base", tuple(box[:4]) + (ZERO,))
++    if box[4][1]:
++        req("Haa", tuple(box[:4]) + ((F(0), box[4][1]),), 4)
++    for i, name in enumerate(AXES):
++        if box[i][0] < box[i][1]:
++            req("I_" + name, box, 3 if i == 4 else 2, -1 if i == 4 else i)
++    for i, j in product(range(2), repeat=2):
++        req(f"C_{i}{j}", ((box[0][i],) * 2, (box[1][j],) * 2) + mid[2:])
++    shape_box = tuple(box[:2]) + mid[2:]
++    for i, name in enumerate(("s", "t")):
++        if box[i][0] < box[i][1]:
++            req("K_" + name, shape_box, 2, 5 + i)
++    return jobs
++
++
++def quadratic_coefficients(c, ks, kt, ds, dt):
++    """Equation (4), ordered (constant, u, v, u², uv, v²)."""
++    z00, z01, z10, z11 = (F(c[k]) for k in ("00", "01", "10", "11"))
++    a, b = ds * ds * ks / 2, dt * dt * kt / 2
++    return z00, z10 - z00 - a, z01 - z00 - b, a, z11 - z10 - z01 + z00, b
++
++
++def quadratic_value(coefficients, u, v):
++    c, d, e, a, b, f = coefficients
++    return c + d * u + e * v + a * u * u + b * u * v + f * v * v
++
++
++def quadratic_extrema(coefficients):
++    """Exact extrema on [0,1]², including singular/flat boundary cases."""
++    c, d, e, a, b, f = map(F, coefficients)
++    candidates = {(F(u), F(v)) for u, v in product((0, 1), repeat=2)}
++    if a:
++        for v in (F(0), F(1)):
++            u = -(d + b * v) / (2 * a)
++            if 0 < u < 1:
++                candidates.add((u, v))
++    if f:
++        for u in (F(0), F(1)):
++            v = -(e + b * u) / (2 * f)
++            if 0 < v < 1:
++                candidates.add((u, v))
++    det = 4 * a * f - b * b
++    if det:
++        u = (b * e - 2 * f * d) / det
++        v = (b * d - 2 * a * e) / det
++        if 0 < u < 1 and 0 < v < 1:
++            candidates.add((u, v))
++    # If det=0, an interior critical value extends to the boundary along
++    # a null direction. Boundary candidates therefore still suffice.
++    rows = [(u, v, quadratic_value((c, d, e, a, b, f), u, v))
++            for u, v in sorted(candidates)]
++    low, high = min(r[2] for r in rows), max(r[2] for r in rows)
++    return (low, high), {
++        "coefficients_exact": list(map(str, (c, d, e, a, b, f))),
++        "determinant_exact": str(det), "singular_hessian": det == 0,
++        "candidates_exact": [list(map(str, row)) for row in rows],
++        "min_exact": str(low), "max_exact": str(high),
++    }
++
++
++def shape_range(corners, ks, kt, ds, dt):
++    """Shape part of equation (3); omitted zero-width curvature is exact zero."""
++    if ds < 0 or dt < 0:
++        raise ValueError("negative shape width")
++    if ds == 0:
++        if corners["00"] != corners["10"] or corners["01"] != corners["11"]:
++            raise ValueError("zero-width s must reuse identical corner enclosures")
++        ks = ZERO
++    if dt == 0:
++        if corners["00"] != corners["01"] or corners["10"] != corners["11"]:
++            raise ValueError("zero-width t must reuse identical corner enclosures")
++        kt = ZERO
++    if ks is None or kt is None:
++        raise ValueError("missing nonzero-direction curvature")
++    lower_coeff = quadratic_coefficients({k: v[0] for k, v in corners.items()}, ks[1], kt[1], ds, dt)
++    upper_coeff = quadratic_coefficients({k: v[1] for k, v in corners.items()}, ks[0], kt[0], ds, dt)
++    lr, lp = quadratic_extrema(lower_coeff)
++    ur, up = quadratic_extrema(upper_coeff)
++    if lr[0] > ur[1]:
++        raise RuntimeError("INCONSISTENT: quadratic enclosure is reversed")
++    return ri(lr[0], ur[1]), {"lower": lp, "upper": up}
++
++
++DIAGNOSTIC_FIELDS = (
++    "eq5_s_width", "eq5_t_width", "eq5_bound_exact", "eq5_bound_width_up",
++    "corner_hull_width", "eq3_shape_width", "eq3_width", "old_center_width",
++    "shape_after_direct_width", "shape_after_direct_even_width",
++    "old_center_after_direct_width", "old_center_after_direct_even_width",
++    "new_cumulative_width", "old_cumulative_width", "extrema",
++)
++
++
++def partial_diagnostics(box, get):
++    """Keep missing fields and every available C/K in an incomplete stage."""
++    result = {key: None for key in DIAGNOSTIC_FIELDS}
++    result.update(status="MISSING_PARTIAL", reason="stage not completely evaluated",
++                  C_ij={}, K_s=None, K_t=None,
++                  position_widths={a: None for a in AXES[2:]},
++                  flags={"zero_width_axes": [a for a, (lo, hi) in zip(AXES, box) if lo == hi],
++                         "curvature_crosses_zero": {"s": None, "t": None},
++                         "curvature_contains_zero": {"s": None, "t": None},
++                         "singular_lower_hessian": None, "singular_upper_hessian": None})
++    for key in ("00", "01", "10", "11"):
++        iv = get("C_" + key)
++        result["C_ij"][key] = {"status": "MEASURED" if iv is not None else "MISSING_PARTIAL",
++                                "interval": None if iv is None else ivjson(iv)}
++    for i, name in enumerate(("s", "t")):
++        iv = get("K_" + name)
++        skipped = box[i][0] == box[i][1]
++        result["K_" + name] = {
++            "status": "NOT_APPLICABLE_ZERO_WIDTH" if skipped else "MEASURED" if iv is not None else "MISSING_PARTIAL",
++            "interval": None if iv is None else ivjson(iv), "domain": "S x {m}",
++        }
++        if iv is not None:
++            result["flags"]["curvature_crosses_zero"][name] = iv[0] < 0 < iv[1]
++            result["flags"]["curvature_contains_zero"][name] = iv[0] <= 0 <= iv[1]
++        if skipped:
++            result["eq5_" + name + "_width"] = encode(F(0))
++    for i, name in enumerate(AXES[2:], 2):
++        lo, hi = box[i]
++        if lo == hi:
++            result["position_widths"][name] = encode(F(0))
++        else:
++            iv = get("I_" + name)
++            if iv is not None:
++                mid = (lo + hi) / 2
++                result["position_widths"][name] = width(mul(ri(lo - mid, hi - mid), iv))
++    return result
++
++
++def assemble_interior(box, value, previous=None, old_previous=None):
++    """Return the adopted new interval and same-stage old/new diagnostics.
++
++    Old center never tightens the adopted interval. Both independently valid
++    intervals are checked for consistency; their widths are only reported.
++    """
++    terms, old_center, position = [], value("I0"), ZERO
++    for i, (lo, hi) in enumerate(box):
++        term = ZERO
++        if lo < hi:
++            mid = (lo + hi) / 2
++            term = mul(ri(lo - mid, hi - mid), value("I_" + AXES[i]))
++            old_center = add(old_center, term)
++        terms.append(term)
++        if i >= 2:
++            position = add(position, term)
++    direct = value("D")
++    alo, ahi = box[4]
++    correction = ZERO if not ahi else mul(ri(alo * alo / 2, ahi * ahi / 2), value("Haa"))
++    even = add(value("base"), correction)
++    corners = {key: value("C_" + key) for key in ("00", "01", "10", "11")}
++    ds, dt = (hi - lo for lo, hi in box[:2])
++    ks, kt = value("K_s") if ds else None, value("K_t") if dt else None
++    shape, extrema = shape_range(corners, ks, kt, ds, dt)
++    equation3 = add(shape, position)
++    new_direct = intersect(equation3, direct)
++    new_stage = intersect(new_direct, even)
++    old_direct = intersect(old_center, direct)
++    old_stage = intersect(old_direct, even)
++    intersect(new_stage, old_stage)  # consistency only; not the adopted enclosure
++    result = new_stage if previous is None else intersect(previous, new_stage)
++    old_result = old_stage if old_previous is None else intersect(old_previous, old_stage)
++    intersect(result, old_result)
++    raw = {"direct": direct, "shape_pos": equation3, "even": even}
++    scheduled = interior_jobs(box)
++    diag = partial_diagnostics(box, lambda key: value(key) if key in scheduled else None)
++    eq5_terms = [F(0) if k is None else d * d / 8 * (max(F(0), k[1]) - min(F(0), k[0]))
++                 for k, d in ((ks, ds), (kt, dt))]
++    corner_span = max(v[1] for v in corners.values()) - min(v[0] for v in corners.values())
++    eq5 = corner_span + sum(eq5_terms) + position[1] - position[0]
++    diag.update(
++        status="MEASURED", reason=None,
++        eq5_s_width=encode(rounded(eq5_terms[0], True)),
++        eq5_t_width=encode(rounded(eq5_terms[1], True)),
++        eq5_bound_exact=str(eq5), eq5_bound_width_up=encode(rounded(eq5, True)),
++        corner_hull_width=encode(rounded(corner_span, True)),
++        eq3_shape_width=width(shape), eq3_width=width(equation3),
++        old_center_width=width(old_center),
++        shape_after_direct_width=width(new_direct),
++        shape_after_direct_even_width=width(new_stage),
++        old_center_after_direct_width=width(old_direct),
++        old_center_after_direct_even_width=width(old_stage),
++        new_cumulative_width=width(result), old_cumulative_width=width(old_result),
++        position_widths={name: width(term) for name, term in zip(AXES[2:], terms[2:])},
++        position_terms={name: ivjson(term) for name, term in zip(AXES[2:], terms[2:])},
++        position_interval=ivjson(position), shape_interval=ivjson(shape),
++        eq3_interval=ivjson(equation3), old_center_interval=ivjson(old_center),
++        old_stage_interval=ivjson(old_stage), old_cumulative_interval=ivjson(old_result),
++        extrema=extrema,
++    )
++    diag["flags"]["singular_lower_hessian"] = extrema["lower"]["singular_hessian"]
++    diag["flags"]["singular_upper_hessian"] = extrema["upper"]["singular_hessian"]
++    r2 = {
++        "status": "MEASURED", "axis_order": AXES,
++        "parameter_widths": [width(iv) for iv in terms],
++        "parameter_terms": [ivjson(iv) for iv in terms],
++        "angle_width": width(value("I0")), "center_width_before_intersection": width(old_center),
++        "intersection_width": width(result),
++        "omitted_zero_width_axes": [a for a, (lo, hi) in zip(AXES, box) if lo == hi],
++    }
++    nonpositive = None
++    for source, interval in (("old_center", old_center), ("old_stage", old_stage),
++                             ("old_cumulative", old_result)):
++        if interval[1] <= 0:
++            nonpositive = {"source": source, "interval": ivjson(interval)}
++            break
++    return result, {"shape_st": diag, "R2": r2, "nonpositive_witness": nonpositive,
++                    "components": {name: ivjson(iv) for name, iv in raw.items()},
++                    "stage_interval": ivjson(new_stage), "interval": ivjson(result)}
+--- baseline/tests/smoke_e4.py
++++ shape_st/tests/smoke_e4.py
+@@ -2,22 +2,23 @@
+ 
+ import argparse
+ import json
+-import select
+-import subprocess
+ import sys
+ import tempfile
+ import time
+ from fractions import Fraction as F
+ from pathlib import Path
++from types import SimpleNamespace
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ from bench_e4 import capture, make_budget, validate_receipt
+ from check_e4 import check_case, replay_partition
+-from e4_kernel import BoxEvaluation, Clock, EvaluationStopped, StagedIntegral, read_interval, width
+-from e4_support import STAGES, box_json, read_json, read_jsonl, write_json
+-from run_intervals import arr, combine, ivjson
+-from run_e4 import run_case
++from e4_kernel import EvaluationStopped
++from e4_support import (DESIGN_REF, LOCKED_FILES, SOURCE_COMMIT, box_json, box_volume,
++                        read_json, read_jsonl, sha256, source_lock, write_json)
++from interval_math import ivjson
++from run_e4 import partial_shape_telemetry, run_case, stage_timing
+ from samples import deg
++from shape_st import DIAGNOSTIC_FIELDS, partial_diagnostics
+ 
+ 
+ def expect(condition, message):
+@@ -48,7 +49,11 @@
+             interval = (F(-1), F(1))
+         else:
+             interval = (F(1), F(2))
+-        return interval, {"interval": ivjson(interval), "R2": {"status": "SYNTHETIC"}}
++        data = {"interval": ivjson(interval), "R2": {"status": "SYNTHETIC"}}
++        if low == 13:
++            data["nonpositive_witness"] = {"component": "synthetic-old-center",
++                                           "interval": ivjson((F(-1), F(0)))}
++        return interval, data
+ 
+     def close(self):
+         return None
+@@ -57,8 +62,12 @@
+ def test_partitions(directory):
+     budget = {"wall_budget_seconds": "3", "ratio": "1"}
+     for seed, top, goal in [(7, 8, "COVERED"), (8, 8, "BUDGET"), (9, 9, "INCONSISTENT"),
+-                            (10, 10, "PARTIAL"), (11, 11, "NONPOSITIVE"), (12, 12, "UNRESOLVED")]:
+-        box = ((F(seed), F(top)), deg(1), deg(0), deg(0), deg(0))
++                            (10, 10, "PARTIAL"), (11, 11, "NONPOSITIVE"),
++                            (12, 12, "UNRESOLVED"), (13, 13, "NONPOSITIVE")]:
++        box = ((F(seed), F(top)), (F(1), F(65, 64)), (F(0), F(1, 128)),
++               (F(0), F(1, 128)), (F(0), F(1, 1024)))
++        if seed == 12:
++            box = tuple(deg(pair[0]) for pair in box)
+         case = {"id": f"synthetic-{seed}", "box": box_json(box)}
+         output = directory / case["id"]
+         summary = run_case(case, output, directory, budget, lambda: False, evaluator=Synthetic)
+@@ -66,6 +75,8 @@
+         check_case(output, case)
+         if goal == "COVERED":
+             expect(summary["leaves"] == 2 and summary["evaluations"] == 6, summary)
++            expect(F(summary["covered_volume"]) == box_volume(box) > 0, summary)
++            expect(summary["pending_volume"] == "0" and summary["positive_lower_bound_boxes"] == 2, summary)
+             events = read_jsonl(output / "partition.jsonl")
+             expect([r["path"] for r in events] == [[], [0], [1]], events)
+             expect([r["panels"] for r in events] == [2048, 128, 512], events)
+@@ -80,8 +91,14 @@
+             rows = read_jsonl(output / "r2.jsonl")
+             expect(summary["pending_boxes"] == 1 and summary["evaluations"] == 0, summary)
+             expect(len(rows) == 1 and rows[0]["evaluation"] == "MISSING_PARTIAL"
+-                   and rows[0]["interval"] is None, rows)
+-    print("synthetic DFS, exact cover and six terminal states checked")
++                   and rows[0]["interval"] is None and rows[0]["shape_st"]["status"] == "MISSING_PARTIAL"
++                   and rows[0]["timing"]["unfinished_work_missing"], rows)
++        if seed == 13:
++            rows = read_jsonl(output / "r2.jsonl")
++            expect(summary["evaluations"] == 1 and summary["pending_boxes"] == 1, summary)
++            expect(rows[0]["panels"] == 128 and rows[0]["decision"] == "NONPOSITIVE"
++                   and rows[0]["nonpositive_witness"]["component"] == "synthetic-old-center", rows)
++    print("synthetic DFS, exact cover, six terminal states and independent nonpositive witness checked")
+ 
+ 
+ def test_bench(directory):
+@@ -100,70 +117,89 @@
+     print("synthetic eight-process timing receipts and exact median conversion checked")
+ 
+ 
+-def test_c_stage_io(kernel, stage_io):
+-    point = (deg(1), deg(1), deg(F(1, 9)), deg(F(1, 8)), deg(0))
+-    args = ["0", "2", "-1", *arr(point)]
+-    plain = subprocess.run([str(kernel), *args], text=True, capture_output=True, timeout=30, check=True)
+-    baseline = [json.loads(line) for line in plain.stdout.splitlines()]
+-    expect([row["panels"] for row in baseline] == list(STAGES), baseline)
+-    clock = Clock(time.monotonic_ns(), 30 * 10**9, lambda: False, lambda: None)
+-    staged = StagedIntegral(kernel, stage_io, args)
++def test_timing():
++    records = {
++        "D": {"new_integrand_calls": 7, "new_wall_ns": 101, "new_cpu_ns": 80,
++              "new_integrand_wall_ns": 70, "new_integrand_cpu_ns": 60},
++        "K_s": {"new_integrand_calls": 7, "new_wall_ns": 202, "new_cpu_ns": 160,
++                "new_integrand_wall_ns": 140, "new_integrand_cpu_ns": 120},
++        "C00": {"same_as": "D"},
++    }
++    row = stage_timing(records, 500, 10, F(2), True)
++    expect(row["integrand_calls"] == 14 and row["mean_integrand_wall_ns"] == "15", row)
++    expect(row["cpu_ns"] == 250 and row["curvature_integral_cpu_ns"] == 160, row)
++    expect(row["curvature_integral_wall_ns"] == 202, row)
++    expect(F(row["equivalent_seconds"]) == F(1, 4_000_000), row)
++    partial = stage_timing(records, 600, 12, F(2), False)
++    expect(partial["unfinished_work_missing"] and partial["status"] == "MISSING_PARTIAL", partial)
++    expect(partial["cpu_ns"] is None and partial["integrand_calls"] is None
++           and partial["curvature_integral_wall_ns"] is None
++           and partial["observed_completed_integrand_calls"] == 14
++           and partial["observed_completed_curvature_integral_wall_ns"] == 202, partial)
++    empty = stage_timing({}, 600, 12, F(2), False)
++    for name in ("integral_wall_ns", "integrand_calls", "curvature_integral_wall_ns",
++                 "curvature_integral_cpu_ns", "curvature_integrand_calls"):
++        expect(empty[name] is None and empty["observed_completed_" + name] == 0, empty)
++    expect(empty["cpu_ns"] is None and empty["observed_completed_kernel_cpu_ns"] == 0, empty)
++    del records["K_s"]["new_integrand_wall_ns"]
++    missing = stage_timing(records, 600, 12, F(2), False)
++    expect(missing["integrand_wall_ns"] is None
++           and missing["mean_integrand_wall_ns"] is None, missing)
++    print("synthetic alias counters, curvature time, unknown totals and observed-only lower bounds checked")
++
++
++def test_partial_schema():
++    box = (deg(2), (F(1), F(3, 2)), deg(0), (F(0), F(1, 16)), deg(0))
++    plain = partial_shape_telemetry(SimpleNamespace(box=box))
++    expected = partial_diagnostics(box, lambda _: None)
++    expect(set(DIAGNOSTIC_FIELDS) <= plain.keys(), plain)
++    expect(all(plain[key] == value for key, value in expected.items() if key != "reason"), plain)
++    expect(plain["eq5_s_width"] == ["0", 0] and plain["eq5_t_width"] is None, plain)
++    expect("eq5_width_s" not in plain and "center_width" not in plain, plain)
++
++    def broken():
++        raise ValueError("synthetic telemetry error")
++
++    fallback = partial_shape_telemetry(SimpleNamespace(box=box, telemetry_partial=broken))
++    expect(fallback["telemetry_error"] == "synthetic telemetry error"
++           and fallback["reason"] == "evaluation did not complete", fallback)
++    expect(fallback["flags"] == plain["flags"], fallback)
++    print("synthetic partial-telemetry schema and fallback error retention checked")
++
++
++def test_source_lock(directory):
++    root = directory / "synthetic-lock"
++    root.mkdir()
++    files = {}
++    for name in sorted(LOCKED_FILES):
++        path = root / name
++        path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_text("synthetic identity only\n", encoding="utf-8")
++        files[name] = sha256(path)
++    write_json(root / "SOURCE_LOCK.json", {
++        "scope_commit": SOURCE_COMMIT, "design_ref": DESIGN_REF, "files": files,
++    })
++    source_lock(root)
++    (root / "src/kernel.c").write_text("tampered synthetic identity\n", encoding="utf-8")
+     try:
+-        for expected in baseline:
+-            row = staged.advance(expected["panels"], clock)
+-            expect({field: row[field] for field in expected} == expected, row)
+-            if row["panels"] < STAGES[-1]:
+-                ready, _, _ = select.select([staged.process.stdout], [], [], 0.05)
+-                expect(not ready and staged.process.poll() is None, "stage pipe failed to pause")
+-    finally:
+-        staged.close()
+-    staged = StagedIntegral(kernel, stage_io, args)
+-    try:
+-        staged.advance(STAGES[0], clock)
+-    finally:
+-        staged.close()
+-    expect(staged.process.returncode == 0 and staged.stage == 1, "early stage shutdown failed")
+-    print("synthetic C point: all stage rows equal plain kernel, exact pause and early exit checked")
+-
+-
+-def test_c_assembly(kernel, stage_io):
+-    box = (deg(1), deg(1), (F(1, 9), F(1, 9) + F(1, 256)), deg(F(1, 8)), (F(0), F(1, 512)))
+-    clock = Clock(time.monotonic_ns(), 25 * 10**9, lambda: False, lambda: None)
+-    work = BoxEvaluation(kernel, stage_io, box, lambda _pid: None)
+-    try:
+-        result, rec = work.advance(128, None, clock)
+-        outcomes = {}
+-        for name, stage in work.records.items():
+-            outcomes[name] = [work.records[stage["same_as"]] if "same_as" in stage else stage]
+-        spec = {"box": box, "kind": "H", "D": "D", "center": "I0", "base": "base", "four": "Haa",
+-                "grad_axes": [2, 4], "gradients": ["I_q1", "I_a"]}
+-        components, expected = combine(spec, 0, outcomes)
+-        expect(result == expected and rec["components"] == {
+-            name: ivjson(iv) for name, iv in components.items()
+-        }, rec)
+-        expect(rec["R2"]["angle_width"] == width(read_interval(outcomes["I0"][0]["interval"])), rec)
+-        expect(rec["R2"]["omitted_zero_width_axes"] == ["s", "t", "q2"], rec)
+-        for name in ("I0", "I_q1", "I_a"):
+-            expect({"coarse_2R_sum", "composite_2R_sum", "width"} <= outcomes[name][0].keys(), name)
+-    finally:
+-        work.close()
+-    print("synthetic C box: unchanged E1–E3 assembly and R2 remainder fields checked")
++        source_lock(root)
++    except ValueError:
++        pass
++    else:
++        raise AssertionError("source lock accepted a changed artificial source")
++    print("synthetic source-lock change detection checked")
+ 
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--kernel", type=Path)
+-    parser.add_argument("--stage-io", type=Path)
+-    args = parser.parse_args()
+-    if bool(args.kernel) != bool(args.stage_io):
+-        parser.error("supply both --kernel and --stage-io for the optional small C smoke")
+-    with tempfile.TemporaryDirectory(prefix="astra-e4-smoke-") as temp:
++    parser.parse_args()
++    with tempfile.TemporaryDirectory(prefix="astra-shape-st-mock-") as temp:
+         directory = Path(temp)
+         test_partitions(directory)
+         test_bench(directory)
+-    if args.kernel:
+-        test_c_stage_io(args.kernel.resolve(), args.stage_io.resolve())
+-        test_c_assembly(args.kernel.resolve(), args.stage_io.resolve())
++        test_timing()
++        test_partial_schema()
++        test_source_lock(directory)
+ 
+ 
+ if __name__ == "__main__":
+--- baseline/tests/synthetic_jets.c
++++ shape_st/tests/synthetic_jets.c
+@@ -0,0 +1,156 @@
++/* Synthetic algebra only.  No angular panels, solve(), or E1-E4 targets.
++ * Build using the same declared MPFR/GMP development dependencies as kernel.
++ * The included main is called only with arguments that must be rejected. */
++#define main registered_kernel_main
++#include "../src/kernel.c"
++#undef main
++#include <unistd.h>
++
++static void same(I a,I b){assert(cmp(a.lo,b.lo)==0&&cmp(a.hi,b.hi)==0);}
++static void overlaps(I a,I b){assert(cmp(a.lo,b.hi)<=0&&cmp(b.lo,a.hi)<=0);}
++static void contains_q(I actual,mpq_t lo,mpq_t hi){
++ assert(cmp(actual.lo,rational(lo,DOWN))<=0);
++ assert(cmp(actual.hi,rational(hi,UP))>=0);
++}
++static unsigned long small_factorial(unsigned n){
++ unsigned long out=1;for(unsigned i=2;i<=n;i++)out*=i;return out;
++}
++
++/* Exact c_n recurrence in GMP rationals, unrelated to interval tables. */
++static void coefficient(mpq_t out,int n){
++ mpq_set_ui(out,2,1);
++ mpq_t scale;mpq_init(scale);
++ for(int m=1;m<n;m++){
++  mpq_set_ui(scale,(unsigned long)m*m,(unsigned long)(m+1)*(2*m+1));
++  mpq_mul(out,out,scale);
++ }
++ mpq_clear(scale);
++}
++static void endpoint_value(mpq_t out,int derivative,int a,int v){
++ int k=derivative+a+v;
++ if(k==0){mpq_set_ui(out,0,1);return;}
++ coefficient(out,k);
++ mpq_t scale;mpq_init(scale);
++ mpq_set_si(scale,k%2?-(long)small_factorial(k):(long)small_factorial(k),
++            small_factorial(a)*small_factorial(v));
++ mpq_canonicalize(scale);
++ mpq_mul(out,out,scale);mpq_clear(scale);
++}
++static void endpoint_series(void){
++ layout(2,0,4);
++ J g=constant(one);entry(&g,ix(1,0,0),one);entry(&g,ix(0,0,1),one);
++ mpq_t exact;mpq_init(exact);
++ for(int d=0;d<=2;d++){
++  J value=fun_derivative(g,d);
++  for(int a=0;a<=2;a++)for(int v=0;v<=4;v++){
++   endpoint_value(exact,d,a,v);
++   contains_q(at(&value,ix(a,0,v)),exact,exact);
++  }
++ }
++ mpq_clear(exact);
++ puts("PASS F, F', F'' jets at gamma=1 through F^(8)");
++}
++
++/* Exact finite-series and 5/2 first-omitted-term enclosure at gamma=1/2.
++ * Positive terms permit testing the complete interval, including the tail. */
++static void half_series_bounds(mpq_t lo,mpq_t hi,int derivative,int a,int v){
++ int k=derivative+a+v;
++ mpq_t sum,term,c,factor,tail;mpq_inits(sum,term,c,factor,tail,NULL);
++ mpq_set_ui(sum,0,1);mpq_set_ui(c,2,1);
++ for(int n=1;n<=97;n++){
++  if(n>=k){
++   mpq_set(term,c);
++   for(int j=0;j<k;j++){mpq_set_ui(factor,n-j,1);mpq_mul(term,term,factor);}
++   mpq_div_2exp(term,term,(mp_bitcnt_t)(n-k));
++   mpq_set_ui(factor,1,small_factorial(a)*small_factorial(v));
++   mpq_mul(term,term,factor);
++   if(n<=96)mpq_add(sum,sum,term);
++   else{mpq_set_ui(factor,5,2);mpq_mul(tail,term,factor);}
++  }
++  mpq_set_ui(factor,(unsigned long)n*n,(unsigned long)(n+1)*(2*n+1));
++  mpq_mul(c,c,factor);
++ }
++ mpq_set(lo,sum);mpq_add(hi,sum,tail);
++ if(k%2){mpq_neg(term,lo);mpq_neg(lo,hi);mpq_set(hi,term);}
++ mpq_clears(sum,term,c,factor,tail,NULL);
++}
++static void nonzero_series_tail(void){
++ layout(2,0,4);
++ J g=constant(dyadic(.5));entry(&g,ix(1,0,0),one);entry(&g,ix(0,0,1),one);
++ mpq_t lo,hi;mpq_inits(lo,hi,NULL);
++ for(int d=1;d<=2;d++){
++  J value=fun_derivative(g,d);
++  for(int a=0;a<=2;a++)for(int v=0;v<=4;v++){
++   half_series_bounds(lo,hi,d,a,v);
++   contains_q(at(&value,ix(a,0,v)),lo,hi);
++  }
++ }
++ mpq_clears(lo,hi,NULL);
++ puts("PASS shifted positive series and rigorous tail at gamma=1/2");
++}
++static void constant_only_bounds(void){
++ layout(2,0,4);
++ J original=constant((I){num(-3),num(4)});
++ for(int i=1;i<sz;i++)entry(&original,i,(I){num(-100-i),num(200+i)});
++ J bounded=jconstant_bound(original,(I){num(-2),num(2)});
++ assert(bounded.mask==original.mask);same(bounded.c[0],(I){num(-2),num(2)});
++ for(int i=1;i<sz;i++)same(at(&bounded,i),at(&original,i));
++ puts("PASS range intersection changes only jet constant term");
++}
++static J polynomial(long c,long a,long aa){
++ J out=constant(integer(c));
++ if(a)entry(&out,ix(1,0,0),integer(a));
++ if(aa)entry(&out,ix(2,0,0),integer(aa));
++ return out;
++}
++static void group_and_chain_algebra(void){
++ for(int direction=0;direction<2;direction++){
++  layout(2,2,0);
++  J S=constant(integer(2)),T=constant(integer(4));
++  if(direction==0)entry(&S,ix(0,1,0),one);else entry(&T,ix(0,1,0),one);
++  J xsq[3]={polynomial(1,1,0),polynomial(2,-1,1),polynomial(3,2,0)};
++  J ysq[3]={polynomial(2,0,1),polynomial(1,1,0),polynomial(4,-1,0)};
++  J ss=jsq(S),ll=jsq(jmul(S,T));
++  J d2=jplus(jplus(xsq[0],jmul(ss,xsq[1])),jmul(ll,xsq[2]));
++  J b2=jplus(jplus(ysq[0],jdiv(ysq[1],ss)),jdiv(ysq[2],ll));
++  J product=jmul(d2,b2),groups[3];
++  shape_groups(xsq,ysq,S,T,direction,groups);
++  J total=jplus(jplus(groups[0],groups[1]),groups[2]);
++  for(int i=0;i<sz;i++)same(at(&product,i),at(&total,i));
++  I sigma=integer(direction==0?2:4);
++  for(int a=0;a<=2;a++){
++   I minus_group=at(&groups[0],ix(a,0,0)),plus_group=at(&groups[2],ix(a,0,0));
++   same(times(sigma,at(&product,ix(a,1,0))),times(integer(2),minus(plus_group,minus_group)));
++   same(times(times(integer(2),square(sigma)),at(&product,ix(a,2,0))),
++        plus(times(integer(2),plus_group),times(integer(6),minus_group)));
++  }
++  ShapeRatios ratios=shape_ratios(groups,dyadic(1./1024));
++  assert(cmp(ratios.A.c[0].lo,num(-2))>=0&&cmp(ratios.A.c[0].hi,num(2))<=0);
++  assert(cmp(ratios.B.c[0].lo,num(0))>=0&&cmp(ratios.B.c[0].hi,num(6))<=0);
++  assert(cmp(ratios.T.c[0].lo,valueq("-25/12").lo)>=0&&cmp(ratios.T.c[0].hi,num(2))<=0);
++  J k=constant(dyadic(.5)),jac=constant(one);
++  entry(&k,ix(1,0,0),dyadic(1./16));entry(&jac,ix(1,0,0),dyadic(1./8));
++  J gamma=jdiv(k,invroot(product,1));
++  J direct=jmul(jmul(jac,k),fun(gamma));
++  J analytic=shape_formula(jac,k,direction==0?S:T,ratios);
++  for(int a=0;a<=2;a++)overlaps(times(integer(2),at(&direct,ix(a,2,0))),at(&analytic,ix(a,0,0)));
++ }
++ puts("PASS synthetic monomial grouping, pure shape derivatives, and chain rule");
++}
++static void reject_contact_cli(void){
++ char *args[]={"kernel","1","2","5","2","2","4","4","0","0","0","0","0","0",NULL};
++ alarm(2); /* A regression must never accidentally run a long integration. */
++ assert(registered_kernel_main(14,args)==2);
++ args[1]="2";assert(registered_kernel_main(14,args)==2);
++ args[1]="0";args[2]="3";assert(registered_kernel_main(14,args)==2);
++ alarm(0);
++ assert(integrand_calls==0&&integrand_wall_ns==0&&integrand_cpu_ns==0);
++ assert(elapsed_ns((struct timespec){5,900000000},(struct timespec){6,100000000})==UINT64_C(200000000));
++ puts("PASS contact/auto/non-H curvature requests rejected before evaluation");
++}
++int main(void){
++ tables();
++ endpoint_series();nonzero_series_tail();constant_only_bounds();group_and_chain_algebra();reject_contact_cli();
++ puts("SYNTHETIC_ONLY: no angular quadrature and no E1-E4 execution");
++ return 0;
++}
+--- baseline/tests/synthetic_schedule.py
++++ shape_st/tests/synthetic_schedule.py
+@@ -0,0 +1,138 @@
++"""Tiny artificial schedule/ledger checks. Never run an H integral or E1--E4."""
++import argparse
++import copy
++import json
++import sys
++import tempfile
++import threading
++from fractions import Fraction as F
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++import run_intervals as run
++from interval_math import ivjson
++
++
++def raw_stage(args, panels, number, value):
++    calls = (32 + 4 * ((panels - 32) // 3)) * 5
++    return dict(panels=panels, interval=ivjson((value, value)),
++                outer=ivjson((value, value)), legacy_outer=ivjson((value, value)),
++                grids={"contact": 0, "1x4": 0, "2x2": panels, "4x1": 0},
++                panel_calls=calls, integrand_calls=7 * calls,
++                integrand_wall_ns=100 * calls, integrand_cpu_ns=90 * calls,
++                process_cpu_ns=120 * calls,
++                coarse_2R_sum=["0", 0], composite_2R_sum=["0", 0])
++
++
++def main():
++    # Explicit artificial input prevents access to the registered sample list.
++    box = [(F(1), F(17, 16)), (F(1), F(9, 8)), (F(0), F(1, 64)),
++           (F(0), F(1, 128)), (F(0), F(1, 1024))]
++    point = [((lo + hi) / 2,) * 2 for lo, hi in box]
++    jobs, cases = run.tasks(e1_box=box, h_points=[point],
++                            h_boxes=[("artificial_box", box)], haa_indices=[0], contact_cases=[])
++    assert len(cases) == 5
++    assert {case["kind"] for case in cases} == {"E1", "H", "Haa"}
++    wide = next(case for case in cases if case["id"] == "artificial_box")
++    assert "K_s" in wide["jobs"] and "K_t" in wide["jobs"]
++    degenerate = next(case for case in cases if case["id"] == "V62_0")
++    assert "K_s" not in degenerate["jobs"] and "K_t" not in degenerate["jobs"]
++    assert len({degenerate["jobs"][name] for name in ("C_00", "C_01", "C_10", "C_11")}) == 1
++
++    outcomes = {}
++    for key, args in jobs.items():
++        value = F(1) if args[1:3] == ["2", "-1"] else F(0)
++        stages = []
++        for index, panels in enumerate(run.MAXSTAGES):
++            stages.append(run.validate_stage(raw_stage(args, panels, index, value), args, index,
++                                             stages[-1] if stages else None, 1_000_000 * (index + 1)))
++        outcomes[key] = dict(status="COMPLETE", stages=stages)
++    rows = run.aggregate_cases(cases, outcomes)
++    assert len(rows) == 5 and all(r["status"] == "ENCLOSED_PENDING_CHAT" for r in rows)
++    assert all(len(r["stages"]) == 3 for r in rows)
++    wide_row = next(row for row in rows if row["id"] == "artificial_box")
++    assert wide_row["stages"][-1]["shape_st"]["eq3_interval"] == ivjson((F(1), F(1)))
++    assert wide_row["stages"][-1]["measurements"]["curvature"]["planned_unique_jobs"] == 2
++
++    incomplete = copy.deepcopy(outcomes)
++    del incomplete[wide["jobs"]["K_s"]]
++    missing_rows = run.aggregate_cases(cases, incomplete)
++    missing = next(row for row in missing_rows if row["id"] == "artificial_box")
++    assert missing["status"] == "MISSING_PARTIAL" and len(missing["stages"]) == 3
++    assert all(r["interval"] is None and "K_s" in r["missing_integrals"] for r in missing["stages"])
++    assert missing["stages"][0]["shape_st"]["C_ij"]["00"]["status"] == "MEASURED"
++    assert missing["stages"][0]["shape_st"]["K_s"]["interval"] is None
++    assert missing["stages"][0]["measurements"]["curvature"]["new_integrand_wall_ns"] is None
++
++    c_failure = copy.deepcopy(outcomes)
++    c_failure[wide["jobs"]["K_s"]] = dict(status="INCONSISTENT", stages=[],
++                                          error="artificial C failure before first stage")
++    c_failed = next(row for row in run.aggregate_cases(cases, c_failure)
++                    if row["id"] == "artificial_box")
++    assert c_failed["status"] == "INCONSISTENT"
++    assert all(row["status"] == "INCONSISTENT" and row["interval"] is None
++               and row["inconsistent_jobs"] == [wide["jobs"]["K_s"]] for row in c_failed["stages"])
++
++    inconsistent = copy.deepcopy(outcomes)
++    for stage in inconsistent[wide["jobs"]["D"]]["stages"]:
++        stage["interval"] = ivjson((F(2), F(2)))
++    failed = next(r for r in run.aggregate_cases(cases, inconsistent) if r["id"] == "artificial_box")
++    assert failed["status"] == "INCONSISTENT"
++    assert failed["stages"][0]["integrals"]["D"]["row"]["interval"] == ivjson((F(2), F(2)))
++
++    for approval in (
++        argparse.Namespace(bundle_audit="1" * 40, judge_execution_approval=run.SCOPE_COMMIT, reference_registration="3" * 40),
++        argparse.Namespace(bundle_audit="1" * 40, judge_execution_approval="1" * 40, reference_registration="3" * 40),
++        argparse.Namespace(bundle_audit="1" * 7, judge_execution_approval="2" * 40, reference_registration="3" * 40),
++    ):
++        try:
++            run.approval_ids(approval)
++        except ValueError:
++            pass
++        else:
++            raise AssertionError("invalid approval identity accepted")
++
++    # A short fake process prints artificial constant intervals and counters.
++    # It does not import or invoke any numerical kernel.
++    with tempfile.TemporaryDirectory(prefix="shape-st-artificial-schedule-") as temporary:
++        root = Path(temporary)
++        summary = run.persist_aggregates(root, cases, c_failure,
++                                         {"kernel_sha256": "0" * 64, "reference_registration": "3" * 40,
++                                          "planned_integrals": len(jobs)})
++        assert summary["status"] == "INCONSISTENT"
++        cache = root / "integrals"
++        cache.mkdir()
++        spec = ["0", "2", "-1", *run.arr(point)]
++        key = run.idigest(spec)
++        raw = [raw_stage(spec, panels, i, F(1)) for i, panels in enumerate(run.MAXSTAGES)]
++        fake = root / "fake_kernel.py"
++        fake.write_text("#!" + sys.executable + "\nimport sys\nsys.stdout.write(" + repr("".join(json.dumps(r) + "\n" for r in raw)) + ")\n")
++        fake.chmod(0o700)
++        record = run.run_job(key, spec, cache, fake, threading.Event())
++        assert record["status"] == "COMPLETE", record
++        loaded = run.load_records(cache, {key: spec})
++        assert loaded[key]["status"] == "COMPLETE"
++        assert (cache / (key + ".stdout")).exists() and (cache / (key + ".stderr")).exists()
++        (cache / (key + ".stdout")).write_bytes(b"tampered\n")
++        assert run.load_records(cache, {key: spec})[key]["status"] == "MISSING_PARTIAL"
++
++        absent = threading.Event()
++        absent.set()
++        skipped_args = ["0", "4", "-1", *run.arr(point)]
++        skipped = run.run_job(run.idigest(skipped_args), skipped_args, cache, fake, absent)
++        assert skipped["started_at"] is None and skipped["stages"] == []
++        assert skipped["status"] == "MISSING_PARTIAL"
++        partial_args = ["0", "3", "-1", *run.arr(point)]
++        partial_key = run.idigest(partial_args)
++        failed_program = root / "partial_kernel.py"
++        failed_program.write_text("#!" + sys.executable + "\nimport sys\nsys.stdout.write(" + repr(json.dumps(raw[0]) + "\n") + ")\nsys.exit(7)\n")
++        failed_program.chmod(0o700)
++        partial = run.run_job(partial_key, partial_args, cache, failed_program, threading.Event())
++        assert partial["status"] == "MISSING_PARTIAL" and partial["returncode"] == 7
++        assert len(partial["stages"]) == 1
++        assert len(run.load_records(cache, {partial_key: partial_args})[partial_key]["stages"]) == 1
++    print("PASS: artificial schedule, aliases, three-stage assembly, missing/inconsistent rows, approvals, raw process records and checksums")
++
++
++if __name__ == "__main__":
++    main()
+--- baseline/tests/synthetic_shape_st.py
++++ shape_st/tests/synthetic_shape_st.py
+@@ -0,0 +1,101 @@
++"""Tiny artificial algebra checks only; no ellipsoid integral or numbered test."""
++import sys
++from fractions import Fraction as F
++from itertools import product
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from interval_math import ivjson, ri, unpack
++from shape_st import (assemble_interior, interior_jobs, partial_diagnostics,
++                      quadratic_extrema, quadratic_value, shape_range)
++
++
++def check_extrema():
++    cases = [
++        ("constant", (3, 0, 0, 0, 0, 0), (3, 3), True),
++        ("bilinear", (1, 2, -3, 0, 4, 0), (-2, 4), False),
++        ("interior minimum", (F(5, 9), -F(2, 3), -F(4, 3), 1, 0, 1), (0, F(8, 9)), False),
++        ("interior maximum", (-F(5, 9), F(2, 3), F(4, 3), -1, 0, -1), (-F(8, 9), 0), False),
++        ("singular valley", (1, -2, -2, 1, 2, 1), (0, 1), True),
++        ("flat direction", (F(1, 9), -F(2, 3), 0, 1, 0, 0), (0, F(4, 9)), True),
++        ("saddle", (0, 0, 0, 1, 0, -1), (-1, 1), False),
++    ]
++    for name, coefficients, expected, singular in cases:
++        bounds, record = quadratic_extrema(coefficients)
++        assert bounds == tuple(map(F, expected)), (name, bounds, expected)
++        assert record["singular_hessian"] is singular
++        for u, v in product((F(0), F(1, 3), F(1, 2), F(1)), repeat=2):
++            assert bounds[0] <= quadratic_value(coefficients, u, v) <= bounds[1]
++    print("PASS exact extrema: constant, bilinear, convex, concave, singular, flat, saddle")
++
++
++def check_curvature_and_degeneracy():
++    convex = lambda u, v: (u - F(1, 3)) ** 2 + (v - F(2, 3)) ** 2
++    corners = {f"{i}{j}": (convex(i, j),) * 2 for i, j in product(range(2), repeat=2)}
++    bounds, proof = shape_range(corners, (F(2), F(2)), (F(2), F(2)), F(1), F(1))
++    assert bounds == ri(0, F(8, 9))
++    uncertain = {k: (v[0] - F(1, 100), v[1] + F(1, 100)) for k, v in corners.items()}
++    bounds, _ = shape_range(uncertain, (F(-1), F(3)), (F(-2), F(4)), F(1), F(1))
++    for u, v in product((F(0), F(1, 3), F(1, 2), F(1)), repeat=2):
++        assert bounds[0] <= convex(u, v) <= bounds[1]
++    zero_s = {"00": (F(2), F(3)), "10": (F(2), F(3)),
++              "01": (F(4), F(5)), "11": (F(4), F(5))}
++    bounds, proof = shape_range(zero_s, None, (F(0), F(0)), F(0), F(2))
++    assert bounds == (F(2), F(5)) and proof["lower"]["singular_hessian"]
++    point = {k: (F(1, 3), F(2, 3)) for k in ("00", "01", "10", "11")}
++    assert shape_range(point, None, None, F(0), F(0))[0] == ri(F(1, 3), F(2, 3))
++    malformed = dict(zero_s, **{"10": (F(20), F(30))})
++    try:
++        shape_range(malformed, None, (F(0), F(0)), F(0), F(2))
++    except ValueError:
++        pass
++    else:
++        raise AssertionError("inconsistent zero-width corner aliases accepted")
++    print("PASS signed curvature, zero crossing, zero-width directions, exact outward conversion")
++
++
++def check_assembly():
++    # Artificial polynomial P=5+s*t+q1+2*q2+a²; not the research integrand.
++    box = ((F(1), F(3, 2)), (F(1), F(5, 4)), (F(0), F(1, 32)),
++           (F(0), F(1, 64)), (F(0), F(1, 64)))
++    mids = tuple((lo + hi) / 2 for lo, hi in box)
++    def poly(p):
++        s, t, q1, q2, a = p
++        return 5 + s * t + q1 + 2 * q2 + a * a
++    lows, highs = tuple(p[0] for p in box), tuple(p[1] for p in box)
++    values = {"D": ri(poly(lows), poly(highs)), "I0": ri(poly(mids), poly(mids)),
++              "base": ri(poly(lows[:4] + (F(0),)), poly(highs[:4] + (F(0),))),
++              "Haa": (F(2), F(2)), "I_s": box[1], "I_t": box[0],
++              "I_q1": (F(1), F(1)), "I_q2": (F(2), F(2)), "I_a": (F(0), F(1, 32)),
++              "K_s": (F(0), F(0)), "K_t": (F(0), F(0))}
++    for i, j in product(range(2), repeat=2):
++        v = poly((box[0][i], box[1][j]) + mids[2:])
++        values[f"C_{i}{j}"] = ri(v, v)
++    jobs = interior_jobs(box)
++    assert len(jobs) == 15 and jobs["K_s"][2] == "5" and jobs["K_t"][2] == "6"
++    assert jobs["K_s"][3:7] == ("1", "3/2", "1", "5/4")
++    assert jobs["K_s"][7:] == ("1/64", "1/64", "1/128", "1/128", "1/128", "1/128")
++    bound, data = assemble_interior(box, values.__getitem__)
++    for p in product(*[(lo, (lo + hi) / 2, hi) for lo, hi in box]):
++        assert bound[0] <= poly(p) <= bound[1]
++    diagnostic = data["shape_st"]
++    assert set(diagnostic["position_widths"]) == {"q1", "q2", "a"}
++    assert diagnostic["eq5_s_width"] == diagnostic["eq5_t_width"] == ["0", 0]
++    assert diagnostic["flags"]["curvature_contains_zero"] == {"s": True, "t": True}
++    bound2, data2 = assemble_interior(box, values.__getitem__, bound,
++                                     unpack(diagnostic["old_cumulative_interval"]))
++    assert bound == bound2 and data2["interval"] == ivjson(bound)
++    partial = partial_diagnostics(box, lambda name: values.get(name) if name in ("C_00", "K_s", "I_q1") else None)
++    assert partial["status"] == "MISSING_PARTIAL" and partial["C_ij"]["00"]["status"] == "MEASURED"
++    assert partial["C_ij"]["01"]["interval"] is None and partial["K_t"]["interval"] is None
++    assert partial["position_widths"]["q1"] is not None and partial["position_widths"]["q2"] is None
++    zero_box = tuple((x, x) for x in mids)
++    assert "K_s" not in interior_jobs(zero_box) and "K_t" not in interior_jobs(zero_box)
++    print("PASS 15-integral plan and artificial polynomial assembly; partial rows retained")
++
++
++if __name__ == "__main__":
++    check_extrema()
++    check_curvature_and_degeneracy()
++    check_assembly()
++    print("SYNTHETIC_ONLY: no H33 angular integral and no E1-E4 execution")
+--- baseline/tests/synthetic_stage.py
++++ shape_st/tests/synthetic_stage.py
+@@ -0,0 +1,119 @@
++"""Artificial stage records exercise the adapter without starting a process."""
++import io
++import sys
++from fractions import Fraction as F
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++import e4_kernel as adapter
++from interval_math import ivjson, ri
++from shape_st import assemble_interior, interior_jobs
++
++
++class Clock:
++    def poll(self):
++        return 0.1
++
++
++def constant_case():
++    # Loose interval bounds on the artificial constant polynomial 7.
++    box = ((F(1), F(3, 2)), (F(1), F(5, 4)), (F(0), F(1, 32)),
++           (F(0), F(1, 64)), (F(0), F(1, 64)))
++    jobs = interior_jobs(box)
++    values = {name: ((F(7), F(7)) if name in ("D", "I0", "base") or name.startswith("C_")
++                     else (F(0), F(0))) for name in jobs}
++    return box, jobs, values
++
++
++def check_adapter():
++    box, jobs, values = constant_case()
++    by_spec = {spec: values[name] for name, spec in jobs.items()}
++    created = []
++
++    class FakeIntegral:
++        def __init__(self, kernel, stage_io, args):
++            self.args = tuple(args)
++            self.process = SimpleNamespace(pid=123)
++            self.closed = False
++            self.errors = io.BytesIO(b"synthetic stderr")
++            self.last_raw_line = None
++            self.buffer = b""
++            created.append(self)
++
++        def advance(self, panels, clock):
++            return {"interval": ivjson(by_spec[self.args]), "panels": panels,
++                    "new_panel_calls": 1, "new_gauss_nodes": 4, "new_integrand_calls": 7,
++                    "new_wall_ns": 10, "new_cpu_ns": 9, "new_integrand_wall_ns": 8,
++                    "new_integrand_cpu_ns": 7}
++
++        def close(self):
++            self.closed = True
++
++    with patch.object(adapter, "StagedIntegral", FakeIntegral):
++        work = adapter.BoxEvaluation(Path("NO_EXECUTION"), Path("NO_EXECUTION"), box, lambda _: None)
++        prior = None
++        for panels in (128, 512, 2048):
++            prior, data = work.advance(panels, prior, Clock())
++            assert prior == (F(7), F(7)) and data["shape_st"]["status"] == "MEASURED"
++            assert data["nonpositive_witness"] is None
++        assert len(created) == len(set(jobs.values()))
++        work.close()
++        assert all(item.closed for item in created)
++
++        point = ((F(1), F(1)), (F(1), F(1)), (F(0), F(0)), (F(0), F(0)), (F(0), F(0)))
++        point_jobs = interior_jobs(point)
++        by_spec.update({spec: (F(7), F(7)) for spec in point_jobs.values()})
++        work = adapter.BoxEvaluation(Path("NO_EXECUTION"), Path("NO_EXECUTION"), point, lambda _: None)
++        result, data = work.advance(128, None, Clock())
++        assert all("same_as" in data["integrals"]["C_" + name] for name in ("00", "01", "10", "11"))
++        assert data["shape_st"]["K_s"]["status"] == "NOT_APPLICABLE_ZERO_WIDTH"
++        work.close()
++    print("PASS artificial adapter stages, integral reuse and degenerate corner aliases")
++
++
++def check_records():
++    obj = adapter.StagedIntegral.__new__(adapter.StagedIntegral)
++    obj.args = ["0", "2", "-1"]
++    obj.previous_calls = obj.previous_cpu_ns = obj.previous_integrand_wall_ns = obj.previous_integrand_cpu_ns = 0
++    for panels in (128, 512, 2048):
++        calls = (32 + 4 * ((panels - 32) // 3)) * 5
++        raw = {"panels": panels, "interval": ivjson(ri(1, 2)), "outer": ivjson(ri(1, 2)),
++               "legacy_outer": ivjson(ri(0, 3)), "grids": {"contact": 0, "1x4": 0, "2x2": panels, "4x1": 0},
++               "panel_calls": calls, "coarse_2R_sum": ["1", 0], "composite_2R_sum": ["1", 0],
++               "integrand_calls": 7 * calls, "process_cpu_ns": 100 * calls,
++               "integrand_wall_ns": 70 * calls, "integrand_cpu_ns": 60 * calls}
++        record = obj.validate(raw, panels)
++        assert record["new_integrand_calls"] == 7 * record["new_panel_calls"]
++        assert record["mean_integrand_wall_ns_exact"] == "10"
++    malformed = dict(raw, integrand_calls=0)
++    try:
++        obj.validate(malformed, 2048)
++    except ValueError:
++        pass
++    else:
++        raise AssertionError("malformed artificial counters accepted")
++    print("PASS artificial kernel counter/time validation")
++
++
++def check_old_nonpositive():
++    box, jobs, values = constant_case()
++    # All bounds enclose the artificial constant -1, while the old midpoint
++    # value alone is sharp enough to certify nonpositivity.
++    for name in values:
++        if name in ("D", "base") or name.startswith("C_"):
++            values[name] = (F(-2), F(2))
++    values["I0"] = (F(-2), F(-1))
++    result, data = assemble_interior(box, values.__getitem__)
++    assert result[1] > 0
++    assert data["nonpositive_witness"]["source"] == "old_center"
++    assert data["nonpositive_witness"]["interval"] == ivjson((F(-2), F(-1)))
++    print("PASS existing nonpositive stop witness retained without tightening the new interval")
++
++
++if __name__ == "__main__":
++    check_adapter()
++    check_records()
++    check_old_nonpositive()
++    print("SYNTHETIC_ONLY: no subprocess and no angular quadrature")

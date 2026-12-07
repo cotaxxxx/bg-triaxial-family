@@ -1,0 +1,5 @@
+synthetic DFS, exact cover, six terminal states and independent nonpositive witness checked
+synthetic eight-process timing receipts and exact median conversion checked
+synthetic alias counters, curvature time, unknown totals and observed-only lower bounds checked
+synthetic partial-telemetry schema and fallback error retention checked
+synthetic source-lock change detection checked

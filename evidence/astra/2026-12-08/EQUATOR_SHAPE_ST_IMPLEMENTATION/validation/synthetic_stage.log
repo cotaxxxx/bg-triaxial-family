@@ -1,0 +1,4 @@
+PASS artificial adapter stages, integral reuse and degenerate corner aliases
+PASS artificial kernel counter/time validation
+PASS existing nonpositive stop witness retained without tightening the new interval
+SYNTHETIC_ONLY: no subprocess and no angular quadrature
