@@ -1,0 +1,77 @@
+{
+  "cold_start": true,
+  "comparison_record": "BENCH_REFERENCE_COMPARISON.json SHA-256 88f37548c2cbacd6306b706e9db0f3f3e83daefc6405e143f133441e6873d5bd; fixed reference aaa101106737ebf2e178c26aa8ae8f0a1ad4df72:evidence/dig/2026-11-26/E4_PC_RESULT/E4_RESULT/bench (11 fixed file SHA-256 identities in comparison record); capture.json SHA-256 d9ac395f0f2dde9d6aa61ba785d10c11ace94de9f4e9e10b1512554657aa94b1",
+  "evaluations": [
+    "h33",
+    "w3"
+  ],
+  "host": "daybreak-works",
+  "operator": "Astra",
+  "rows": [
+    {
+      "same_interval_bits": {
+        "h33": true,
+        "w3": true
+      },
+      "v60_seconds": "25.84",
+      "worker": 1
+    },
+    {
+      "same_interval_bits": {
+        "h33": true,
+        "w3": true
+      },
+      "v60_seconds": "21.71",
+      "worker": 2
+    },
+    {
+      "same_interval_bits": {
+        "h33": true,
+        "w3": true
+      },
+      "v60_seconds": "20.13",
+      "worker": 3
+    },
+    {
+      "same_interval_bits": {
+        "h33": true,
+        "w3": true
+      },
+      "v60_seconds": "25.84",
+      "worker": 4
+    },
+    {
+      "same_interval_bits": {
+        "h33": true,
+        "w3": true
+      },
+      "v60_seconds": "26.51",
+      "worker": 5
+    },
+    {
+      "same_interval_bits": {
+        "h33": true,
+        "w3": true
+      },
+      "v60_seconds": "23.55",
+      "worker": 6
+    },
+    {
+      "same_interval_bits": {
+        "h33": true,
+        "w3": true
+      },
+      "v60_seconds": "26.41",
+      "worker": 7
+    },
+    {
+      "same_interval_bits": {
+        "h33": true,
+        "w3": true
+      },
+      "v60_seconds": "26.54",
+      "worker": 8
+    }
+  ],
+  "workers": 8
+}

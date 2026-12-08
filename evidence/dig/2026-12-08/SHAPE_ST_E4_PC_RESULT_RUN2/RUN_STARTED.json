@@ -1,0 +1,18 @@
+{
+  "approvals": {
+    "bundle_audit": "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+    "e1_e3_result_audit": "28442f5c1ccc9726652e0bc0071ff4fc27c01dbd",
+    "judge_e1_e3_approval": "c01e681a93661fd713161e408bb6625cb15b6932",
+    "judge_e4_execution_approval": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72"
+  },
+  "attempt": 2,
+  "automatic_retry": false,
+  "bundle_commit": "d0fe2b85ee229d3901efc57a694f52ccba3f5e3c",
+  "pid": 41451,
+  "previous_e4_result_commit": "2bf05698001fa898182d04f18e8e5077a8d4d345",
+  "previous_primary_result_commit": "5ea35bb34e65878737ed0063ea13e6051066d204",
+  "required_preceding_stage_registration": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/PRECEDING_STAGE_REGISTRATION.json",
+  "single_execution_latch": true,
+  "started_utc": "2026-12-08T20:52:40.109126+00:00",
+  "user_order_decision": "complete_third_register_then_e4_run2"
+}

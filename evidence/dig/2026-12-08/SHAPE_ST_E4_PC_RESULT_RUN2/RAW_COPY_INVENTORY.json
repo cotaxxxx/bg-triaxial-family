@@ -1,0 +1,1195 @@
+{
+  "archive_used": false,
+  "count": 132,
+  "files": [
+    {
+      "bytes": 33,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "BENCH_BUDGET.log",
+      "sha256": "d648705e71637d2c30802043d8b9c076bed151968bd60e8748c842d53836cab8",
+      "source_mtime_ns": 1796763188788270523,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/BENCH_BUDGET.log"
+    },
+    {
+      "bytes": 0,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "BENCH_CAPTURE.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_mtime_ns": 1796763161003686701,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/BENCH_CAPTURE.log"
+    },
+    {
+      "bytes": 519,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "BENCH_RECEIPT.log",
+      "sha256": "edc9767448bcf6101994d206c7ce39cfc45e0ef881b17372d4dc0bc7c7d923d5",
+      "source_mtime_ns": 1796763188736955351,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/BENCH_RECEIPT.log"
+    },
+    {
+      "bytes": 7560,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "BUILD.log",
+      "sha256": "899925abc5d7c172720b4a35909cfd1c0c31f8d2127120d1c59b4b898367645b",
+      "source_mtime_ns": 1796763161002660750,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/BUILD.log"
+    },
+    {
+      "bytes": 353,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "E2_REFERENCE_PROVENANCE.json",
+      "sha256": "c18d4d555d9894e77cc6db788338cfd2a756c9d0945597f6e6282fe3d2a50b6b",
+      "source_mtime_ns": 1796729227972400045,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/E2_REFERENCE_PROVENANCE.json"
+    },
+    {
+      "bytes": 1086,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "E4_CHECK.log",
+      "sha256": "555265574d12b56849eee0b1560043bc0e9320e9f4bd41a3dd6dfc0cebeb7f44",
+      "source_mtime_ns": 1796771439583196042,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/E4_CHECK.log"
+    },
+    {
+      "bytes": 2014,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "E4_RESULT_HASH_CHECK.log",
+      "sha256": "6b3c8de6bfca683209dc402712531d282d11b8cfcfdbfec220f1678b6496ef1f",
+      "source_mtime_ns": 1796771439643196027,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/E4_RESULT_HASH_CHECK.log"
+    },
+    {
+      "bytes": 1128,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "E4_RUN.log",
+      "sha256": "89d7cd4b76d7928d502629353fc339ed25226df3ff4b9184092c41ca8cbe3eb5",
+      "source_mtime_ns": 1796771439401196086,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/E4_RUN.log"
+    },
+    {
+      "bytes": 1726,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "INPUT_CHECK.log",
+      "sha256": "3b1ae83bf8393f248fd39f4284527cf6ef00525720e8cd894e8e92ab696ce62e",
+      "source_mtime_ns": 1796763160174663296,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/INPUT_CHECK.log"
+    },
+    {
+      "bytes": 2901,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "INPUT_IDENTITY.json",
+      "sha256": "522ec2cc500111173f1bc0fd775f6a93d76ee1ca172ef2278480f5d9a23f27c7",
+      "source_mtime_ns": 1796729116689567600,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/INPUT_IDENTITY.json"
+    },
+    {
+      "bytes": 1217,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "MANIFEST_CHECK.log",
+      "sha256": "43a420688a685aa0d0bc24cd334147ba4fcc80a38a483f16e0c9faca3dc75bb9",
+      "source_mtime_ns": 1796763160110663493,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/MANIFEST_CHECK.log"
+    },
+    {
+      "bytes": 9981,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "OPERATOR_EVENTS.jsonl",
+      "sha256": "c1ca706f5266ef2ea0a30da0a5ba02762528a10a35a1e8b9379580ebf66e4ec2",
+      "source_mtime_ns": 1796771439644973804,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/OPERATOR_EVENTS.jsonl"
+    },
+    {
+      "bytes": 3200,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "OPERATOR_PREFLIGHT.json",
+      "sha256": "93049040868caa81453b919b3baffc7110a3c75a22cc65064a0848bf326ea3cb",
+      "source_mtime_ns": 1796763160041175688,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/OPERATOR_PREFLIGHT.json"
+    },
+    {
+      "bytes": 11673,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "OPERATOR_RESULT.json",
+      "sha256": "e1514f89e98f0d887dbbe1276efe51947050dcbde023734db6307f27e672b55a",
+      "source_mtime_ns": 1796771439644973804,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/OPERATOR_RESULT.json"
+    },
+    {
+      "bytes": 1436,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "PRECEDING_STAGE_REGISTRATION.json",
+      "sha256": "31538065325081d2d97886ee494193c0dc2799b6525504ce5cc31a2e5c21cec8",
+      "source_mtime_ns": 1796763141095842624,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/PRECEDING_STAGE_REGISTRATION.json"
+    },
+    {
+      "bytes": 19007,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "PRIOR_SEQUENCE_CONTROLLER_SOURCE.txt",
+      "sha256": "965b849136bccd5f17784f2eeb066fcb0a2a88050b3143b494d144f139f32e44",
+      "source_mtime_ns": 1796763160029189654,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/PRIOR_SEQUENCE_CONTROLLER_SOURCE.txt"
+    },
+    {
+      "bytes": 1240,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "PRIOR_SEQUENCE_RESULT.json",
+      "sha256": "313c9f104990d0d3c1a95d34a72fa34bfe72e9f660c8bc330b5fbcab142ceac0",
+      "source_mtime_ns": 1796763160024875765,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/PRIOR_SEQUENCE_RESULT.json"
+    },
+    {
+      "bytes": 2633,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "REFERENCE_BENCH_PROVENANCE.json",
+      "sha256": "9e4e396cd365a1291093ece45eb36f7877cc03900f91e1396985d71a7f73d59e",
+      "source_mtime_ns": 1796729227972234536,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/REFERENCE_BENCH_PROVENANCE.json"
+    },
+    {
+      "bytes": 998,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "REFERENCE_MANIFEST_CHECK.log",
+      "sha256": "caa0d508950581fee541b89c924dc34d022130231a26da1ccddd4db4eda5a602",
+      "source_mtime_ns": 1796729116661165875,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/REFERENCE_MANIFEST_CHECK.log"
+    },
+    {
+      "bytes": 16045,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "RESUME_CONTROLLER_SOURCE.txt",
+      "sha256": "f2e8fb4a269d7cf75bda0f9c836de0063135dc66ae7ce7b954ac57ff45d98da0",
+      "source_mtime_ns": 1796763160034422436,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/RESUME_CONTROLLER_SOURCE.txt"
+    },
+    {
+      "bytes": 3517,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "RESUME_CONTROL_RECORD.json",
+      "sha256": "0d9936eea82bdb88abb052cf9c1e44e67d7ac75661dbd1bd48b6e7c41b7e49db",
+      "source_mtime_ns": 1796763160048663683,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/RESUME_CONTROL_RECORD.json"
+    },
+    {
+      "bytes": 1161,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "RESUME_OPERATOR_FINISHED_RECORD.json",
+      "sha256": "19894b6f8e994a3d387ab1448fb7dc126bac85fe0a79530d399d3fecf7701700",
+      "source_mtime_ns": 1796771439657135652,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/RESUME_OPERATOR_FINISHED_RECORD.json"
+    },
+    {
+      "bytes": 868,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "RUN_STARTED.json",
+      "sha256": "5de91c22edd43c7175c49800efb923435c4d96fa14d49d01bd078ad3c68fa45d",
+      "source_mtime_ns": 1796763160109228240,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/RUN_STARTED.json"
+    },
+    {
+      "bytes": 2950,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "TEXT_FILES_STAGED.json",
+      "sha256": "da1183c854730efc5b59603ca67a403b736cdb6b95a617b330e24994edfa7e37",
+      "source_mtime_ns": 1796729227972370865,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/TEXT_FILES_STAGED.json"
+    },
+    {
+      "bytes": 17361,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/BENCH_REFERENCE_COMPARISON.json",
+      "sha256": "88f37548c2cbacd6306b706e9db0f3f3e83daefc6405e143f133441e6873d5bd",
+      "source_mtime_ns": 1796763188715507805,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/BENCH_REFERENCE_COMPARISON.json"
+    },
+    {
+      "bytes": 240,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/BUDGET.json",
+      "sha256": "f059d26b6cb4b5af89e638af354cc905bca2d85d44c0ab0389ae4cbc89336310",
+      "source_mtime_ns": 1796763188788244734,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/BUDGET.json"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/bench_1.log",
+      "sha256": "1870ad7dd6ae102b1f217175109674c97704aa3355bc1c42260ebcfef2ca867c",
+      "source_mtime_ns": 1796763187044580694,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/bench_1.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/bench_2.log",
+      "sha256": "40158301c9e1ea9e917228f27ddee91e8957bf9f5c09295372ca9c45e26437a9",
+      "source_mtime_ns": 1796763182906593415,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/bench_2.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/bench_3.log",
+      "sha256": "0c99346c81bca98a5ad964d0a6adf344255b64dbb0fce801b29f99d945009b4b",
+      "source_mtime_ns": 1796763181327598269,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/bench_3.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/bench_4.log",
+      "sha256": "d114b5dcff3bb303c5dbf9d7b4d985319b4b3679856a893aded544365ae862de",
+      "source_mtime_ns": 1796763187027580746,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/bench_4.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/bench_5.log",
+      "sha256": "9860ea8a3177421e8118cca995384596b051600e6d1d85b26527821c55cf0c18",
+      "source_mtime_ns": 1796763187694578696,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/bench_5.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/bench_6.log",
+      "sha256": "6bde4db0c70ccce48948e327e06b3abd4c07c64cec0ec76ab5178b5477972e72",
+      "source_mtime_ns": 1796763184740587777,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/bench_6.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/bench_7.log",
+      "sha256": "3aea5577169c8d1c0fb5b1696f8f3234a7020dcb1459b18c62ec6e90cd4e53c1",
+      "source_mtime_ns": 1796763187609578957,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/bench_7.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/bench_8.log",
+      "sha256": "c4eee1503015c6d13eb9259093ca64ae362a7d62ad96cee838ca27b3e9aaae5f",
+      "source_mtime_ns": 1796763187725578601,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/bench_8.log"
+    },
+    {
+      "bytes": 2533,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/capture.json",
+      "sha256": "d9ac395f0f2dde9d6aa61ba785d10c11ace94de9f4e9e10b1512554657aa94b1",
+      "source_mtime_ns": 1796763188664085793,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/capture.json"
+    },
+    {
+      "bytes": 1657,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "bench/receipt.json",
+      "sha256": "1d210b857082f8637c522a2696238bdc55c73dcb07afa7d1e8125203b11fe674",
+      "source_mtime_ns": 1796763188732023406,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench/receipt.json"
+    },
+    {
+      "bytes": 226,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "build/BUILD.sha256",
+      "sha256": "807878eb7b9ba5cbcd02dc008c09aa32a2ab891bac02aab7ae2f7ebba994ba98",
+      "source_mtime_ns": 1796763161001660754,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/build/BUILD.sha256"
+    },
+    {
+      "bytes": 6014,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "build/ENVIRONMENT.txt",
+      "sha256": "e81f8964ea1b0fb2688ef595cb74801da8392cfdc81dd76c502a57810aa13841",
+      "source_mtime_ns": 1796763161002660750,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/build/ENVIRONMENT.txt"
+    },
+    {
+      "bytes": 130488,
+      "inline": true,
+      "mode": 509,
+      "registered_path": "build/kernel",
+      "sha256": "4cd75778758f467398fd33181b3b40b10e48a60b447c5e81ef633598d710048b",
+      "source_mtime_ns": 1796763160955660895,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/build/kernel"
+    },
+    {
+      "bytes": 15912,
+      "inline": true,
+      "mode": 509,
+      "registered_path": "build/stage_io.so",
+      "sha256": "c25a3d4ea8e69700c8953ce82eacf5c3dcdb349f89b343011b65dab0e97be9a6",
+      "source_mtime_ns": 1796763160980397358,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/build/stage_io.so"
+    },
+    {
+      "bytes": 16112,
+      "inline": true,
+      "mode": 509,
+      "registered_path": "build/versions",
+      "sha256": "36485b65fe6395ca03a2378522403300789afd2b36d200313e6ed52abcb06107",
+      "source_mtime_ns": 1796763160999026135,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/build/versions"
+    },
+    {
+      "bytes": 226,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/BUILD.sha256",
+      "sha256": "807878eb7b9ba5cbcd02dc008c09aa32a2ab891bac02aab7ae2f7ebba994ba98",
+      "source_mtime_ns": 1796763188848791620,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/BUILD.sha256"
+    },
+    {
+      "bytes": 6014,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/BUILD_ENVIRONMENT.txt",
+      "sha256": "e81f8964ea1b0fb2688ef595cb74801da8392cfdc81dd76c502a57810aa13841",
+      "source_mtime_ns": 1796763188848769940,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/BUILD_ENVIRONMENT.txt"
+    },
+    {
+      "bytes": 3887,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/E4_CASES.json",
+      "sha256": "f82844d02c5f4c3114187f5194daa3e044882d0d652db31c9e51ce2d6b730c74",
+      "source_mtime_ns": 1796763188848807760,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/E4_CASES.json"
+    },
+    {
+      "bytes": 6106,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/RESULT_SHA256SUMS.txt",
+      "sha256": "651c467b074579e96a5cfc6ba1279115bc45bc4845db6860b5e5a06bdbb80b53",
+      "source_mtime_ns": 1796771439415196082,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/RESULT_SHA256SUMS.txt"
+    },
+    {
+      "bytes": 1666,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/RUN.json",
+      "sha256": "cc0a2c8d171ae5ac6fcda9f2f4ead33f156fc1e092a2c64c465648776c16a250",
+      "source_mtime_ns": 1796763188850239999,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/RUN.json"
+    },
+    {
+      "bytes": 3332,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/SOURCE_LOCK.json",
+      "sha256": "ad1c5432ea929b97e6f6c96e32088058f02d6a863bd8b97f7c44c7826b969dc0",
+      "source_mtime_ns": 1796763188848823129,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/SOURCE_LOCK.json"
+    },
+    {
+      "bytes": 15756,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/SUMMARY.json",
+      "sha256": "da02650d91294f88baadda48e41a29d2aa2c30d14ceb9c81871bec859dfb5a08",
+      "source_mtime_ns": 1796771439403879439,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/SUMMARY.json"
+    },
+    {
+      "bytes": 17361,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/BENCH_REFERENCE_COMPARISON.json",
+      "sha256": "88f37548c2cbacd6306b706e9db0f3f3e83daefc6405e143f133441e6873d5bd",
+      "source_mtime_ns": 1796763188715507805,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/BENCH_REFERENCE_COMPARISON.json"
+    },
+    {
+      "bytes": 240,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/BUDGET.json",
+      "sha256": "f059d26b6cb4b5af89e638af354cc905bca2d85d44c0ab0389ae4cbc89336310",
+      "source_mtime_ns": 1796763188788244734,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/BUDGET.json"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/bench_1.log",
+      "sha256": "1870ad7dd6ae102b1f217175109674c97704aa3355bc1c42260ebcfef2ca867c",
+      "source_mtime_ns": 1796763187044580694,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/bench_1.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/bench_2.log",
+      "sha256": "40158301c9e1ea9e917228f27ddee91e8957bf9f5c09295372ca9c45e26437a9",
+      "source_mtime_ns": 1796763182906593415,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/bench_2.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/bench_3.log",
+      "sha256": "0c99346c81bca98a5ad964d0a6adf344255b64dbb0fce801b29f99d945009b4b",
+      "source_mtime_ns": 1796763181327598269,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/bench_3.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/bench_4.log",
+      "sha256": "d114b5dcff3bb303c5dbf9d7b4d985319b4b3679856a893aded544365ae862de",
+      "source_mtime_ns": 1796763187027580746,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/bench_4.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/bench_5.log",
+      "sha256": "9860ea8a3177421e8118cca995384596b051600e6d1d85b26527821c55cf0c18",
+      "source_mtime_ns": 1796763187694578696,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/bench_5.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/bench_6.log",
+      "sha256": "6bde4db0c70ccce48948e327e06b3abd4c07c64cec0ec76ab5178b5477972e72",
+      "source_mtime_ns": 1796763184740587777,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/bench_6.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/bench_7.log",
+      "sha256": "3aea5577169c8d1c0fb5b1696f8f3234a7020dcb1459b18c62ec6e90cd4e53c1",
+      "source_mtime_ns": 1796763187609578957,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/bench_7.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/bench_8.log",
+      "sha256": "c4eee1503015c6d13eb9259093ca64ae362a7d62ad96cee838ca27b3e9aaae5f",
+      "source_mtime_ns": 1796763187725578601,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/bench_8.log"
+    },
+    {
+      "bytes": 2533,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/capture.json",
+      "sha256": "d9ac395f0f2dde9d6aa61ba785d10c11ace94de9f4e9e10b1512554657aa94b1",
+      "source_mtime_ns": 1796763188664085793,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/capture.json"
+    },
+    {
+      "bytes": 1657,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/bench/receipt.json",
+      "sha256": "1d210b857082f8637c522a2696238bdc55c73dcb07afa7d1e8125203b11fe674",
+      "source_mtime_ns": 1796763188732023406,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/bench/receipt.json"
+    },
+    {
+      "bytes": 213,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/0,0,27,7,0/input.json",
+      "sha256": "30b0e56570bf283cbf6b7ea161228a0e08e718a0c946b3fb4535b3fd2554ecb2",
+      "source_mtime_ns": 1796763188893301321,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/0,0,27,7,0/input.json"
+    },
+    {
+      "bytes": 7279,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/0,0,27,7,0/leaves.jsonl",
+      "sha256": "3fe4e75a71c40d79491f4d5a03ab13e2a074d1ca99ef2e9597e1b515b9bf509e",
+      "source_mtime_ns": 1796771439380199192,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/0,0,27,7,0/leaves.jsonl"
+    },
+    {
+      "bytes": 17259,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/0,0,27,7,0/partition.jsonl",
+      "sha256": "9d94a1df08736cfe36eee97aeac166f647daf3574e93f5832024763f1e4b0288",
+      "source_mtime_ns": 1796771395265206796,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/0,0,27,7,0/partition.jsonl"
+    },
+    {
+      "bytes": 933,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/0,0,27,7,0/pending.jsonl",
+      "sha256": "a12aaa10da604f594535e86be2c934a7e8b13c6443d149b4ad6c22319a21570a",
+      "source_mtime_ns": 1796771439380316071,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/0,0,27,7,0/pending.jsonl"
+    },
+    {
+      "bytes": 4161020,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/0,0,27,7,0/r2.jsonl",
+      "sha256": "1d357a394a5b30debb2309deac7256d464df8c24056262d819759ed213321b13",
+      "source_mtime_ns": 1796771439361196095,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/0,0,27,7,0/r2.jsonl"
+    },
+    {
+      "bytes": 1969,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/0,0,27,7,0/summary.json",
+      "sha256": "ae621f1cbefd2cf12fb7bc8bcd6011c5ffcafb9e37187a36ad18a87ef4a42cb5",
+      "source_mtime_ns": 1796771439400689363,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/0,0,27,7,0/summary.json"
+    },
+    {
+      "bytes": 218,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/1,3,27,7,0/input.json",
+      "sha256": "d3962c41123112d1f4d3a5c056310505c9b45448a99fc119627d97803e38c4c4",
+      "source_mtime_ns": 1796763188893372670,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/1,3,27,7,0/input.json"
+    },
+    {
+      "bytes": 4674,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/1,3,27,7,0/leaves.jsonl",
+      "sha256": "57e12a0d14ffb45d0d4befb27fb1bb486ad94b637909b4b0d830591cc36b5547",
+      "source_mtime_ns": 1796771439380470221,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/1,3,27,7,0/leaves.jsonl"
+    },
+    {
+      "bytes": 11339,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/1,3,27,7,0/partition.jsonl",
+      "sha256": "affd25d377776effea0a4d349d1bd320c0558c06c3a9b578b4b9d7b4f521acee",
+      "source_mtime_ns": 1796771421907200331,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/1,3,27,7,0/partition.jsonl"
+    },
+    {
+      "bytes": 703,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/1,3,27,7,0/pending.jsonl",
+      "sha256": "212c18903d8b2e1a43dad7fab59456380a6f0600d58d3d77a68200782f36a6cb",
+      "source_mtime_ns": 1796771439380614050,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/1,3,27,7,0/pending.jsonl"
+    },
+    {
+      "bytes": 3280077,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/1,3,27,7,0/r2.jsonl",
+      "sha256": "e2a297935bbcc630d61f13453869bf6c0c807ce604e37c0cc02b2f4cb42d3ff0",
+      "source_mtime_ns": 1796771439361196095,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/1,3,27,7,0/r2.jsonl"
+    },
+    {
+      "bytes": 1955,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/1,3,27,7,0/summary.json",
+      "sha256": "c5a510e446239cff233222e4784297e33bd29c7af28e09d769541e50db613e6a",
+      "source_mtime_ns": 1796771439395361846,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/1,3,27,7,0/summary.json"
+    },
+    {
+      "bytes": 217,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,0,23,0/input.json",
+      "sha256": "09826852475b1e6935eb1a7fc181185522632efd35a8353527c6c85ffa4dd667",
+      "source_mtime_ns": 1796763188893982676,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,0,23,0/input.json"
+    },
+    {
+      "bytes": 4596,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,0,23,0/leaves.jsonl",
+      "sha256": "da5d0a6486d449c334c7fc2e810d4fe7af32bbb60f6346e4289fba536c3bc95c",
+      "source_mtime_ns": 1796771439381255507,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,0,23,0/leaves.jsonl"
+    },
+    {
+      "bytes": 11147,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,0,23,0/partition.jsonl",
+      "sha256": "31f49857ec095e0226bd7451dd208af1484cf45c1694039fee045bcebc42f873",
+      "source_mtime_ns": 1796771410241203162,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,0,23,0/partition.jsonl"
+    },
+    {
+      "bytes": 694,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,0,23,0/pending.jsonl",
+      "sha256": "48b1934cb463fd9d6139c18e08dc5d5fa8c5b02158fd0e03cdda1060efb6ad40",
+      "source_mtime_ns": 1796771439381386417,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,0,23,0/pending.jsonl"
+    },
+    {
+      "bytes": 3276572,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,0,23,0/r2.jsonl",
+      "sha256": "ada86be5147e07a7148248c72350acae633ab4d1141e073eb84e8066b1ced085",
+      "source_mtime_ns": 1796771439361196095,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,0,23,0/r2.jsonl"
+    },
+    {
+      "bytes": 1955,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,0,23,0/summary.json",
+      "sha256": "a38b4905567aebe0cb2e0834b417cf96eed455da89b90c66a10cb60ff0a13469",
+      "source_mtime_ns": 1796771439395361846,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,0,23,0/summary.json"
+    },
+    {
+      "bytes": 219,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,27,7,0/input.json",
+      "sha256": "5f38319f17990001fe3896eaaad3e32b8d44dc434ad0244b47ef1ab9183ff4ba",
+      "source_mtime_ns": 1796763188894307014,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,27,7,0/input.json"
+    },
+    {
+      "bytes": 4624,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,27,7,0/leaves.jsonl",
+      "sha256": "ddf98f4b16c03488ab52a052251dbee03314c074ae4d7abb64b7f7f9c5e7f1fb",
+      "source_mtime_ns": 1796771439379539475,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,27,7,0/leaves.jsonl"
+    },
+    {
+      "bytes": 11223,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,27,7,0/partition.jsonl",
+      "sha256": "0035fa41f2cf29fbcd721a71d8831b2a4588bb336948d7b09291b488919af20c",
+      "source_mtime_ns": 1796771429175198567,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,27,7,0/partition.jsonl"
+    },
+    {
+      "bytes": 712,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,27,7,0/pending.jsonl",
+      "sha256": "a4113399030c43dd7af7e3a437166fb9dc760b9d7732c15cdb73e7ca2d16fcbc",
+      "source_mtime_ns": 1796771439379574204,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,27,7,0/pending.jsonl"
+    },
+    {
+      "bytes": 3258354,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,27,7,0/r2.jsonl",
+      "sha256": "17ef6349e3caedeecca749fa770580425216b924bfc9adfd54fa9bed8e443e9f",
+      "source_mtime_ns": 1796771439361196095,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,27,7,0/r2.jsonl"
+    },
+    {
+      "bytes": 1954,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/2,5,27,7,0/summary.json",
+      "sha256": "bda30bb786bb193de583fa46a5581ae7933776efe2910a5b1c1d66996d509fe7",
+      "source_mtime_ns": 1796771439397090849,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/2,5,27,7,0/summary.json"
+    },
+    {
+      "bytes": 213,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,0,23,0/input.json",
+      "sha256": "4563c93c1ddf9c441841fb6ae0d46952f7f5154eb3c804a666291783fa1bc834",
+      "source_mtime_ns": 1796763188894910169,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,0,23,0/input.json"
+    },
+    {
+      "bytes": 4823,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,0,23,0/leaves.jsonl",
+      "sha256": "61437a9bdb42114fb49cb88aba6cff6df7de271b19f43a0422e121fbe0f3fb19",
+      "source_mtime_ns": 1796771439379470835,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,0,23,0/leaves.jsonl"
+    },
+    {
+      "bytes": 11019,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,0,23,0/partition.jsonl",
+      "sha256": "7a9c71e47e781fbf692f2b6ef9557328afa7271a6c1764cb37050864da6b0312",
+      "source_mtime_ns": 1796771379994210502,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,0,23,0/partition.jsonl"
+    },
+    {
+      "bytes": 457,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,0,23,0/pending.jsonl",
+      "sha256": "bbe36d523f8b9c2976e103375c6eb273939d2286ca661fa782e8d4c52b71751e",
+      "source_mtime_ns": 1796771439379539475,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,0,23,0/pending.jsonl"
+    },
+    {
+      "bytes": 3298807,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,0,23,0/r2.jsonl",
+      "sha256": "a9066843d483f86ed5404d479552214fe60b361aab40bf778ae8a8df4ba81bda",
+      "source_mtime_ns": 1796771439361196095,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,0,23,0/r2.jsonl"
+    },
+    {
+      "bytes": 1949,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,0,23,0/summary.json",
+      "sha256": "cf3e3a74e961e4a6c76f4265a1217042eabc0e8c9b09988c2a2dc7f0c0231e6b",
+      "source_mtime_ns": 1796771439392545938,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,0,23,0/summary.json"
+    },
+    {
+      "bytes": 214,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,10,0,0/input.json",
+      "sha256": "6b1813fab65683de876433a116133090d4c0d1de7b9047beaa695c5355ff4cc4",
+      "source_mtime_ns": 1796763188895561585,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,10,0,0/input.json"
+    },
+    {
+      "bytes": 4832,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,10,0,0/leaves.jsonl",
+      "sha256": "0ceab1c8f52082e5d11a61ab4fabdde4d6075447051b05b2e8c4eb4d77534af8",
+      "source_mtime_ns": 1796771439379539475,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,10,0,0/leaves.jsonl"
+    },
+    {
+      "bytes": 11035,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,10,0,0/partition.jsonl",
+      "sha256": "f5c02784c495042ebe01f926585a839077a3c0970189fd6a840ca8cf38db3971",
+      "source_mtime_ns": 1796771380178210457,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,10,0,0/partition.jsonl"
+    },
+    {
+      "bytes": 460,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,10,0,0/pending.jsonl",
+      "sha256": "8687b51f455b0eb7ff7461ac8e45c370151c59bdbd19999b8835a20df001543d",
+      "source_mtime_ns": 1796771439379574204,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,10,0,0/pending.jsonl"
+    },
+    {
+      "bytes": 3299982,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,10,0,0/r2.jsonl",
+      "sha256": "860dfbd1ad734e2afd041876290d552ca375eb323b71343161d8ab7be73c3ab1",
+      "source_mtime_ns": 1796771439361196095,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,10,0,0/r2.jsonl"
+    },
+    {
+      "bytes": 1959,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,10,0,0/summary.json",
+      "sha256": "6a1ccc840a23a4ee0e5deb0323b16e6a2e8183d5ebb0b5e0a68260c7e39f3e44",
+      "source_mtime_ns": 1796771439392425889,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,10,0,0/summary.json"
+    },
+    {
+      "bytes": 215,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,27,7,0/input.json",
+      "sha256": "420a3357672f03142e7fac5ff65eb48a30e0a548ca23523b6f96c6b9056934fd",
+      "source_mtime_ns": 1796763188896029861,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,27,7,0/input.json"
+    },
+    {
+      "bytes": 4859,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,27,7,0/leaves.jsonl",
+      "sha256": "10b482931996613a22e7be054b9e83c8461f0192ecb35ea1a629fe866b7563ce",
+      "source_mtime_ns": 1796771439367036409,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,27,7,0/leaves.jsonl"
+    },
+    {
+      "bytes": 11091,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,27,7,0/partition.jsonl",
+      "sha256": "e94fd3afa31d938f56e8370b59f78f6708a668dfe4f9739a5370a14332fc0a64",
+      "source_mtime_ns": 1796771437429196564,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,27,7,0/partition.jsonl"
+    },
+    {
+      "bytes": 467,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,27,7,0/pending.jsonl",
+      "sha256": "eb3db87b840a24732fe82eac28816bff9ac88cf18baab74bb4b8fcd3cb9fd624",
+      "source_mtime_ns": 1796771439367188318,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,27,7,0/pending.jsonl"
+    },
+    {
+      "bytes": 3247597,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,27,7,0/r2.jsonl",
+      "sha256": "0464cb50ca49a35dc70c1745d0223a273e2adcbd47047c5e4d2338b01c15e579",
+      "source_mtime_ns": 1796771439361196095,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,27,7,0/r2.jsonl"
+    },
+    {
+      "bytes": 1962,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,27,7,0/summary.json",
+      "sha256": "fcd8a82041a98ccad132b74d40898f6339d0d59a8370508a3311fe8b8010634a",
+      "source_mtime_ns": 1796771439380048222,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,27,7,0/summary.json"
+    },
+    {
+      "bytes": 215,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,4,15,0/input.json",
+      "sha256": "7ec54740deefec0c4e633d148da50ff0a66572949407d21b75948c96aea5f33a",
+      "source_mtime_ns": 1796763188895033458,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,4,15,0/input.json"
+    },
+    {
+      "bytes": 4845,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,4,15,0/leaves.jsonl",
+      "sha256": "14f07eb2f9c46aae2694b1e3fdd337385cb02066f9f7ccf2bdd0d3068357c225",
+      "source_mtime_ns": 1796771439379539475,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,4,15,0/leaves.jsonl"
+    },
+    {
+      "bytes": 11066,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,4,15,0/partition.jsonl",
+      "sha256": "bdb61c63be9d031ea61a651f695943a104bfc94814ae0a4ece6862e2ab093905",
+      "source_mtime_ns": 1796771422503200186,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,4,15,0/partition.jsonl"
+    },
+    {
+      "bytes": 463,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,4,15,0/pending.jsonl",
+      "sha256": "b3a903257427d3377580b069fd1268c4aaa39b916bafdfd361e5c3a2237ec6f8",
+      "source_mtime_ns": 1796771439379574204,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,4,15,0/pending.jsonl"
+    },
+    {
+      "bytes": 3253454,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,4,15,0/r2.jsonl",
+      "sha256": "51cf116e9b9b9e11f518038978321e0382e41c84d6c01a955dd84f960df0b9b1",
+      "source_mtime_ns": 1796771439361196095,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,4,15,0/r2.jsonl"
+    },
+    {
+      "bytes": 1962,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "e4_output/cases/3,7,4,15,0/summary.json",
+      "sha256": "c1c738ab39120be76a6dbbee0c59394892e6df16c917cb4213e32c683263394f",
+      "source_mtime_ns": 1796771439392425889,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/cases/3,7,4,15,0/summary.json"
+    },
+    {
+      "bytes": 147114,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/EQUATOR_SHAPE_ST_IMPLEMENTATION_20261208.tar.gz",
+      "sha256": "2b5a880dc5769f4efafc9c801ba1c1b7adbd8569ba6ecdc74ac7d12a7c7ee016",
+      "source_mtime_ns": 1796729115769725134,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION_20261208.tar.gz"
+    },
+    {
+      "bytes": 425,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/approved/E4_RUN2_RESUME_APPROVAL_IDENTITY.json",
+      "sha256": "2b6fe740050f1c0ee1109d764eae606f979da5505657b0f39fe25495f68b91c4",
+      "source_mtime_ns": 1796762895583350741,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/approved/E4_RUN2_RESUME_APPROVAL_IDENTITY.json"
+    },
+    {
+      "bytes": 3358,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RERUN_20261208.md",
+      "sha256": "b9caa888f97b13a6b5f496503a28f84a61bbb3afc362a95f3efa2c10f19ecaff",
+      "source_mtime_ns": 1796729116378224444,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RERUN_20261208.md"
+    },
+    {
+      "bytes": 1302,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RUN2_RESUME_20261209.md",
+      "sha256": "01fca1b083a76ac5e0d912c1dda6eadee5ea417327857be3e2936a104efcd594",
+      "source_mtime_ns": 1796762895583311901,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RUN2_RESUME_20261209.md"
+    },
+    {
+      "bytes": 3967,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/approved/JUDGE_ORDER_CHANGE_1c0a392_20261208.md",
+      "sha256": "cc508bde01f1e9cfac577bf9054998a36fe2ef3b0bc29637b0ba31ccbc414774",
+      "source_mtime_ns": 1796729116653517529,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/approved/JUDGE_ORDER_CHANGE_1c0a392_20261208.md"
+    },
+    {
+      "bytes": 21893,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/bench_receipt_record_run2.py",
+      "sha256": "9122a558ba96d0ea18de432a3e70e4462f9aeb54d6c2a051b4789d929f763e09",
+      "source_mtime_ns": 1796729227971866537,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/bench_receipt_record_run2.py"
+    },
+    {
+      "bytes": 7866,
+      "inline": true,
+      "mode": 420,
+      "registered_path": "provenance/bundle/MANIFEST.json",
+      "sha256": "ecde502c315861de2c50fbbd3a414e7f7dacb5b8a2579ccb3184fe95234241ef",
+      "source_mtime_ns": 0,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/MANIFEST.json"
+    },
+    {
+      "bytes": 4255,
+      "inline": true,
+      "mode": 420,
+      "registered_path": "provenance/bundle/MANIFEST.sha256",
+      "sha256": "6e99ed5bb89e049f1cb40bc8062b9479a35200ea941be3ef04747a6eb89b415c",
+      "source_mtime_ns": 0,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/MANIFEST.sha256"
+    },
+    {
+      "bytes": 11288,
+      "inline": true,
+      "mode": 420,
+      "registered_path": "provenance/bundle/README_PC.md",
+      "sha256": "93cd1f05903c90405cf348525b593ccba05cbb4fdbdaa2c118e030dda5855135",
+      "source_mtime_ns": 0,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/README_PC.md"
+    },
+    {
+      "bytes": 3332,
+      "inline": true,
+      "mode": 420,
+      "registered_path": "provenance/bundle/SOURCE_LOCK.json",
+      "sha256": "ad1c5432ea929b97e6f6c96e32088058f02d6a863bd8b97f7c44c7826b969dc0",
+      "source_mtime_ns": 0,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/SOURCE_LOCK.json"
+    },
+    {
+      "bytes": 14181,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/e4_register_once.py",
+      "sha256": "140658c26af6b45452fa206b3e851b956e69cb8503fea6173672d5e0b44e7f8b",
+      "source_mtime_ns": 1796729227971981637,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_register_once.py"
+    },
+    {
+      "bytes": 16195,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/operator_once.py",
+      "sha256": "d30b6405a51d8ed5560c546bbeae09c0c70ea3371d51e01cb6a76bcf9de0cbb7",
+      "source_mtime_ns": 1796729227971794628,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/operator_once.py"
+    },
+    {
+      "bytes": 34967,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/package_result.py",
+      "sha256": "155fdf1b32f6bd93f03466346e0f9a6f7dcd325c8ae53899c9a2b4418694da74",
+      "source_mtime_ns": 1796729227971935887,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/package_result.py"
+    },
+    {
+      "bytes": 3204,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/V60_ENDPOINT_COMPARISON.json",
+      "sha256": "0e499b3d5f1de83ac625ed5e25c2afab24bf054b0f85ae98858f90647f1f788e",
+      "source_mtime_ns": 1796729227972015327,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/V60_ENDPOINT_COMPARISON.json"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/bench_1.log",
+      "sha256": "218d9dc1bdca79178369ed2927755048b545d3e1e62dfd4688ed0ce6a14e40b0",
+      "source_mtime_ns": 1796729227972039167,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_1.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/bench_2.log",
+      "sha256": "d49a33c020ba07ec5edc5103ca4084b57fd06848e0f9d4824ccc862aaeb16e88",
+      "source_mtime_ns": 1796729227972061316,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_2.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/bench_3.log",
+      "sha256": "e35a635533f4da06cccc006cf355f259066e3e05183fdc1ee2d02bcf56583de0",
+      "source_mtime_ns": 1796729227972079146,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_3.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/bench_4.log",
+      "sha256": "62d0b91f7cd10206e0712a591e5ff7c49159b6f47797c724d6f1deb871842ae7",
+      "source_mtime_ns": 1796729227972097736,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_4.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/bench_5.log",
+      "sha256": "3e09e3eb0c75dd55228364f62eaad68cc4e0053e8c70d0a9206f6b12baba16ab",
+      "source_mtime_ns": 1796729227972118856,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_5.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/bench_6.log",
+      "sha256": "22adc227bcf17e03b5c07fc2485998c66d93b59fca2e94460b47758c65b4d0d1",
+      "source_mtime_ns": 1796729227972135806,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_6.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/bench_7.log",
+      "sha256": "a949b4476229d882132d77bbd26054e1a67faa496b9606042e30ebdda22e2021",
+      "source_mtime_ns": 1796729227972152146,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_7.log"
+    },
+    {
+      "bytes": 132,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/bench_8.log",
+      "sha256": "1ab5c659afba199cd56e6e7d1c4eb52f94505042f143e814cdb19fc11c17eebb",
+      "source_mtime_ns": 1796729227972168846,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_8.log"
+    },
+    {
+      "bytes": 2392,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/capture.json",
+      "sha256": "6dd03870415f8af8347962911b6889b0de8c8dbd11e3fcd4e533f385910b8fe8",
+      "source_mtime_ns": 1796729227972196406,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/capture.json"
+    },
+    {
+      "bytes": 1402,
+      "inline": true,
+      "mode": 436,
+      "registered_path": "provenance/reference_bench_20261126/receipt.json",
+      "sha256": "319f466224b0e99f7ebd6906fcd25b27ca309a36f3fd9e2626dbe035236b8c13",
+      "source_mtime_ns": 1796729227972215386,
+      "source_path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/receipt.json"
+    }
+  ],
+  "not_generated": []
+}

@@ -1,0 +1,54 @@
+{
+  "prepared_utc": "2026-12-08T11:25:16.689413+00:00",
+  "attempt": 2,
+  "bundle_commit": "d0fe2b85ee229d3901efc57a694f52ccba3f5e3c",
+  "approval_commit": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72",
+  "order_ruling_commit": "1c0a3928f80f7961f31a4da6e634a9c792f9979c",
+  "files": [
+    {
+      "path": "EQUATOR_SHAPE_ST_IMPLEMENTATION_20261208.tar.gz",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/bg-triaxial-family/d0fe2b85ee229d3901efc57a694f52ccba3f5e3c/evidence/astra/2026-12-08/EQUATOR_SHAPE_ST_IMPLEMENTATION_20261208.tar.gz",
+      "bytes": 147114,
+      "sha256": "2b5a880dc5769f4efafc9c801ba1c1b7adbd8569ba6ecdc74ac7d12a7c7ee016",
+      "git_blob": "41d54a7e65df32aed5691bb41516eecaf7e026e4"
+    },
+    {
+      "path": "V60_PC_BUNDLE.tar.gz",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/bg-triaxial-family/c25ba7bc2b044356896e948f6201f8ade77eb06d/calibration/V60/input/V60_PC_BUNDLE.tar.gz",
+      "bytes": 49138,
+      "sha256": "75c023743e6bcbfb561c4b88b31560da81036261d4d729969128fd6f0a2693af",
+      "git_blob": "9e8a1392936fd32bfc975ddbb5bed9000e632fee"
+    },
+    {
+      "path": "approved/JUDGE_APPROVAL_SHAPE_ST_E4_RERUN_20261208.md",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/bg-triaxial-family/aaa101106737ebf2e178c26aa8ae8f0a1ad4df72/evidence/chat/2026-12-08/JUDGE_APPROVAL_SHAPE_ST_E4_RERUN_20261208.md",
+      "bytes": 3358,
+      "sha256": "b9caa888f97b13a6b5f496503a28f84a61bbb3afc362a95f3efa2c10f19ecaff",
+      "git_blob": "7026be4ec2ea5da791e49c80fc969722423151b6"
+    },
+    {
+      "path": "approved/JUDGE_ORDER_CHANGE_1c0a392_20261208.md",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/bg-triaxial-family/1c0a3928f80f7961f31a4da6e634a9c792f9979c/evidence/chat/2026-12-08/JUDGE_APPROVAL_SHAPE_ST_E4_RERUN_20261208.md",
+      "bytes": 3967,
+      "sha256": "cc508bde01f1e9cfac577bf9054998a36fe2ef3b0bc29637b0ba31ccbc414774",
+      "git_blob": "4801c3c3bc36f300a9b0086d91a58e2c520761a1"
+    }
+  ],
+  "reference_environment": {
+    "python": "3.11.16 (main, Aug 22 2026, 04:35:05) [GCC 15.2.0]",
+    "numpy": "2.4.6",
+    "mpmath": "1.4.1",
+    "executable": "/home/daybreak/v60env/bin/python"
+  },
+  "reference_archive_commit": "c25ba7bc2b044356896e948f6201f8ade77eb06d",
+  "reference_bench_records_commit": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72",
+  "reference_bench_records_path": "evidence/dig/2026-11-26/E4_PC_RESULT/E4_RESULT/bench",
+  "reference_bundle_root": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bundle/V60_PC_BUNDLE",
+  "previous_e4_result_commit": "2bf05698001fa898182d04f18e8e5077a8d4d345",
+  "previous_primary_result_commit": "5ea35bb34e65878737ed0063ea13e6051066d204",
+  "numerical_execution_started": false,
+  "build_started": false,
+  "preparation_only_during_preceding_run": true,
+  "preceding_stage_must_be_registered_before_launch": true,
+  "old_build_or_output_reused": false
+}

@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""One authorized E4 RUN2 sequence after III registration; no process cwd scan.
+
+The scientific operator and its package/register helpers remain byte-identical.
+This controller does not rerun III, restart the failed overnight controller,
+change a calculation setting, add a timeout, or retry a failed invocation.
+"""
+from __future__ import annotations
+
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import resource
+import shutil
+import subprocess
+import time
+
+ROOT = Path('/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011')
+QROOT = Path('/home/daybreak/APPROVED_E4_RESUME_20261209')
+OLD = Path('/home/daybreak/APPROVED_SEQUENCE_20261208')
+CROOT = Path('/home/daybreak/LAGRANGE_CHECK_20261208_73875f0')
+RESUME_APPROVAL = 'd9d1f8f84f8e4033f89dfab27500952fe4ee9cbb'
+EXECUTION_APPROVAL = 'aaa101106737ebf2e178c26aa8ae8f0a1ad4df72'
+ORDER = '1c0a3928f80f7961f31a4da6e634a9c792f9979c'
+ORDER_DECISION = 'complete_third_register_then_e4_run2'
+PREFIX = 'evidence/dig/2026-12-08/SHAPE_ST_E4_PC_RESULT_RUN2'
+BRANCH = 'evidence/triaxial-chat'
+CHECK_BRANCH = 'dig/lagrange-points-check-result-20261208'
+APPROVAL_FILE = ROOT / 'approved/JUDGE_APPROVAL_SHAPE_ST_E4_RUN2_RESUME_20261209.md'
+APPROVAL_BLOB = '767f15312ae45a822052789a282ba06df98ca857'
+OLD_CONTROLLER_SHA = '965b849136bccd5f17784f2eeb066fcb0a2a88050b3143b494d144f139f32e44'
+RECEIPT_SHA = '9122a558ba96d0ea18de432a3e70e4462f9aeb54d6c2a051b4789d929f763e09'
+SCRIPTS = {
+    'E4_OPERATOR': ('operator_once.py', 'd30b6405a51d8ed5560c546bbeae09c0c70ea3371d51e01cb6a76bcf9de0cbb7'),
+    'E4_PACKAGE': ('package_result.py', '155fdf1b32f6bd93f03466346e0f9a6f7dcd325c8ae53899c9a2b4418694da74'),
+    'E4_REGISTER': ('e4_register_once.py', '140658c26af6b45452fa206b3e851b956e69cb8503fea6173672d5e0b44e7f8b'),
+}
+ENV = dict(os.environ, GIT_TERMINAL_PROMPT='0')
+state = {}
+
+
+class Stop(Exception):
+    pass
+
+
+def utc():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def data(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode()
+
+
+def new_json(path, value):
+    with path.open('xb') as stream:
+        stream.write(data(value))
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def obj(path):
+    value = json.loads(path.read_text(encoding='utf-8'))
+    if type(value) is not dict:
+        raise Stop('expected JSON object: ' + str(path))
+    return value
+
+
+def copy_new(source, target):
+    raw = source.read_bytes()
+    with target.open('xb') as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    if target.read_bytes() != raw:
+        raise Stop('snapshot bytes differ: ' + str(target))
+    return {'source_path': str(source), 'saved_path': str(target),
+            'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def update(status, stage, **detail):
+    state.update(status=status, stage=stage, updated_utc=utc(), **detail)
+    temporary = QROOT / 'RESUME_STATUS.json.tmp'
+    with temporary.open('wb') as stream:
+        stream.write(data(state))
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temporary, QROOT / 'RESUME_STATUS.json')
+    event = {'utc': state['updated_utc'], 'status': status, 'stage': stage, **detail}
+    with (QROOT / 'RESUME_EVENTS.jsonl').open('a', encoding='utf-8') as stream:
+        stream.write(json.dumps(event, ensure_ascii=False, sort_keys=True) + '\n')
+        stream.flush()
+    print(json.dumps(event, ensure_ascii=False, sort_keys=True), flush=True)
+
+
+def validate_predecessor():
+    record = obj(ROOT / 'PRECEDING_STAGE_REGISTRATION.json')
+    commit = record.get('commit')
+    expected = {'stage': 'LAGRANGE_CHECK', 'repository': 'cotaxxxx/GeoEnclosure',
+                'branch': CHECK_BRANCH, 'registration_complete': True,
+                'order_decision': ORDER_DECISION, 'order_ruling_commit': ORDER,
+                'registration_remote_verified': True,
+                'verified_remote_ref': 'refs/heads/' + CHECK_BRANCH,
+                'preceding_operator_finished': True}
+    if (not isinstance(commit, str) or re.fullmatch(r'[0-9a-f]{40}', commit) is None
+            or any(record.get(key) != value for key, value in expected.items())
+            or record.get('verified_remote_commit') != commit):
+        raise Stop('III registration and remote verification are not recorded')
+    registered = obj(CROOT / 'REGISTRATION_COMMIT.json')
+    pushed = obj(CROOT / 'PUSH_RESULT.json')
+    if (registered.get('commit') != commit or pushed.get('commit') != commit
+            or registered.get('branch') != CHECK_BRANCH or pushed.get('branch') != CHECK_BRANCH
+            or registered.get('prefix') != 'examples/lagrange-points/results'
+            or registered.get('source_copy_checks_passed') is not True
+            or registered.get('parent') != '3f173e8b8328a6a462a95049be9eff15dd2e1a7b'
+            or pushed.get('status') != 'CREATED' or pushed.get('returncode') != 0
+            or pushed.get('push_attempted') is not True):
+        raise Stop('III local registration records differ from remote-verified predecessor')
+    state['commits']['LAGRANGE_CHECK'] = commit
+    return record
+
+
+def prepare(predecessor):
+    for name in ('RUN_STARTED.json', 'OPERATOR_RESULT.json', 'bench', 'e4_output',
+                 'EQUATOR_SHAPE_ST_IMPLEMENTATION/build', 'OPERATOR_PREFLIGHT.json',
+                 'RESUME_CONTROL_RECORD.json', 'RESUME_CONTROLLER_SOURCE.txt',
+                 'RESUME_OPERATOR_FINISHED_RECORD.json'):
+        if (ROOT / name).exists():
+            raise Stop('E4 RUN2 prior execution/control artifact exists: ' + name)
+    for filename, expected in SCRIPTS.values():
+        if sha(ROOT / filename) != expected:
+            raise Stop('fixed operational helper changed: ' + filename)
+    if sha(ROOT / 'bench_receipt_record_run2.py') != RECEIPT_SHA:
+        raise Stop('fixed bench receipt helper changed')
+    raw = APPROVAL_FILE.read_bytes()
+    blob = hashlib.sha1(b'blob ' + str(len(raw)).encode('ascii') + b'\0' + raw).hexdigest()
+    if blob != APPROVAL_BLOB:
+        raise Stop('resume approval document differs from its fixed Git blob')
+    old_result = obj(OLD / 'SEQUENCE_RESULT.json')
+    if (old_result.get('status') != 'PARTIAL' or old_result.get('steps') != []
+            or old_result.get('commits') != {} or old_result.get('candidate_commits') != {}
+            or sha(OLD / 'approved_sequence_after_check.py') != OLD_CONTROLLER_SHA):
+        raise Stop('previous stopped controller metadata/source differs')
+    prior = [copy_new(OLD / 'SEQUENCE_RESULT.json', ROOT / 'PRIOR_SEQUENCE_RESULT.json'),
+             copy_new(OLD / 'approved_sequence_after_check.py', ROOT / 'PRIOR_SEQUENCE_CONTROLLER_SOURCE.txt')]
+    own = copy_new(Path(__file__).resolve(), ROOT / 'RESUME_CONTROLLER_SOURCE.txt')
+    memory = {key: value.strip() for line in Path('/proc/meminfo').read_text().splitlines()
+              for key, value in [line.split(':', 1)]
+              if key in {'MemTotal', 'MemAvailable', 'SwapTotal', 'SwapFree'}}
+    preflight = {
+        'schema': 'shape_e4_authorized_resume_preflight_v1', 'checked_utc': utc(),
+        'resume_approval_commit': RESUME_APPROVAL, 'execution_approval_commit': EXECUTION_APPROVAL,
+        'preceding_stage_registration': predecessor,
+        'preceding_stage_registration_sha256': sha(ROOT / 'PRECEDING_STAGE_REGISTRATION.json'),
+        'host': platform.node(), 'platform': platform.platform(), 'cpu_count': os.cpu_count(),
+        'cpu_affinity': sorted(os.sched_getaffinity(0)), 'load_average': list(os.getloadavg()),
+        'memory': memory, 'disk_usage_bytes': dict(shutil.disk_usage(ROOT)._asdict()),
+        'process_cwd_probe_omitted_by_judge': True,
+        'nonconcurrency_basis': 'III finished and its result registration was independently remote-verified before this controller launch',
+        'fixed_helpers_sha256': {name: value for name, value in SCRIPTS.values()},
+        'receipt_helper_sha256': RECEIPT_SHA, 'scientific_settings_changed': False,
+        'additional_time_or_memory_limit': False,
+    }
+    new_json(ROOT / 'OPERATOR_PREFLIGHT.json', preflight)
+    new_json(ROOT / 'RESUME_CONTROL_RECORD.json', {
+        'schema': 'shape_e4_resume_control_change_v1', 'recorded_utc': utc(),
+        'resume_approval_commit': RESUME_APPROVAL, 'execution_approval_commit': EXECUTION_APPROVAL,
+        'order_ruling_commit': ORDER, 'preceding_stage_registration': predecessor,
+        'prior_controller_status': old_result['status'], 'prior_failures': old_result.get('known_failures'),
+        'prior_controller_snapshots': prior, 'current_controller_snapshot': own,
+        'change': 'Use a new simple sequential controller; omit /proc/<pid>/cwd checks in this controller. Keep the existing E4 operator, bench helper, packager, and register helper byte-identical.',
+        'existing_packager_process_policy': 'Existing fixed packager retains scoped checks with OSError handling for inaccessible process links.',
+        'scientific_settings_changed': False, 'old_controller_restarted': False,
+        'iii_reexecuted': False, 'automatic_retry': False,
+    })
+
+
+def execute(label, argv):
+    record = {'stage': label, 'argv': argv, 'started_utc': utc(), 'pid': None,
+              'returncode': None, 'log': str(QROOT / (label + '.log'))}
+    state['steps'].append(record)
+    update('RUNNING', label, active_step=record)
+    before = time.monotonic()
+    cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
+    with Path(record['log']).open('xb') as log:
+        child = subprocess.Popen(argv, cwd=QROOT, env=ENV, stdin=subprocess.DEVNULL,
+                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        record['pid'] = child.pid
+        update('RUNNING', label, active_step=record)
+        record['returncode'] = child.wait()
+    after = resource.getrusage(resource.RUSAGE_CHILDREN)
+    record.update(finished_utc=utc(), wall_seconds=time.monotonic() - before,
+                  child_cpu_seconds=after.ru_utime + after.ru_stime - cpu.ru_utime - cpu.ru_stime)
+    update('RUNNING', label + '_EXITED', active_step=None, last_step=record)
+    return record
+
+
+def script_once(label, accept_nonzero=False):
+    filename, expected = SCRIPTS[label]
+    if sha(ROOT / filename) != expected:
+        raise Stop('fixed operational helper changed before invocation: ' + filename)
+    record = execute(label, ['python3', '-B', str(ROOT / filename)])
+    if record['returncode'] != 0:
+        state['known_failures'].append({'stage': label, 'returncode': record['returncode']})
+        if not accept_nonzero:
+            raise Stop(label + ' exited ' + str(record['returncode']))
+    return record
+
+
+def record_operator_end(run):
+    result = obj(ROOT / 'OPERATOR_RESULT.json')
+    latch = obj(ROOT / 'RUN_STARTED.json')
+    lines = (ROOT / 'OPERATOR_EVENTS.jsonl').read_text(encoding='utf-8').splitlines()
+    last = json.loads(lines[-1]) if lines else {}
+    if (latch.get('pid') != run['pid'] or last.get('stage') != 'OPERATOR_FINISHED'
+            or last.get('status') != result.get('status')
+            or result.get('status') not in {'COMPLETED_PENDING_CHAT', 'PARTIAL'}):
+        raise Stop('E4 operator final records are absent or inconsistent')
+    state['operator_status'] = result['status']
+    if result['status'] == 'PARTIAL':
+        state['known_failures'].append({'stage': 'E4_OPERATOR', 'status': 'PARTIAL', 'reason': result.get('reason')})
+    new_json(ROOT / 'RESUME_OPERATOR_FINISHED_RECORD.json', {
+        'schema': 'shape_e4_resume_operator_finished_v1', 'recorded_utc': utc(),
+        'resume_approval_commit': RESUME_APPROVAL, 'execution_approval_commit': EXECUTION_APPROVAL,
+        'operator_result_sha256': sha(ROOT / 'OPERATOR_RESULT.json'),
+        'operator_status': result['status'], 'operator_reason': result.get('reason'),
+        'operator_child_reaped': True, 'operator_step': run,
+        'preceding_registered_commit': state['commits']['LAGRANGE_CHECK'],
+        'controller_source_sha256': state['controller_source_sha256'],
+        'known_failures': state['known_failures'], 'automatic_retry': False,
+    })
+
+
+def verify_registration():
+    registered = obj(ROOT / 'REGISTRATION_COMMIT.json')
+    pushed = obj(ROOT / 'PUSH_RESULT.json')
+    commit = registered.get('commit')
+    state['candidate_commit'] = commit
+    if (not isinstance(commit, str) or re.fullmatch(r'[0-9a-f]{40}', commit) is None
+            or pushed.get('commit') != commit or pushed.get('status') != 'PUSHED'
+            or pushed.get('returncode') != 0 or pushed.get('push_attempted') is not True
+            or registered.get('branch') != BRANCH or pushed.get('branch') != BRANCH
+            or registered.get('prefix') != PREFIX
+            or registered.get('approval_commit') != EXECUTION_APPROVAL
+            or registered.get('order_ruling_commit') != ORDER
+            or registered.get('source_copy_checks_passed') is not True):
+        raise Stop('E4 registration metadata does not confirm the required push')
+    ref = 'refs/heads/' + BRANCH
+    checked = execute('E4_REMOTE_VERIFY', ['git', '-C', str(ROOT / 'registration_checkout'),
+                      'ls-remote', '--exit-code', '--heads',
+                      'https://github.com/cotaxxxx/bg-triaxial-family.git', ref])
+    lines = [line.split() for line in Path(checked['log']).read_text().splitlines() if line.strip()]
+    if checked['returncode'] != 0 or lines != [[commit, ref]]:
+        raise Stop('E4 remote ref did not verify the created commit; no retry')
+    state['commits']['E4_RUN2'] = commit
+    state['registration_status'] = 'REMOTE_VERIFIED'
+    update('RUNNING', 'E4_REGISTERED', registered_commit=commit)
+
+
+def main():
+    QROOT.mkdir(parents=True, exist_ok=True)
+    os.chdir(QROOT)
+    for name in ('RESUME_STARTED.json', 'RESUME_RESULT.json', 'RESUME_STATUS.json', 'RESUME_EVENTS.jsonl'):
+        if (QROOT / name).exists():
+            raise SystemExit('STOP: prior resume artifact exists; no restart: ' + name)
+    fields = Path('/proc/self/stat').read_text().rsplit(')', 1)[1].split()
+    started = utc()
+    state.update(schema='shape_e4_approved_resume_v1', pid=os.getpid(), process_start_ticks=int(fields[19]),
+                 started_utc=started, resume_approval_commit=RESUME_APPROVAL,
+                 e4_execution_approval=EXECUTION_APPROVAL, order_ruling_commit=ORDER,
+                 controller_source_sha256=sha(Path(__file__).resolve()), commits={}, steps=[],
+                 known_failures=[], automatic_retry=False, scientific_settings_changed=False,
+                 scientific_adoption='PENDING_CHAT_AND_JUDGE')
+    new_json(QROOT / 'RESUME_STARTED.json', state)
+    before = time.monotonic()
+    success = False
+    try:
+        update('RUNNING', 'RESUME_STARTED')
+        predecessor = validate_predecessor()
+        prepare(predecessor)
+        update('RUNNING', 'PREDECESSOR_AND_RESUME_RECORDS_CONFIRMED')
+        run = script_once('E4_OPERATOR', accept_nonzero=True)
+        record_operator_end(run)
+        script_once('E4_PACKAGE')
+        script_once('E4_REGISTER')
+        verify_registration()
+        success = True
+    except (Stop, OSError, ValueError, TypeError, KeyError, IndexError, KeyboardInterrupt) as exc:
+        state['known_failures'].append({'stage': state.get('stage'), 'error': type(exc).__name__ + ': ' + str(exc)})
+    finally:
+        update('COMPLETED' if success else 'PARTIAL', 'RESUME_FINISHED',
+               finished_utc=utc(), wall_seconds=time.monotonic() - before,
+               both_results_registered=success,
+               status_meaning='COMPLETED means original results registered; not mathematical acceptance',
+               stop_policy='No signals, retries, calculation restarts, or setting changes')
+        new_json(QROOT / 'RESUME_RESULT.json', state)
+    return 0 if success else 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

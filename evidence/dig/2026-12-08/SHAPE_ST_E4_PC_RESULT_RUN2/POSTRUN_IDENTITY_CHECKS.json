@@ -1,0 +1,1603 @@
+{
+  "checks": [
+    {
+      "kind": "copy_bytes",
+      "path": "BENCH_BUDGET.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "BENCH_CAPTURE.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "BENCH_RECEIPT.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "BUILD.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "E2_REFERENCE_PROVENANCE.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "E4_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "E4_RESULT_HASH_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "E4_RUN.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "INPUT_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "INPUT_IDENTITY.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "MANIFEST_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "OPERATOR_EVENTS.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "OPERATOR_PREFLIGHT.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "OPERATOR_RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "PRECEDING_STAGE_REGISTRATION.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "PRIOR_SEQUENCE_CONTROLLER_SOURCE.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "PRIOR_SEQUENCE_RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "REFERENCE_BENCH_PROVENANCE.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "REFERENCE_MANIFEST_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "RESUME_CONTROLLER_SOURCE.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "RESUME_CONTROL_RECORD.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "RESUME_OPERATOR_FINISHED_RECORD.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "RUN_STARTED.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "TEXT_FILES_STAGED.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/BENCH_REFERENCE_COMPARISON.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/BUDGET.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_1.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_2.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_3.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_4.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_5.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_6.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_7.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_8.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/capture.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/receipt.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "build/BUILD.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "build/ENVIRONMENT.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "build/kernel",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "build/stage_io.so",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "build/versions",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/BUILD.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/BUILD_ENVIRONMENT.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/E4_CASES.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/RESULT_SHA256SUMS.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/RUN.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/SOURCE_LOCK.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/SUMMARY.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/BENCH_REFERENCE_COMPARISON.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/BUDGET.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/bench_1.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/bench_2.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/bench_3.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/bench_4.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/bench_5.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/bench_6.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/bench_7.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/bench_8.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/capture.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/bench/receipt.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/0,0,27,7,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/0,0,27,7,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/0,0,27,7,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/0,0,27,7,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/0,0,27,7,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/0,0,27,7,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/1,3,27,7,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/1,3,27,7,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/1,3,27,7,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/1,3,27,7,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/1,3,27,7,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/1,3,27,7,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,0,23,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,0,23,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,0,23,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,0,23,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,0,23,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,0,23,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,27,7,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,27,7,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,27,7,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,27,7,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,27,7,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/2,5,27,7,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,0,23,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,0,23,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,0,23,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,0,23,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,0,23,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,0,23,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,10,0,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,10,0,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,10,0,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,10,0,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,10,0,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,10,0,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,27,7,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,27,7,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,27,7,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,27,7,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,27,7,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,27,7,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,4,15,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,4,15,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,4,15,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,4,15,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,4,15,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "e4_output/cases/3,7,4,15,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/EQUATOR_SHAPE_ST_IMPLEMENTATION_20261208.tar.gz",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/approved/E4_RUN2_RESUME_APPROVAL_IDENTITY.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RERUN_20261208.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RUN2_RESUME_20261209.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/approved/JUDGE_ORDER_CHANGE_1c0a392_20261208.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/bench_receipt_record_run2.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/bundle/MANIFEST.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/bundle/MANIFEST.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/bundle/README_PC.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/bundle/SOURCE_LOCK.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/e4_register_once.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/operator_once.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/package_result.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/V60_ENDPOINT_COMPARISON.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/bench_1.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/bench_2.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/bench_3.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/bench_4.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/bench_5.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/bench_6.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/bench_7.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/bench_8.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/capture.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_bench_20261126/receipt.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "producer_manifest",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/MANIFEST.sha256",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "kind": "producer_manifest_unchanged",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/MANIFEST.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "producer_manifest",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/build/BUILD.sha256",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "kind": "producer_manifest_unchanged",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/EQUATOR_SHAPE_ST_IMPLEMENTATION/build/BUILD.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "producer_manifest",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/RESULT_SHA256SUMS.txt",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "kind": "producer_manifest_unchanged",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/e4_output/RESULT_SHA256SUMS.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "bundle_commit",
+      "observed": "d0fe2b85ee229d3901efc57a694f52ccba3f5e3c",
+      "status": "PASS"
+    },
+    {
+      "kind": "approval_ids",
+      "observed": {
+        "bundle_audit": "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+        "e1_e3_result_audit": "28442f5c1ccc9726652e0bc0071ff4fc27c01dbd",
+        "judge_e1_e3_approval": "c01e681a93661fd713161e408bb6625cb15b6932",
+        "judge_e4_execution_approval": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72"
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "previous_registration",
+      "observed": "5ea35bb34e65878737ed0063ea13e6051066d204",
+      "status": "PASS"
+    },
+    {
+      "kind": "previous_e4_registration",
+      "observed": "2bf05698001fa898182d04f18e8e5077a8d4d345",
+      "status": "PASS"
+    },
+    {
+      "kind": "approved_attempt",
+      "status": "PASS"
+    },
+    {
+      "kind": "no_automatic_retry",
+      "status": "PASS"
+    },
+    {
+      "kind": "no_previous_attempt_reuse",
+      "status": "PASS"
+    },
+    {
+      "kind": "no_reexecution",
+      "status": "PASS"
+    },
+    {
+      "kind": "no_added_limits",
+      "status": "PASS"
+    },
+    {
+      "kind": "user_order_decision",
+      "status": "PASS"
+    },
+    {
+      "kind": "preceding_stage_registration_schema",
+      "status": "PASS"
+    },
+    {
+      "kind": "preceding_stage_operator_copy",
+      "status": "PASS"
+    },
+    {
+      "kind": "preceding_stage_record_sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "preceding_order_ruling_commit",
+      "status": "PASS"
+    },
+    {
+      "kind": "bundle_archive_sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "receipt_helper_sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "reference_commit",
+      "status": "PASS"
+    },
+    {
+      "kind": "reference_repository_path",
+      "status": "PASS"
+    },
+    {
+      "kind": "reference_hash_metadata",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/V60_ENDPOINT_COMPARISON.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_1.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_2.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_3.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_4.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_5.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_6.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_7.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/bench_8.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/capture.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "fixed_reference_file",
+      "path": "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/reference_bench_20261126/receipt.json",
+      "status": "PASS"
+    },
+    {
+      "commit": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72",
+      "expected_git_blob": "7026be4ec2ea5da791e49c80fc969722423151b6",
+      "kind": "approval_document_preserved",
+      "registered_paths": [
+        "provenance/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RERUN_20261208.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "commit": "1c0a3928f80f7961f31a4da6e634a9c792f9979c",
+      "expected_git_blob": "4801c3c3bc36f300a9b0086d91a58e2c520761a1",
+      "kind": "approval_document_preserved",
+      "registered_paths": [
+        "provenance/approved/JUDGE_ORDER_CHANGE_1c0a392_20261208.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "BENCH_BUDGET.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "BENCH_CAPTURE.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "BENCH_RECEIPT.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "BUILD.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "E2_REFERENCE_PROVENANCE.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "E4_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "E4_RESULT_HASH_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "E4_RUN.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "INPUT_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "INPUT_IDENTITY.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "MANIFEST_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "OPERATOR_EVENTS.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "OPERATOR_PREFLIGHT.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "OPERATOR_RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "PRECEDING_STAGE_REGISTRATION.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "PRIOR_SEQUENCE_CONTROLLER_SOURCE.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "PRIOR_SEQUENCE_RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "REFERENCE_BENCH_PROVENANCE.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "REFERENCE_MANIFEST_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "RESUME_CONTROLLER_SOURCE.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "RESUME_CONTROL_RECORD.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "RESUME_OPERATOR_FINISHED_RECORD.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "RUN_STARTED.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "TEXT_FILES_STAGED.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/BENCH_REFERENCE_COMPARISON.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/BUDGET.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_1.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_2.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_3.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_4.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_5.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_6.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_7.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_8.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/capture.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/receipt.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "build/BUILD.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "build/ENVIRONMENT.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "build/kernel",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "build/stage_io.so",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "build/versions",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/BUILD.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/BUILD_ENVIRONMENT.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/E4_CASES.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/RESULT_SHA256SUMS.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/RUN.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/SOURCE_LOCK.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/SUMMARY.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/BENCH_REFERENCE_COMPARISON.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/BUDGET.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/bench_1.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/bench_2.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/bench_3.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/bench_4.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/bench_5.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/bench_6.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/bench_7.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/bench_8.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/capture.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/bench/receipt.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/0,0,27,7,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/0,0,27,7,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/0,0,27,7,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/0,0,27,7,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/0,0,27,7,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/0,0,27,7,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/1,3,27,7,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/1,3,27,7,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/1,3,27,7,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/1,3,27,7,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/1,3,27,7,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/1,3,27,7,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,0,23,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,0,23,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,0,23,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,0,23,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,0,23,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,0,23,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,27,7,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,27,7,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,27,7,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,27,7,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,27,7,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/2,5,27,7,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,0,23,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,0,23,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,0,23,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,0,23,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,0,23,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,0,23,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,10,0,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,10,0,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,10,0,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,10,0,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,10,0,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,10,0,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,27,7,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,27,7,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,27,7,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,27,7,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,27,7,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,27,7,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,4,15,0/input.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,4,15,0/leaves.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,4,15,0/partition.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,4,15,0/pending.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,4,15,0/r2.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "e4_output/cases/3,7,4,15,0/summary.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/EQUATOR_SHAPE_ST_IMPLEMENTATION_20261208.tar.gz",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/approved/E4_RUN2_RESUME_APPROVAL_IDENTITY.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RERUN_20261208.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RUN2_RESUME_20261209.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/approved/JUDGE_ORDER_CHANGE_1c0a392_20261208.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/bench_receipt_record_run2.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/bundle/MANIFEST.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/bundle/MANIFEST.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/bundle/README_PC.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/bundle/SOURCE_LOCK.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/e4_register_once.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/operator_once.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/package_result.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/V60_ENDPOINT_COMPARISON.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/bench_1.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/bench_2.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/bench_3.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/bench_4.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/bench_5.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/bench_6.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/bench_7.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/bench_8.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/capture.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_bench_20261126/receipt.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "operator_record_unchanged",
+      "status": "PASS"
+    }
+  ],
+  "git_operations_performed": false,
+  "process_exit_after": {
+    "checked_utc": "2026-12-08T23:10:39.840017+00:00",
+    "excluded_packager_ancestor_pids": [
+      1,
+      5119,
+      9474,
+      9498,
+      9527,
+      9609,
+      9646,
+      9647,
+      9704,
+      41315,
+      50312
+    ],
+    "recorded_pgids": [
+      41482,
+      41483,
+      41514,
+      41692,
+      41935,
+      41966,
+      41997,
+      50279,
+      50311
+    ],
+    "recorded_pids": [
+      41451,
+      41482,
+      41483,
+      41514,
+      41692,
+      41935,
+      41966,
+      41997,
+      50279,
+      50311
+    ],
+    "scoped_processes": []
+  },
+  "process_exit_before": {
+    "checked_utc": "2026-12-08T23:10:39.717250+00:00",
+    "excluded_packager_ancestor_pids": [
+      1,
+      5119,
+      9474,
+      9498,
+      9527,
+      9609,
+      9646,
+      9647,
+      9704,
+      41315,
+      50312
+    ],
+    "recorded_pgids": [
+      41482,
+      41483,
+      41514,
+      41692,
+      41935,
+      41966,
+      41997,
+      50279,
+      50311
+    ],
+    "recorded_pids": [
+      41451,
+      41482,
+      41483,
+      41514,
+      41692,
+      41935,
+      41966,
+      41997,
+      50279,
+      50311
+    ],
+    "scoped_processes": []
+  },
+  "registration_checks_status": "PASS",
+  "scientific_code_executed": false,
+  "source_copy_checks_passed": true
+}

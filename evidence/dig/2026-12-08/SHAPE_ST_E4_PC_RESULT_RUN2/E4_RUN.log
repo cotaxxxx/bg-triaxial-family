@@ -1,0 +1,8 @@
+{"compute_ended_utc":"2026-12-08T23:10:39.365642+00:00","evaluations":111,"id":"3,7,27,7,0","leaves":17,"pending_boxes":4,"status":"BUDGET"}
+{"compute_ended_utc":"2026-12-08T23:10:39.378406+00:00","evaluations":113,"id":"3,7,10,0,0","leaves":17,"pending_boxes":4,"status":"BUDGET"}
+{"compute_ended_utc":"2026-12-08T23:10:39.378349+00:00","evaluations":112,"id":"3,7,4,15,0","leaves":17,"pending_boxes":4,"status":"BUDGET"}
+{"compute_ended_utc":"2026-12-08T23:10:39.378337+00:00","evaluations":113,"id":"3,7,0,23,0","leaves":17,"pending_boxes":4,"status":"BUDGET"}
+{"compute_ended_utc":"2026-12-08T23:10:39.379402+00:00","evaluations":112,"id":"2,5,0,23,0","leaves":16,"pending_boxes":6,"status":"BUDGET"}
+{"compute_ended_utc":"2026-12-08T23:10:39.378630+00:00","evaluations":112,"id":"1,3,27,7,0","leaves":16,"pending_boxes":6,"status":"BUDGET"}
+{"compute_ended_utc":"2026-12-08T23:10:39.378243+00:00","evaluations":111,"id":"2,5,27,7,0","leaves":16,"pending_boxes":6,"status":"BUDGET"}
+{"compute_ended_utc":"2026-12-08T23:10:39.378679+00:00","evaluations":142,"id":"0,0,27,7,0","leaves":24,"pending_boxes":8,"status":"BUDGET"}

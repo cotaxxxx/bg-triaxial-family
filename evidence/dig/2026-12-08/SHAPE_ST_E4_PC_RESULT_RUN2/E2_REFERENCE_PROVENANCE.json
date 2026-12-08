@@ -1,0 +1,8 @@
+{
+  "e2_reference_registration": "4eee810fa18cd38da054b7affa46c6be0d9c5ba7",
+  "previous_e1_e3_result_commit": "889b0f01fe2574067c0620b723579872ac15b4be",
+  "e1_e3_result_audit": "28442f5c1ccc9726652e0bc0071ff4fc27c01dbd",
+  "e1_e3_reexecuted": false,
+  "e2_reference_reexecuted": false,
+  "purpose": "Inherited reference registration metadata only."
+}

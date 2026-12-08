@@ -1,0 +1,29 @@
+{
+  "automatic_retry": false,
+  "controller_source_sha256": "f2e8fb4a269d7cf75bda0f9c836de0063135dc66ae7ce7b954ac57ff45d98da0",
+  "execution_approval_commit": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72",
+  "known_failures": [],
+  "operator_child_reaped": true,
+  "operator_reason": null,
+  "operator_result_sha256": "e1514f89e98f0d887dbbe1276efe51947050dcbde023734db6307f27e672b55a",
+  "operator_status": "COMPLETED_PENDING_CHAT",
+  "operator_step": {
+    "argv": [
+      "python3",
+      "-B",
+      "/home/daybreak/SHAPE_ST_E4_RUN2_20261208_aaa1011/operator_once.py"
+    ],
+    "child_cpu_seconds": 208.53966,
+    "finished_utc": "2026-12-08T23:10:39.649684+00:00",
+    "log": "/home/daybreak/APPROVED_E4_RESUME_20261209/E4_OPERATOR.log",
+    "pid": 41451,
+    "returncode": 0,
+    "stage": "E4_OPERATOR",
+    "started_utc": "2026-12-08T20:52:40.061004+00:00",
+    "wall_seconds": 8279.581171452002
+  },
+  "preceding_registered_commit": "1ed7e54092e216bac5aac3b65109eed8d2e9c654",
+  "recorded_utc": "2026-12-08T23:10:39.657060+00:00",
+  "resume_approval_commit": "d9d1f8f84f8e4033f89dfab27500952fe4ee9cbb",
+  "schema": "shape_e4_resume_operator_finished_v1"
+}

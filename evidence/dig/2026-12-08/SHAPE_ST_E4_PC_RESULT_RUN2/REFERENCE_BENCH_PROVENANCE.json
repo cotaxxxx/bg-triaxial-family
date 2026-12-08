@@ -1,0 +1,65 @@
+{
+  "approval_git_blob": "7026be4ec2ea5da791e49c80fc969722423151b6",
+  "approval_path": "evidence/chat/2026-12-08/JUDGE_APPROVAL_SHAPE_ST_E4_RERUN_20261208.md",
+  "check": "Only byte hashes, Git blob identities and Python AST syntax checked; no helper, benchmark, kernel or numerical test executed.",
+  "commit": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72",
+  "files": {
+    "V60_ENDPOINT_COMPARISON.json": {
+      "bytes": 3204,
+      "git_blob": "b63344f9b781de7d0fba81f2b32ca355ac17fafc",
+      "sha256": "0e499b3d5f1de83ac625ed5e25c2afab24bf054b0f85ae98858f90647f1f788e"
+    },
+    "bench_1.log": {
+      "bytes": 132,
+      "git_blob": "bed438009082f081741e4625b9288cf46a071801",
+      "sha256": "218d9dc1bdca79178369ed2927755048b545d3e1e62dfd4688ed0ce6a14e40b0"
+    },
+    "bench_2.log": {
+      "bytes": 132,
+      "git_blob": "4de948f5bbb42aa4196f5d2867fa078b1fa12ed2",
+      "sha256": "d49a33c020ba07ec5edc5103ca4084b57fd06848e0f9d4824ccc862aaeb16e88"
+    },
+    "bench_3.log": {
+      "bytes": 132,
+      "git_blob": "892e2f6f1c149b79a968e35233787661f698873e",
+      "sha256": "e35a635533f4da06cccc006cf355f259066e3e05183fdc1ee2d02bcf56583de0"
+    },
+    "bench_4.log": {
+      "bytes": 132,
+      "git_blob": "5e585c362212197fd9819d32367750a8ad483873",
+      "sha256": "62d0b91f7cd10206e0712a591e5ff7c49159b6f47797c724d6f1deb871842ae7"
+    },
+    "bench_5.log": {
+      "bytes": 132,
+      "git_blob": "615d02f5543cc228254c519fb35f35b9fc21b4f6",
+      "sha256": "3e09e3eb0c75dd55228364f62eaad68cc4e0053e8c70d0a9206f6b12baba16ab"
+    },
+    "bench_6.log": {
+      "bytes": 132,
+      "git_blob": "b927e3e92d7efc6715e58174c16f0bf784aa8b6b",
+      "sha256": "22adc227bcf17e03b5c07fc2485998c66d93b59fca2e94460b47758c65b4d0d1"
+    },
+    "bench_7.log": {
+      "bytes": 132,
+      "git_blob": "81e90512fc0507532cc0ddd07accd8422e193be1",
+      "sha256": "a949b4476229d882132d77bbd26054e1a67faa496b9606042e30ebdda22e2021"
+    },
+    "bench_8.log": {
+      "bytes": 132,
+      "git_blob": "9d12c32fbc96c7851697aef1d47973b40cfcd99e",
+      "sha256": "1ab5c659afba199cd56e6e7d1c4eb52f94505042f143e814cdb19fc11c17eebb"
+    },
+    "capture.json": {
+      "bytes": 2392,
+      "git_blob": "a33de952418c12cba733286e5ef577a48e02edcc",
+      "sha256": "6dd03870415f8af8347962911b6889b0de8c8dbd11e3fcd4e533f385910b8fe8"
+    },
+    "receipt.json": {
+      "bytes": 1402,
+      "git_blob": "99a1e33136106e73b74ab06c4c0a8b5a40d8054e",
+      "sha256": "319f466224b0e99f7ebd6906fcd25b27ca309a36f3fd9e2626dbe035236b8c13"
+    }
+  },
+  "path": "evidence/dig/2026-11-26/E4_PC_RESULT/E4_RESULT/bench",
+  "repository": "cotaxxxx/bg-triaxial-family"
+}

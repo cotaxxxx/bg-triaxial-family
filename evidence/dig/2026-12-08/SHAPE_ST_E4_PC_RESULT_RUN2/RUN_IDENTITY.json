@@ -1,0 +1,109 @@
+{
+  "approval_documents": {
+    "1c0a3928f80f7961f31a4da6e634a9c792f9979c": [
+      "provenance/approved/JUDGE_ORDER_CHANGE_1c0a392_20261208.md"
+    ],
+    "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72": [
+      "provenance/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RERUN_20261208.md"
+    ]
+  },
+  "approval_section_4_superseded_by_section_5": true,
+  "approvals": {
+    "bundle_audit": "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+    "e1_e3_result_audit": "28442f5c1ccc9726652e0bc0071ff4fc27c01dbd",
+    "judge_e1_e3_approval": "c01e681a93661fd713161e408bb6625cb15b6932",
+    "judge_e4_execution_approval": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72"
+  },
+  "archive_storage": null,
+  "attempt": 2,
+  "automatic_retry": false,
+  "bundle_commit": "d0fe2b85ee229d3901efc57a694f52ccba3f5e3c",
+  "e4_native_case_statuses": [
+    {
+      "id": "0,0,27,7,0",
+      "status": "BUDGET"
+    },
+    {
+      "id": "1,3,27,7,0",
+      "status": "BUDGET"
+    },
+    {
+      "id": "2,5,0,23,0",
+      "status": "BUDGET"
+    },
+    {
+      "id": "2,5,27,7,0",
+      "status": "BUDGET"
+    },
+    {
+      "id": "3,7,0,23,0",
+      "status": "BUDGET"
+    },
+    {
+      "id": "3,7,4,15,0",
+      "status": "BUDGET"
+    },
+    {
+      "id": "3,7,10,0,0",
+      "status": "BUDGET"
+    },
+    {
+      "id": "3,7,27,7,0",
+      "status": "BUDGET"
+    }
+  ],
+  "evidence_grade": "DIAGNOSTIC_ONLY",
+  "finished_utc": "2026-12-08T23:10:39.644747+00:00",
+  "frozen_utc": "2026-12-08T23:10:39.841153+00:00",
+  "main_launched": true,
+  "operator_reason": null,
+  "operator_status": "COMPLETED_PENDING_CHAT",
+  "order_ruling_commit": "1c0a3928f80f7961f31a4da6e634a9c792f9979c",
+  "original_manifests_modified": false,
+  "preceding_stage_registration": {
+    "branch": "dig/lagrange-points-check-result-20261208",
+    "commit": "1ed7e54092e216bac5aac3b65109eed8d2e9c654",
+    "e4_execution_approval": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72",
+    "e4_resume_approval": "d9d1f8f84f8e4033f89dfab27500952fe4ee9cbb",
+    "order_decision": "complete_third_register_then_e4_run2",
+    "order_ruling_commit": "1c0a3928f80f7961f31a4da6e634a9c792f9979c",
+    "preceding_operator_finished": true,
+    "preceding_operator_record_sha256": "d055caea702bffdb369f1693ac4096a28393b74edc9a94df7652b90875a0693c",
+    "preceding_operator_status": "COMPLETED_PENDING_CHAT",
+    "preceding_recorded_job_pids_still_active": [],
+    "process_check_method": "known recorded PID/stat only; no cwd probe",
+    "registration_complete": true,
+    "registration_remote_verified": true,
+    "registration_resume_approval": "a83f248550b25cce3704de068aaaebd3f95641d5",
+    "remote_verification_method": "GitHub connected GET git/ref/heads/dig/lagrange-points-check-result-20261208 matched local committed and pushed commit",
+    "remote_verification_url": "https://api.github.com/repos/cotaxxxx/GeoEnclosure/git/ref/heads/dig/lagrange-points-check-result-20261208",
+    "remote_verified_utc": "2026-12-08T20:52:21.095728+00:00",
+    "repository": "cotaxxxx/GeoEnclosure",
+    "stage": "LAGRANGE_CHECK",
+    "verified_remote_commit": "1ed7e54092e216bac5aac3b65109eed8d2e9c654",
+    "verified_remote_ref": "refs/heads/dig/lagrange-points-check-result-20261208"
+  },
+  "preceding_stage_registration_sha256": "31538065325081d2d97886ee494193c0dc2799b6525504ce5cc31a2e5c21cec8",
+  "previous_e4_result_commit": "2bf05698001fa898182d04f18e8e5077a8d4d345",
+  "previous_primary_result_commit": "5ea35bb34e65878737ed0063ea13e6051066d204",
+  "reference_commit": "aaa101106737ebf2e178c26aa8ae8f0a1ad4df72",
+  "reference_files_sha256": {
+    "V60_ENDPOINT_COMPARISON.json": "0e499b3d5f1de83ac625ed5e25c2afab24bf054b0f85ae98858f90647f1f788e",
+    "bench_1.log": "218d9dc1bdca79178369ed2927755048b545d3e1e62dfd4688ed0ce6a14e40b0",
+    "bench_2.log": "d49a33c020ba07ec5edc5103ca4084b57fd06848e0f9d4824ccc862aaeb16e88",
+    "bench_3.log": "e35a635533f4da06cccc006cf355f259066e3e05183fdc1ee2d02bcf56583de0",
+    "bench_4.log": "62d0b91f7cd10206e0712a591e5ff7c49159b6f47797c724d6f1deb871842ae7",
+    "bench_5.log": "3e09e3eb0c75dd55228364f62eaad68cc4e0053e8c70d0a9206f6b12baba16ab",
+    "bench_6.log": "22adc227bcf17e03b5c07fc2485998c66d93b59fca2e94460b47758c65b4d0d1",
+    "bench_7.log": "a949b4476229d882132d77bbd26054e1a67faa496b9606042e30ebdda22e2021",
+    "bench_8.log": "1ab5c659afba199cd56e6e7d1c4eb52f94505042f143e814cdb19fc11c17eebb",
+    "capture.json": "6dd03870415f8af8347962911b6889b0de8c8dbd11e3fcd4e533f385910b8fe8",
+    "receipt.json": "319f466224b0e99f7ebd6906fcd25b27ca309a36f3fd9e2626dbe035236b8c13"
+  },
+  "reference_repository_path": "evidence/dig/2026-11-26/E4_PC_RESULT/E4_RESULT/bench",
+  "registration_checks_status": "PASS",
+  "schema": "shape_st_e4_result_registration_v1",
+  "scientific_judgment": "PENDING_CHAT_AND_JUDGE",
+  "started_utc": "2026-12-08T20:52:40.109126+00:00",
+  "user_order_decision": "complete_third_register_then_e4_run2"
+}
