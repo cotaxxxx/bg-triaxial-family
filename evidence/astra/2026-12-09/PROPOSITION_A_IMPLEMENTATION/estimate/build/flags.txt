@@ -1,0 +1,4 @@
+CXX=/usr/bin/c++
+CPPFLAGS=-I/tmp/prop-a-mpfr/include
+LDFLAGS=-L/tmp/prop-a-mpfr
+CXXFLAGS=-std=c++17 -O2 -Wall -Wextra -Werror -fno-fast-math
