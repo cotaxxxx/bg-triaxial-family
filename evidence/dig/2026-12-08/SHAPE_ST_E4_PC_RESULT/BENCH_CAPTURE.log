@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION/src/bench_e4.py", line 124, in <module>
+    main()
+    ~~~~^^
+  File "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION/src/bench_e4.py", line 113, in main
+    capture(opts.output, opts.command, opts.cwd)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION/src/bench_e4.py", line 49, in capture
+    raise ValueError("at least one reference bench invocation failed; logs preserved")
+ValueError: at least one reference bench invocation failed; logs preserved

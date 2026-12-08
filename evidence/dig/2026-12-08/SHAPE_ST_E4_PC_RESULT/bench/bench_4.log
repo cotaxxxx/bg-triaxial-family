@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/daybreak/SHAPE_ST_E4_20261208_7831894/reference_bundle/V60_PC_BUNDLE/v60/bench_v60.py", line 3, in <module>
+    sys.path.insert(0, sys.argv[1])
+                       ~~~~~~~~^^^
+IndexError: list index out of range

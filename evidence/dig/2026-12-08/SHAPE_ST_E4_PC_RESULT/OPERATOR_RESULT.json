@@ -1,0 +1,232 @@
+{
+  "added_time_or_memory_limits": false,
+  "approvals": {
+    "bundle_audit": "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+    "e1_e3_result_audit": "28442f5c1ccc9726652e0bc0071ff4fc27c01dbd",
+    "judge_e1_e3_approval": "c01e681a93661fd713161e408bb6625cb15b6932",
+    "judge_e4_execution_approval": "7831894a6afeb052c4c9a111c85d7b6858011687"
+  },
+  "bench_directory": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/bench",
+  "bundle_audit": "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+  "bundle_commit": "d0fe2b85ee229d3901efc57a694f52ccba3f5e3c",
+  "e1_e3_result_audit": "28442f5c1ccc9726652e0bc0071ff4fc27c01dbd",
+  "e4_native_case_statuses": [],
+  "e4_term_relayed": false,
+  "finished_utc": "2026-12-08T10:44:36.632373+00:00",
+  "judge_e1_e3_approval": "c01e681a93661fd713161e408bb6625cb15b6932",
+  "judge_execution_approval": "7831894a6afeb052c4c9a111c85d7b6858011687",
+  "main_launched": false,
+  "previous_primary_result_commit": "5ea35bb34e65878737ed0063ea13e6051066d204",
+  "problems": [
+    "Stop: BENCH_CAPTURE exited 1"
+  ],
+  "reason": "Stop: BENCH_CAPTURE exited 1",
+  "receipt_helper_sha256": "59f15b8c7f380c8cb47a0c8ea7e4fcd22ffdafe78ee805923ab993e4a4cf2833",
+  "reexecution": false,
+  "reference_record_sha256": "b6f56628fde1adfbbc2939d87f2b1e723120872ce04fa37b2824e8a95adfedd6",
+  "result_directory": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/e4_output",
+  "schema": "shape_st_e4_approved_pc_execution_v1",
+  "scientific_judgment": "PENDING_CHAT",
+  "signals": [],
+  "started_utc": "2026-12-08T10:44:35.618828+00:00",
+  "status": "PARTIAL",
+  "steps": [
+    {
+      "argv": [
+        "sha256sum",
+        "-c",
+        "MANIFEST.sha256"
+      ],
+      "child_cpu_seconds": 0.0023809999999999994,
+      "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T10:44:35.621702+00:00",
+      "log": "MANIFEST_CHECK.log",
+      "pgid": 23453,
+      "pid": 23453,
+      "returncode": 0,
+      "stage": "MANIFEST",
+      "started_utc": "2026-12-08T10:44:35.619115+00:00",
+      "status": "FINISHED",
+      "wall_seconds": 0.0025905270003931946
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "src/run_e4.py",
+        "--check-inputs"
+      ],
+      "child_cpu_seconds": 0.073844,
+      "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T10:44:35.694627+00:00",
+      "log": "INPUT_CHECK.log",
+      "pgid": 23454,
+      "pid": 23454,
+      "returncode": 0,
+      "stage": "CHECK_INPUTS",
+      "started_utc": "2026-12-08T10:44:35.621803+00:00",
+      "status": "FINISHED",
+      "wall_seconds": 0.07283565900070244
+    },
+    {
+      "argv": [
+        "bash",
+        "build.sh"
+      ],
+      "child_cpu_seconds": 0.851567,
+      "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T10:44:36.541999+00:00",
+      "log": "BUILD.log",
+      "pgid": 23488,
+      "pid": 23488,
+      "returncode": 0,
+      "stage": "BUILD",
+      "started_utc": "2026-12-08T10:44:35.694797+00:00",
+      "status": "FINISHED",
+      "wall_seconds": 0.8472165499997573
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "src/bench_e4.py",
+        "capture",
+        "--cwd",
+        "/home/daybreak/SHAPE_ST_E4_20261208_7831894/reference_bundle/V60_PC_BUNDLE/v60",
+        "/home/daybreak/SHAPE_ST_E4_20261208_7831894/bench",
+        "--",
+        "/home/daybreak/v60env/bin/python",
+        "-B",
+        "/home/daybreak/SHAPE_ST_E4_20261208_7831894/reference_bundle/V60_PC_BUNDLE/v60/bench_v60.py"
+      ],
+      "child_cpu_seconds": 0.16180999999999993,
+      "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T10:44:36.631969+00:00",
+      "log": "BENCH_CAPTURE.log",
+      "pgid": 23644,
+      "pid": 23644,
+      "returncode": 1,
+      "stage": "BENCH_CAPTURE",
+      "started_utc": "2026-12-08T10:44:36.542183+00:00",
+      "status": "FINISHED",
+      "wall_seconds": 0.08979465199990955
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/daybreak/SHAPE_ST_E4_20261208_7831894/bench_receipt_record.py",
+        "--bench-directory",
+        "/home/daybreak/SHAPE_ST_E4_20261208_7831894/bench",
+        "--reference-record",
+        "/home/daybreak/SHAPE_ST_E4_20261208_7831894/reference_record/bench_here.jsonl",
+        "--operator",
+        "Astra"
+      ],
+      "child_cpu_seconds": 0,
+      "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T10:44:36.632132+00:00",
+      "log": "BENCH_RECEIPT.log",
+      "pgid": null,
+      "pid": null,
+      "reason": "prior stage stopped; no retry",
+      "returncode": null,
+      "stage": "BENCH_RECEIPT",
+      "started_utc": "2026-12-08T10:44:36.632132+00:00",
+      "status": "NOT_RUN",
+      "wall_seconds": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "src/bench_e4.py",
+        "budget",
+        "/home/daybreak/SHAPE_ST_E4_20261208_7831894/bench"
+      ],
+      "child_cpu_seconds": 0,
+      "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T10:44:36.632225+00:00",
+      "log": "BENCH_BUDGET.log",
+      "pgid": null,
+      "pid": null,
+      "reason": "prior stage stopped; no retry",
+      "returncode": null,
+      "stage": "BENCH_BUDGET",
+      "started_utc": "2026-12-08T10:44:36.632225+00:00",
+      "status": "NOT_RUN",
+      "wall_seconds": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "src/run_e4.py",
+        "--bench",
+        "/home/daybreak/SHAPE_ST_E4_20261208_7831894/bench",
+        "--output",
+        "/home/daybreak/SHAPE_ST_E4_20261208_7831894/e4_output",
+        "--bundle-audit",
+        "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+        "--judge-e1-e3-approval",
+        "c01e681a93661fd713161e408bb6625cb15b6932",
+        "--e1-e3-audit",
+        "28442f5c1ccc9726652e0bc0071ff4fc27c01dbd",
+        "--judge-execution-approval",
+        "7831894a6afeb052c4c9a111c85d7b6858011687"
+      ],
+      "child_cpu_seconds": 0,
+      "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T10:44:36.632265+00:00",
+      "log": "EQUATOR_SHAPE_ST_IMPLEMENTATION/E4_RUN.log",
+      "pgid": null,
+      "pid": null,
+      "reason": "prior stage stopped; no retry",
+      "returncode": null,
+      "stage": "E4_RUN",
+      "started_utc": "2026-12-08T10:44:36.632265+00:00",
+      "status": "NOT_RUN",
+      "wall_seconds": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "src/check_e4.py",
+        "/home/daybreak/SHAPE_ST_E4_20261208_7831894/e4_output"
+      ],
+      "child_cpu_seconds": 0,
+      "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T10:44:36.632305+00:00",
+      "log": "E4_CHECK.log",
+      "pgid": null,
+      "pid": null,
+      "reason": "prior stage stopped; no retry",
+      "returncode": null,
+      "stage": "E4_CHECK",
+      "started_utc": "2026-12-08T10:44:36.632305+00:00",
+      "status": "NOT_RUN",
+      "wall_seconds": 0
+    },
+    {
+      "argv": [
+        "sha256sum",
+        "-c",
+        "RESULT_SHA256SUMS.txt"
+      ],
+      "child_cpu_seconds": 0,
+      "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/e4_output",
+      "finished_utc": "2026-12-08T10:44:36.632334+00:00",
+      "log": "E4_RESULT_HASH_CHECK.log",
+      "pgid": null,
+      "pid": null,
+      "reason": "prior stage stopped; no retry",
+      "returncode": null,
+      "stage": "E4_RESULT_HASH_CHECK",
+      "started_utc": "2026-12-08T10:44:36.632334+00:00",
+      "status": "NOT_RUN",
+      "wall_seconds": 0
+    }
+  ],
+  "wall_seconds": 1.0134147920007308
+}

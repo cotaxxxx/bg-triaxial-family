@@ -1,0 +1,20 @@
+{"approvals": {"bundle_audit": "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81", "e1_e3_result_audit": "28442f5c1ccc9726652e0bc0071ff4fc27c01dbd", "judge_e1_e3_approval": "c01e681a93661fd713161e408bb6625cb15b6932", "judge_e4_execution_approval": "7831894a6afeb052c4c9a111c85d7b6858011687"}, "bundle_commit": "d0fe2b85ee229d3901efc57a694f52ccba3f5e3c", "previous_primary_result_commit": "5ea35bb34e65878737ed0063ea13e6051066d204", "receipt_helper_sha256": "59f15b8c7f380c8cb47a0c8ea7e4fcd22ffdafe78ee805923ab993e4a4cf2833", "reference_record_sha256": "b6f56628fde1adfbbc2939d87f2b1e723120872ce04fa37b2824e8a95adfedd6", "stage": "IDENTITY", "utc": "2026-12-08T10:44:35.619030+00:00"}
+{"argv": ["sha256sum", "-c", "MANIFEST.sha256"], "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION", "event": "START", "log": "MANIFEST_CHECK.log", "stage": "MANIFEST", "utc": "2026-12-08T10:44:35.619121+00:00"}
+{"event": "PID", "pgid": 23453, "pid": 23453, "stage": "MANIFEST", "utc": "2026-12-08T10:44:35.619497+00:00"}
+{"child_cpu_seconds": 0.0023809999999999994, "event": "FINISH", "returncode": 0, "stage": "MANIFEST", "status": "FINISHED", "utc": "2026-12-08T10:44:35.621712+00:00", "wall_seconds": 0.0025905270003931946}
+{"argv": ["python3", "-B", "src/run_e4.py", "--check-inputs"], "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION", "event": "START", "log": "INPUT_CHECK.log", "stage": "CHECK_INPUTS", "utc": "2026-12-08T10:44:35.621808+00:00"}
+{"event": "PID", "pgid": 23454, "pid": 23454, "stage": "CHECK_INPUTS", "utc": "2026-12-08T10:44:35.622144+00:00"}
+{"child_cpu_seconds": 0.073844, "event": "FINISH", "returncode": 0, "stage": "CHECK_INPUTS", "status": "FINISHED", "utc": "2026-12-08T10:44:35.694649+00:00", "wall_seconds": 0.07283565900070244}
+{"argv": ["bash", "build.sh"], "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION", "event": "START", "log": "BUILD.log", "stage": "BUILD", "utc": "2026-12-08T10:44:35.694802+00:00"}
+{"event": "PID", "pgid": 23488, "pid": 23488, "stage": "BUILD", "utc": "2026-12-08T10:44:35.695244+00:00"}
+{"child_cpu_seconds": 0.851567, "event": "FINISH", "returncode": 0, "stage": "BUILD", "status": "FINISHED", "utc": "2026-12-08T10:44:36.542024+00:00", "wall_seconds": 0.8472165499997573}
+{"argv": ["python3", "-B", "src/bench_e4.py", "capture", "--cwd", "/home/daybreak/SHAPE_ST_E4_20261208_7831894/reference_bundle/V60_PC_BUNDLE/v60", "/home/daybreak/SHAPE_ST_E4_20261208_7831894/bench", "--", "/home/daybreak/v60env/bin/python", "-B", "/home/daybreak/SHAPE_ST_E4_20261208_7831894/reference_bundle/V60_PC_BUNDLE/v60/bench_v60.py"], "cwd": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION", "event": "START", "log": "BENCH_CAPTURE.log", "stage": "BENCH_CAPTURE", "utc": "2026-12-08T10:44:36.542188+00:00"}
+{"event": "PID", "pgid": 23644, "pid": 23644, "stage": "BENCH_CAPTURE", "utc": "2026-12-08T10:44:36.542428+00:00"}
+{"child_cpu_seconds": 0.16180999999999993, "event": "FINISH", "returncode": 1, "stage": "BENCH_CAPTURE", "status": "FINISHED", "utc": "2026-12-08T10:44:36.631986+00:00", "wall_seconds": 0.08979465199990955}
+{"reason": "Stop: BENCH_CAPTURE exited 1", "stage": "STOP", "status": "PARTIAL", "utc": "2026-12-08T10:44:36.632098+00:00"}
+{"event": "NOT_RUN", "reason": "prior stage stopped; no retry", "stage": "BENCH_RECEIPT", "utc": "2026-12-08T10:44:36.632204+00:00"}
+{"event": "NOT_RUN", "reason": "prior stage stopped; no retry", "stage": "BENCH_BUDGET", "utc": "2026-12-08T10:44:36.632251+00:00"}
+{"event": "NOT_RUN", "reason": "prior stage stopped; no retry", "stage": "E4_RUN", "utc": "2026-12-08T10:44:36.632292+00:00"}
+{"event": "NOT_RUN", "reason": "prior stage stopped; no retry", "stage": "E4_CHECK", "utc": "2026-12-08T10:44:36.632322+00:00"}
+{"event": "NOT_RUN", "reason": "prior stage stopped; no retry", "stage": "E4_RESULT_HASH_CHECK", "utc": "2026-12-08T10:44:36.632353+00:00"}
+{"reason": "Stop: BENCH_CAPTURE exited 1", "stage": "OPERATOR_FINISHED", "status": "PARTIAL", "utc": "2026-12-08T10:44:36.632536+00:00", "wall_seconds": 1.0134147920007308}

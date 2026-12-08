@@ -1,0 +1,82 @@
+{
+  "approval_commit": "7831894a6afeb052c4c9a111c85d7b6858011687",
+  "archive_reference_roots": [
+    "V60_PC_BUNDLE"
+  ],
+  "bundle_commit": "d0fe2b85ee229d3901efc57a694f52ccba3f5e3c",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "files": [
+    {
+      "bytes": 147114,
+      "git_blob": "41d54a7e65df32aed5691bb41516eecaf7e026e4",
+      "path": "EQUATOR_SHAPE_ST_IMPLEMENTATION_20261208.tar.gz",
+      "sha256": "2b5a880dc5769f4efafc9c801ba1c1b7adbd8569ba6ecdc74ac7d12a7c7ee016",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/bg-triaxial-family/d0fe2b85ee229d3901efc57a694f52ccba3f5e3c/evidence/astra/2026-12-08/EQUATOR_SHAPE_ST_IMPLEMENTATION_20261208.tar.gz"
+    },
+    {
+      "bytes": 49138,
+      "git_blob": "9e8a1392936fd32bfc975ddbb5bed9000e632fee",
+      "path": "V60_PC_BUNDLE.tar.gz",
+      "sha256": "75c023743e6bcbfb561c4b88b31560da81036261d4d729969128fd6f0a2693af",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/bg-triaxial-family/c25ba7bc2b044356896e948f6201f8ade77eb06d/calibration/V60/input/V60_PC_BUNDLE.tar.gz"
+    },
+    {
+      "bytes": 261,
+      "git_blob": "d7bf53f43f1619a57fb7fe70b02a2ece38c12912",
+      "path": "reference_record/bench_here.jsonl",
+      "sha256": "b6f56628fde1adfbbc2939d87f2b1e723120872ce04fa37b2824e8a95adfedd6",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/bg-triaxial-family/c25ba7bc2b044356896e948f6201f8ade77eb06d/evidence/chat-originals/2026-11-21/D_TRI_LAYER_I_II_READER05_V60/chat_checks/bench_here.jsonl"
+    },
+    {
+      "bytes": 2553,
+      "git_blob": "d8918567fed1abe1cfdd4ad25ff5f97cef8e3836",
+      "path": "approved/JUDGE_APPROVAL_SHAPE_ST_E4_RUN_20261208.md",
+      "sha256": "f74cf303edc3d36b11073cba04aa2231f68669d137603231a3ec620b57d1adcd",
+      "url": "https://raw.githubusercontent.com/cotaxxxx/bg-triaxial-family/7831894a6afeb052c4c9a111c85d7b6858011687/evidence/chat/2026-12-08/JUDGE_APPROVAL_SHAPE_ST_E4_RUN_20261208.md"
+    }
+  ],
+  "numerical_execution_started": false,
+  "preceding_registered_result": {
+    "branch": "dig/lagrange-points-primary-result-20261208",
+    "commit": "5ea35bb34e65878737ed0063ea13e6051066d204",
+    "repository": "cotaxxxx/GeoEnclosure",
+    "state": "PARTIAL"
+  },
+  "prepared_utc": "2026-12-08T10:34:09.074813+00:00",
+  "reference_bench_path": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/reference_bundle/V60_PC_BUNDLE/v60/bench_v60.py",
+  "reference_bench_sha256": "6ffbde35729af0c1facc3d357e2ef955349c7c4366aee9b3443af64622ca0a6c",
+  "reference_commit": "c25ba7bc2b044356896e948f6201f8ade77eb06d",
+  "reference_environment": {
+    "executable": "/home/daybreak/v60env/bin/python",
+    "mpmath": "1.4.1",
+    "numpy": "2.4.6",
+    "python": "3.11.16 (main, Aug 22 2026, 04:35:05) [GCC 15.2.0]"
+  },
+  "reference_manifest_path": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/reference_bundle/V60_PC_BUNDLE/MANIFEST.sha256",
+  "reference_python": "/home/daybreak/v60env/bin/python"
+}

@@ -1,0 +1,578 @@
+{
+  "checks": [
+    {
+      "kind": "missing",
+      "path": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/e4_output",
+      "required": false,
+      "status": "NOT_GENERATED"
+    },
+    {
+      "kind": "missing",
+      "path": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/bench/receipt.json",
+      "required": false,
+      "status": "NOT_GENERATED"
+    },
+    {
+      "kind": "missing",
+      "path": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/bench/BUDGET.json",
+      "required": false,
+      "status": "NOT_GENERATED"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "BENCH_BUDGET.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "BENCH_CAPTURE.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "BENCH_RECEIPT.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "BUILD.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "E2_REFERENCE_PROVENANCE.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "E4_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "E4_RESULT_HASH_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "E4_RUN.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "INPUT_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "INPUT_IDENTITY.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "MANIFEST_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "OPERATOR_EVENTS.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "OPERATOR_PREFLIGHT.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "OPERATOR_RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "REFERENCE_ENVIRONMENT.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "REFERENCE_MANIFEST_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "RUN_STARTED.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_1.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_2.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_3.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_4.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_5.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_6.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_7.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/bench_8.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "bench/capture.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "build/BUILD.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "build/ENVIRONMENT.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "build/kernel",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "build/stage_io.so",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "build/versions",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/EQUATOR_SHAPE_ST_IMPLEMENTATION_20261208.tar.gz",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RUN_20261208.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/bench_receipt_record.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/bundle/MANIFEST.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/bundle/MANIFEST.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/bundle/README_PC.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/bundle/SOURCE_LOCK.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/e4_register_once.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/operator_once.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/package_result.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "copy_bytes",
+      "path": "provenance/reference_record/bench_here.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "producer_manifest",
+      "path": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION/MANIFEST.sha256",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "kind": "producer_manifest_unchanged",
+      "path": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION/MANIFEST.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "producer_manifest",
+      "path": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION/build/BUILD.sha256",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "kind": "producer_manifest_unchanged",
+      "path": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/EQUATOR_SHAPE_ST_IMPLEMENTATION/build/BUILD.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "missing",
+      "path": "/home/daybreak/SHAPE_ST_E4_20261208_7831894/e4_output/RESULT_SHA256SUMS.txt",
+      "required": false,
+      "status": "NOT_GENERATED"
+    },
+    {
+      "kind": "bundle_commit",
+      "observed": "d0fe2b85ee229d3901efc57a694f52ccba3f5e3c",
+      "status": "PASS"
+    },
+    {
+      "kind": "approval_ids",
+      "observed": {
+        "bundle_audit": "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+        "e1_e3_result_audit": "28442f5c1ccc9726652e0bc0071ff4fc27c01dbd",
+        "judge_e1_e3_approval": "c01e681a93661fd713161e408bb6625cb15b6932",
+        "judge_e4_execution_approval": "7831894a6afeb052c4c9a111c85d7b6858011687"
+      },
+      "status": "PASS"
+    },
+    {
+      "kind": "previous_registration",
+      "observed": "5ea35bb34e65878737ed0063ea13e6051066d204",
+      "status": "PASS"
+    },
+    {
+      "kind": "no_reexecution",
+      "status": "PASS"
+    },
+    {
+      "kind": "no_added_limits",
+      "status": "PASS"
+    },
+    {
+      "kind": "bundle_archive_sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "receipt_helper_sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "reference_record_sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "BENCH_BUDGET.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "BENCH_CAPTURE.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "BENCH_RECEIPT.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "BUILD.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "E2_REFERENCE_PROVENANCE.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "E4_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "E4_RESULT_HASH_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "E4_RUN.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "INPUT_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "INPUT_IDENTITY.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "MANIFEST_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "OPERATOR_EVENTS.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "OPERATOR_PREFLIGHT.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "OPERATOR_RESULT.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "REFERENCE_ENVIRONMENT.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "REFERENCE_MANIFEST_CHECK.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "RUN_STARTED.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_1.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_2.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_3.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_4.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_5.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_6.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_7.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/bench_8.log",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "bench/capture.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "build/BUILD.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "build/ENVIRONMENT.txt",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "build/kernel",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "build/stage_io.so",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "build/versions",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/EQUATOR_SHAPE_ST_IMPLEMENTATION_20261208.tar.gz",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/approved/JUDGE_APPROVAL_SHAPE_ST_E4_RUN_20261208.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/bench_receipt_record.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/bundle/MANIFEST.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/bundle/MANIFEST.sha256",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/bundle/README_PC.md",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/bundle/SOURCE_LOCK.json",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/e4_register_once.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/operator_once.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/package_result.py",
+      "status": "PASS"
+    },
+    {
+      "kind": "original_unchanged",
+      "path": "provenance/reference_record/bench_here.jsonl",
+      "status": "PASS"
+    },
+    {
+      "kind": "operator_record_unchanged",
+      "status": "PASS"
+    }
+  ],
+  "git_operations_performed": false,
+  "process_exit_after": {
+    "checked_utc": "2026-12-08T10:51:54.750321+00:00",
+    "excluded_packager_ancestor_pids": [
+      1,
+      5119,
+      9474,
+      9498,
+      9527,
+      9609,
+      9646,
+      9647,
+      9704,
+      24338,
+      24431
+    ],
+    "recorded_pgids": [
+      23453,
+      23454,
+      23488,
+      23644
+    ],
+    "recorded_pids": [
+      23417,
+      23453,
+      23454,
+      23488,
+      23644
+    ],
+    "scoped_processes": []
+  },
+  "process_exit_before": {
+    "checked_utc": "2026-12-08T10:51:54.730824+00:00",
+    "excluded_packager_ancestor_pids": [
+      1,
+      5119,
+      9474,
+      9498,
+      9527,
+      9609,
+      9646,
+      9647,
+      9704,
+      24338,
+      24431
+    ],
+    "recorded_pgids": [
+      23453,
+      23454,
+      23488,
+      23644
+    ],
+    "recorded_pids": [
+      23417,
+      23453,
+      23454,
+      23488,
+      23644
+    ],
+    "scoped_processes": []
+  },
+  "registration_checks_status": "PASS_WITH_NOT_GENERATED",
+  "scientific_code_executed": false,
+  "source_copy_checks_passed": true
+}

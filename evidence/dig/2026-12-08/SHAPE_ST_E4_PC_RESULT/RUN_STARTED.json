@@ -1,0 +1,13 @@
+{
+  "approvals": {
+    "bundle_audit": "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+    "e1_e3_result_audit": "28442f5c1ccc9726652e0bc0071ff4fc27c01dbd",
+    "judge_e1_e3_approval": "c01e681a93661fd713161e408bb6625cb15b6932",
+    "judge_e4_execution_approval": "7831894a6afeb052c4c9a111c85d7b6858011687"
+  },
+  "bundle_commit": "d0fe2b85ee229d3901efc57a694f52ccba3f5e3c",
+  "pid": 23417,
+  "previous_primary_result_commit": "5ea35bb34e65878737ed0063ea13e6051066d204",
+  "single_execution_latch": true,
+  "started_utc": "2026-12-08T10:44:35.618828+00:00"
+}
