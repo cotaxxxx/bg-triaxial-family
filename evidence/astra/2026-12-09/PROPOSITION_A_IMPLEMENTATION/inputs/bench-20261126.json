@@ -1,0 +1,11 @@
+{
+  "source": "981adf5:evidence/dig/2026-11-26/E4_PC_RESULT/E4_RESULT/bench/capture.json",
+  "command": [
+    "/home/daybreak/v60env/bin/python",
+    "-I",
+    "-B",
+    "/home/daybreak/v60/V60_PC_BUNDLE/v60/bench_v60.py",
+    "/home/daybreak/v60/V60_PC_BUNDLE/GER2"
+  ],
+  "cwd": "/home/daybreak/v60/V60_PC_BUNDLE"
+}
