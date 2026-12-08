@@ -1,0 +1,27 @@
+{
+  "approval_commit": "c01e681a93661fd713161e408bb6625cb15b6932",
+  "bench_run": false,
+  "bundle_archive_sha256": "2b5a880dc5769f4efafc9c801ba1c1b7adbd8569ba6ecdc74ac7d12a7c7ee016",
+  "bundle_audit_commit": "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+  "bundle_commit": "d0fe2b85ee229d3901efc57a694f52ccba3f5e3c",
+  "checker_commit": "c01e681a93661fd713161e408bb6625cb15b6932",
+  "checker_git_blob": "77138008eea22537cd97f7bf0063e28fe2eb14ab",
+  "checker_sha256": "fcef6ee285fc0d3d3dd8b06940af7df2cb315145b698fae33266637c097c0c35",
+  "e4_run": false,
+  "finished_utc": "2026-12-08T09:39:05.583847+00:00",
+  "frozen_utc": "2026-12-08T09:39:36.726027+00:00",
+  "kernel_sha256": "4cd75778758f467398fd33181b3b40b10e48a60b447c5e81ef633598d710048b",
+  "operator_status": "COMPLETED_PENDING_CHAT",
+  "reexecution": false,
+  "reference_access": "176 originals and 4 companion files byte-hashed against pinned manifest; numerical reference values not inspected for decisions; no reference regeneration",
+  "reference_commit": "4eee810fa18cd38da054b7affa46c6be0d9c5ba7",
+  "registration_checks_status": "VERIFIED",
+  "result_directories": [
+    "results/shape_st_20261208/4cd75778758f467398fd33181b3b40b10e48a60b447c5e81ef633598d710048b"
+  ],
+  "schema": "shape_st_pc_result_registration_v1",
+  "scientific_judgment": "PENDING_CHAT",
+  "started_utc": "2026-12-08T09:21:11.730082+00:00",
+  "workers_curvature": 8,
+  "workers_e123": 6
+}

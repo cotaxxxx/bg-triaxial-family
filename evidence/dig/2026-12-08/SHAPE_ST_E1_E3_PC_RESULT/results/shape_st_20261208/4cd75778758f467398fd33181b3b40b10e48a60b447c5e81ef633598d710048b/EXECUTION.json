@@ -1,0 +1,1 @@
+{"child_cpu_seconds": 5920.321599, "equivalent_seconds": null, "equivalent_seconds_status": "NOT_APPLICABLE: E1--E3 use operator wall-clock timeout", "finished_at": "2026-12-08T09:37:45.089339+00:00", "runner_cpu_seconds": 0.819278243, "stop_requested": false, "wall_seconds": 992.313328084}

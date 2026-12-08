@@ -1,0 +1,9 @@
+{"pid": 11257, "root": "/home/daybreak/SHAPE_ST_E1_E3_20261208_c01e681a", "stage": "PREPARATION_STARTED", "utc": "2026-12-08T09:19:29.814999+00:00"}
+{"sha256": "2b5a880dc5769f4efafc9c801ba1c1b7adbd8569ba6ecdc74ac7d12a7c7ee016", "stage": "ARCHIVE_VERIFIED", "utc": "2026-12-08T09:19:30.005668+00:00"}
+{"done": 30, "stage": "REFERENCE_BYTES_VERIFIED", "total": 180, "utc": "2026-12-08T09:19:32.302943+00:00"}
+{"done": 60, "stage": "REFERENCE_BYTES_VERIFIED", "total": 180, "utc": "2026-12-08T09:19:33.702806+00:00"}
+{"done": 90, "stage": "REFERENCE_BYTES_VERIFIED", "total": 180, "utc": "2026-12-08T09:19:35.054334+00:00"}
+{"done": 120, "stage": "REFERENCE_BYTES_VERIFIED", "total": 180, "utc": "2026-12-08T09:19:36.466727+00:00"}
+{"done": 150, "stage": "REFERENCE_BYTES_VERIFIED", "total": 180, "utc": "2026-12-08T09:19:37.809742+00:00"}
+{"done": 180, "stage": "REFERENCE_BYTES_VERIFIED", "total": 180, "utc": "2026-12-08T09:19:39.152285+00:00"}
+{"files": 184, "stage": "PREPARED_NO_COMPUTATION", "utc": "2026-12-08T09:19:39.162355+00:00"}

@@ -1,0 +1,47 @@
+{
+  "absent": [],
+  "active_bundle_kernel_processes": [],
+  "checks": [
+    {
+      "cwd": "/home/daybreak/SHAPE_ST_E1_E3_20261208_c01e681a/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "manifest": "MANIFEST.sha256",
+      "returncode": 0
+    },
+    {
+      "cwd": "/home/daybreak/SHAPE_ST_E1_E3_20261208_c01e681a/EQUATOR_SHAPE_ST_IMPLEMENTATION/build",
+      "manifest": "BUILD.sha256",
+      "returncode": 0
+    },
+    {
+      "cwd": "/home/daybreak/SHAPE_ST_E1_E3_20261208_c01e681a/EQUATOR_SHAPE_ST_IMPLEMENTATION/results/shape_st_20261208/4cd75778758f467398fd33181b3b40b10e48a60b447c5e81ef633598d710048b",
+      "manifest": "RESULT_SHA256SUMS.txt",
+      "returncode": 0
+    },
+    {
+      "angular_stages_match": true,
+      "approval_matches": true,
+      "audit_matches": true,
+      "directory": "4cd75778758f467398fd33181b3b40b10e48a60b447c5e81ef633598d710048b",
+      "kernel_sha_matches": true,
+      "kind": "identity",
+      "reference_matches": true,
+      "workers_matches": true
+    },
+    {
+      "kind": "required_completed_run_files",
+      "required_files_match": true,
+      "run_count_matches": true
+    },
+    {
+      "kind": "archive_sha256",
+      "matches": true
+    },
+    {
+      "kind": "checker_sha256",
+      "matches": true
+    }
+  ],
+  "mismatches": [],
+  "registration_checks_status": "VERIFIED",
+  "scientific_comparisons_performed": false
+}

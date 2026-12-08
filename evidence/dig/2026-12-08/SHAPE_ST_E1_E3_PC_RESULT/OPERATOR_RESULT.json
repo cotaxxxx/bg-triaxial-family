@@ -1,0 +1,115 @@
+{
+  "approval": "c01e681a93661fd713161e408bb6625cb15b6932",
+  "bench_run": false,
+  "bundle_audit": "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+  "curvature_checker_sha256": "fcef6ee285fc0d3d3dd8b06940af7df2cb315145b698fae33266637c097c0c35",
+  "e4_run": false,
+  "finished_utc": "2026-12-08T09:39:05.583847+00:00",
+  "interrupted_signal": null,
+  "reason": null,
+  "reexecution": false,
+  "reference_regenerated": false,
+  "reference_registration": "4eee810fa18cd38da054b7affa46c6be0d9c5ba7",
+  "schema": "shape_st_approved_pc_execution_v1",
+  "scientific_judgment": "PENDING_CHAT",
+  "started_utc": "2026-12-08T09:21:11.730082+00:00",
+  "status": "COMPLETED_PENDING_CHAT",
+  "steps": [
+    {
+      "argv": [
+        "sha256sum",
+        "-c",
+        "MANIFEST.sha256"
+      ],
+      "child_cpu_seconds": 0.002382000000000002,
+      "cwd": "/home/daybreak/SHAPE_ST_E1_E3_20261208_c01e681a/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T09:21:11.738280+00:00",
+      "log": "MANIFEST_CHECK.log",
+      "pid": 11834,
+      "returncode": 0,
+      "stage": "MANIFEST",
+      "started_utc": "2026-12-08T09:21:11.730474+00:00",
+      "wall_seconds": 0.007808230000023286
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "src/run_e4.py",
+        "--check-inputs"
+      ],
+      "child_cpu_seconds": 0.07268,
+      "cwd": "/home/daybreak/SHAPE_ST_E1_E3_20261208_c01e681a/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T09:21:11.815992+00:00",
+      "log": "INPUT_CHECK.log",
+      "pid": 11836,
+      "returncode": 0,
+      "stage": "CHECK_INPUTS",
+      "started_utc": "2026-12-08T09:21:11.738332+00:00",
+      "wall_seconds": 0.07767072999990887
+    },
+    {
+      "argv": [
+        "bash",
+        "build.sh"
+      ],
+      "child_cpu_seconds": 0.8505710000000001,
+      "cwd": "/home/daybreak/SHAPE_ST_E1_E3_20261208_c01e681a/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T09:21:12.719656+00:00",
+      "log": "BUILD.log",
+      "pid": 11866,
+      "returncode": 0,
+      "stage": "BUILD",
+      "started_utc": "2026-12-08T09:21:11.816085+00:00",
+      "wall_seconds": 0.9035815500000126
+    },
+    {
+      "argv": [
+        "timeout",
+        "--verbose",
+        "--signal=TERM",
+        "--kill-after=30s",
+        "6000s",
+        "python3",
+        "-B",
+        "src/run_intervals.py",
+        "--workers",
+        "6",
+        "--bundle-audit",
+        "1de6b2f0cdc346cf7dc4394ce200fc783a2e2b81",
+        "--judge-execution-approval",
+        "c01e681a93661fd713161e408bb6625cb15b6932",
+        "--reference-registration",
+        "4eee810fa18cd38da054b7affa46c6be0d9c5ba7"
+      ],
+      "child_cpu_seconds": 5921.440084999999,
+      "cwd": "/home/daybreak/SHAPE_ST_E1_E3_20261208_c01e681a/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T09:37:45.339991+00:00",
+      "log": "EQUATOR_SHAPE_ST_IMPLEMENTATION/E1_E3_RUN.log",
+      "pid": 12036,
+      "returncode": 0,
+      "stage": "E1_E3",
+      "started_utc": "2026-12-08T09:21:12.719741+00:00",
+      "wall_seconds": 992.620260266
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "/home/daybreak/SHAPE_ST_E1_E3_20261208_c01e681a/approved/curvature_consistency.py",
+        "build/kernel",
+        "8"
+      ],
+      "child_cpu_seconds": 567.6305659999997,
+      "cwd": "/home/daybreak/SHAPE_ST_E1_E3_20261208_c01e681a/EQUATOR_SHAPE_ST_IMPLEMENTATION",
+      "finished_utc": "2026-12-08T09:39:05.583715+00:00",
+      "log": "EQUATOR_SHAPE_ST_IMPLEMENTATION/CURVATURE_CONSISTENCY.log",
+      "pid": 16809,
+      "returncode": 0,
+      "stage": "CURVATURE_CONSISTENCY",
+      "started_utc": "2026-12-08T09:37:45.340077+00:00",
+      "wall_seconds": 80.24364695099985
+    }
+  ],
+  "wall_seconds": 1073.8536584119997
+}
