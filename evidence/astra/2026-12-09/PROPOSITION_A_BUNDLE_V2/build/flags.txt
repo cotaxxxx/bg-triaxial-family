@@ -1,0 +1,4 @@
+CXX=/usr/bin/c++
+CPPFLAGS=-I/tmp/v2include
+LDFLAGS=-L/tmp/v2include
+CXXFLAGS=-std=c++17 -O2 -Wall -Wextra -Werror -fno-fast-math

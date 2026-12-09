@@ -1,0 +1,112 @@
+{
+  "control": {
+    "cpu_s": 0.4218151310000007,
+    "decision": null
+  },
+  "grade": "DIAGNOSTIC_ONLY",
+  "sites": [
+    {
+      "depths": [
+        {
+          "bracket": true,
+          "cpu_s": 1.372201602,
+          "decision": null,
+          "depth": 9,
+          "face_signs": [
+            1,
+            -1
+          ],
+          "passed": false
+        },
+        {
+          "bracket": true,
+          "cpu_s": 1.3321529930000011,
+          "decision": null,
+          "depth": 12,
+          "face_signs": [
+            1,
+            -1
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "root": [
+        2,
+        3,
+        6,
+        8
+      ]
+    },
+    {
+      "depths": [
+        {
+          "bracket": true,
+          "cpu_s": 1.3319359029999998,
+          "decision": null,
+          "depth": 9,
+          "face_signs": [
+            1,
+            -1
+          ],
+          "passed": false
+        },
+        {
+          "bracket": true,
+          "cpu_s": 0.40950004699999987,
+          "decision": "e2",
+          "depth": 12,
+          "face_signs": [
+            1,
+            -1
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "root": [
+        2,
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "depths": [
+        {
+          "bracket": true,
+          "cpu_s": 0.462317691,
+          "decision": "e2",
+          "depth": 9,
+          "face_signs": [
+            1,
+            -1
+          ],
+          "passed": true
+        },
+        {
+          "bracket": true,
+          "cpu_s": 0.42811619799999967,
+          "decision": "e2",
+          "depth": 12,
+          "face_signs": [
+            1,
+            -1
+          ],
+          "passed": false
+        }
+      ],
+      "passed": true,
+      "root": [
+        1,
+        0,
+        1,
+        13
+      ]
+    }
+  ],
+  "stage1": 12,
+  "stage1_total": 12,
+  "stage2": 1,
+  "verdict": "STOP_BEFORE_PILOT"
+}
