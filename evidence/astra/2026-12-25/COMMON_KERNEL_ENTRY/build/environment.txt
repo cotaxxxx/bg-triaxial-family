@@ -1,0 +1,13 @@
+CPU model:
+model name	: AMD EPYC 9V74 80-Core Processor
+Architecture:
+x86_64
+Date UTC:
+2026-12-24T22:58:47+00:00
+Cgroup CPU:
+Cgroup memory:
+Library hashes:
+4e3ccf5b442fc91054b0153140fe62939009f98ca1367f45de62376d5b18d28c  /lib/x86_64-linux-gnu/libmpfr.so.6
+d15e1585c6c267296459570c8ac217ca9123044bcd4e896d2f686b32333445d2  /lib/x86_64-linux-gnu/libgmp.so.10
+Header hash:
+588c2bd606cba060afb49cd024f9119e996089a341a99d1dc7e0367622335a13  inc/mpfr.h

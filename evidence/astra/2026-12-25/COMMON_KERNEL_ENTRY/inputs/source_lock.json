@@ -1,0 +1,65 @@
+{
+  "commit": "19d8bda75ab60197bb0a2d5d638b397d80e9cdc3",
+  "files": {
+    "src/v2/angular.hpp": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/src/angular.hpp",
+      "sha256": "38e278eea6bd1cc5e24dc06a8c8fefe8877ef3f0b65b28f6e7576a41fb9969e9"
+    },
+    "src/v2/driver.hpp": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/src/driver.hpp",
+      "sha256": "825f36b25d8a44ba465608df636d6fb7cd527e1e9edae827abf038cbcb99ab1e"
+    },
+    "src/v2/interval.hpp": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/src/interval.hpp",
+      "sha256": "dc459dbfbf3abce92238530a088447cb2a8ffa896281b9f6550602f6cddb1910"
+    },
+    "src/v2/nodes.hpp": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/src/nodes.hpp",
+      "sha256": "daf9c00594842af16b46b07f0f816c91c5d1ea2de25724c847545b874c1ea570"
+    },
+    "src/v2/quadrature.hpp": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/src/quadrature.hpp",
+      "sha256": "c824d65659a7e49fa2a274058a32fd3f0c216a044b76ba3014ff3d04e9e9075a"
+    },
+    "src/v2/real_rules.hpp": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/src/real_rules.hpp",
+      "sha256": "c06cfc0db918ca7dcb68c4baa5b720cdb45175a7515c1611f9914b5211293443"
+    },
+    "inputs/reference/entry_v2.json": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/inputs/entry_v2.json",
+      "sha256": "4c1424f3d983553fad665e4b516203672538813730d2f904c60739c20b2aa500"
+    },
+    "inputs/reference/face_0_129_256.json": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/entry_results/face_0_129_256.json",
+      "sha256": "54c598a7c6927f4cef2662247eb00acecf297b154f495848018581bb24a118db"
+    },
+    "inputs/reference/face_0_1_2.json": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/entry_results/face_0_1_2.json",
+      "sha256": "c95b2a2c51621920693d8ed65a36cb8f61bbca0649309b02eaf1d98ebfba2697"
+    },
+    "inputs/reference/face_1_167_256.json": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/entry_results/face_1_167_256.json",
+      "sha256": "265bb37a9cafe0552ffb22a3879ef3d0159f191d747fb26105e4279a84e3b2eb"
+    },
+    "inputs/reference/face_1_21_32.json": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/entry_results/face_1_21_32.json",
+      "sha256": "895489adec35530aadbbf674d0f50c5c87ca1d6fce40edcfb87bb20340637332"
+    },
+    "inputs/reference/face_2_109_128.json": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/entry_results/face_2_109_128.json",
+      "sha256": "54ecb3f6d9dfffdf5ecaebd25e73aebe44c519044e848e182e3f0a1c4298ce8e"
+    },
+    "inputs/reference/face_2_219_256.json": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/entry_results/face_2_219_256.json",
+      "sha256": "a0c7b73781ab77b27d93ad8bfdbe8945dcb2a1aaf78fad97fdbf151298c1f46d"
+    },
+    "inputs/reference/point_1_0_1_e2.json": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/entry_results/point_1_0_1_e2.json",
+      "sha256": "ef5c46f27a027cd477f8330cb8d64684280b765fbcc468cb6349745b2bec682d"
+    },
+    "inputs/reference/point_2_0_1_e2.json": {
+      "path": "evidence/astra/2026-12-09/PROPOSITION_A_BUNDLE_V2/entry_results/point_2_0_1_e2.json",
+      "sha256": "5377b3a031ba3da3a76858691ab66dd4b2dfe40ae4a3de1cef4aa16c03dd4bc8"
+    }
+  }
+}
