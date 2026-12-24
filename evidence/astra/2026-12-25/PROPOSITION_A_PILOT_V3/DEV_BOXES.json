@@ -1,0 +1,122 @@
+{
+  "selection": "lexicographic nonpilot parent j=1,l>=2; depth 9, no pilot evaluations; no overlapping interiors",
+  "boxes": [
+    {
+      "id": "dev_1_0",
+      "root": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "path": "000000000",
+      "box": [
+        "31/20",
+        "259/160",
+        "9/4",
+        "149/64",
+        "0",
+        "1/128"
+      ],
+      "purpose": "endpoint/middle formula and journal structural replay"
+    },
+    {
+      "id": "dev_1_6",
+      "root": [
+        1,
+        1,
+        2,
+        6
+      ],
+      "path": "000000000",
+      "box": [
+        "31/20",
+        "259/160",
+        "9/4",
+        "149/64",
+        "3/8",
+        "49/128"
+      ],
+      "purpose": "endpoint/middle formula and journal structural replay"
+    },
+    {
+      "id": "dev_1_15",
+      "root": [
+        1,
+        1,
+        2,
+        15
+      ],
+      "path": "001001001",
+      "box": [
+        "31/20",
+        "259/160",
+        "9/4",
+        "149/64",
+        "127/128",
+        "1"
+      ],
+      "purpose": "endpoint/middle formula and journal structural replay"
+    },
+    {
+      "id": "dev_2_0",
+      "root": [
+        2,
+        1,
+        2,
+        0
+      ],
+      "path": "000000000",
+      "box": [
+        "31/20",
+        "259/160",
+        "9/4",
+        "149/64",
+        "0",
+        "1/128"
+      ],
+      "purpose": "endpoint/middle formula and journal structural replay"
+    },
+    {
+      "id": "dev_2_6",
+      "root": [
+        2,
+        1,
+        2,
+        6
+      ],
+      "path": "000000000",
+      "box": [
+        "31/20",
+        "259/160",
+        "9/4",
+        "149/64",
+        "3/8",
+        "49/128"
+      ],
+      "purpose": "endpoint/middle formula and journal structural replay"
+    },
+    {
+      "id": "dev_2_15",
+      "root": [
+        2,
+        1,
+        3,
+        15
+      ],
+      "path": "001001001",
+      "box": [
+        "31/20",
+        "259/160",
+        "23/8",
+        "189/64",
+        "127/128",
+        "1"
+      ],
+      "purpose": "endpoint/middle formula and journal structural replay"
+    }
+  ],
+  "artificial": [
+    "entry --synthetic"
+  ]
+}

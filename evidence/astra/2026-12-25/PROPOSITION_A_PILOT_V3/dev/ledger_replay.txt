@@ -1,0 +1,2 @@
+{'opened': 1, 'seconds': [0.3990949999999991, 0.3983684810000341], 'stages': 2, 'statuses': ['COVERED'], 'type': 'end'}
+mutated derivative term rejected: C1 assembly H_s_term
