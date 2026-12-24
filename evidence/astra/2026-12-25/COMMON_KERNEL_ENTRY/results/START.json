@@ -1,0 +1,17 @@
+{
+  "attempt": 1,
+  "base": "972b5266adc542ab1b510c3b06d601e371cb41e7",
+  "binary_sha256": "ee466be9d9218a0f893d68aca99f1b194322cf5a9b254e40f6bb4108aaee07a3",
+  "cpu_limit": 24.0,
+  "degrees": [
+    10,
+    14,
+    16
+  ],
+  "evidence": "DIAGNOSTIC_ONLY",
+  "freeze_commit": "5fe922bc90440fa1ff8d09bc3e73922798d79e13",
+  "frozen_sha256": "af99c1a1725c48a81bf20d0ce51d6cae3bfe9fc1d5e75537e0d196dd37621651",
+  "gate_cpu": 4.0,
+  "started_utc": "2026-12-24T23:00:01.366468+00:00",
+  "wall_limit": 60.0
+}
