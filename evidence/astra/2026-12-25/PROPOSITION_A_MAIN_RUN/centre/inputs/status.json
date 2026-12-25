@@ -1,0 +1,124 @@
+{
+  "1_0_1_1_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "1_0_1_2_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "1_0_3_2_parent": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "1_0_3_3_parent": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "1_0_4_0_retry": [
+    "COVERED"
+  ],
+  "1_1_0_0_arc": [
+    "COVERED"
+  ],
+  "1_1_1_0_retry": [
+    "COVERED"
+  ],
+  "1_1_1_2_parent": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "1_1_2_2_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "1_1_3_2_parent": [
+    "COVERED"
+  ],
+  "1_2_0_0_parent": [
+    "COVERED"
+  ],
+  "1_2_0_2_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "1_2_6_0_parent": [
+    "COVERED"
+  ],
+  "1_3_0_2_parent": [
+    "COVERED"
+  ],
+  "1_3_6_0_parent": [
+    "COVERED"
+  ],
+  "2_0_2_3_parent": [
+    "COVERED"
+  ],
+  "2_0_4_2_parent": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_0_6_0_arc": [
+    "COVERED"
+  ],
+  "2_0_7_0_arc": [
+    "COVERED"
+  ],
+  "2_0_7_1_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_1_1_3_parent": [
+    "COVERED"
+  ],
+  "2_1_5_1_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_1_7_0_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_1_7_2_parent": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_1_7_3_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_2_2_2_parent": [
+    "COVERED"
+  ],
+  "2_2_6_1_parent": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_2_6_2_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_2_7_0_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_2_7_2_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_3_3_1_parent": [
+    "COVERED"
+  ],
+  "2_3_5_1_parent": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_3_6_0_retry": [
+    "BUDGET",
+    "COVERED"
+  ],
+  "2_3_7_1_retry": [
+    "BUDGET",
+    "COVERED"
+  ]
+}

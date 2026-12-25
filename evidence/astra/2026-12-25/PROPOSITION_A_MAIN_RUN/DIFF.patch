@@ -1,0 +1,145 @@
+--- ../PROPOSITION_A_PILOT_V6/campaign.py
++++ centre/campaign.py
+@@ -79,8 +79,8 @@
+             ) * os.sysconf("SC_PAGE_SIZE")
+             require(controller + int(data[20]) < 4 * 1024**3, "shared memory limit")
+         return (
+-            min(self.start[0] + 14400, self.tile[0] + 480) - c,
+-            min(self.start[1] + 21600, self.tile[1] + 1200) - w,
++            min(self.start[0] + 345600, self.tile[0] + 1200) - c,
++            min(self.start[1] + 864000, self.tile[1] + 3000) - w,
+         )
+ 
+     def watch(self):
+@@ -280,4 +280,4 @@
+ 
+ 
+ if __name__ == "__main__":
+-    sys.exit(main())
++    raise SystemExit("Use the combined main_run.py after approval")
+--- ../PROPOSITION_A_PILOT_V6/engine.py
++++ centre/engine.py
+@@ -58,6 +58,7 @@
+                 fallback += row["fallback_panels"]
+                 if F(row["value"][0]) >= 0:
+                     flags.append(idx)
++                    raise timeout
+         times[stage] = time.monotonic() - tic
+         costs[stage] = cpu() - cpu0
+         cpu0 = cpu()
+@@ -131,7 +132,7 @@
+             else "UNRESOLVED" if counts["UNRESOLVED"] else "COVERED"
+         )
+     except timeout:
+-        state = "BUDGET"
++        state = "COUNTEREXAMPLE_CANDIDATE" if flags or counts["COUNTEREXAMPLE_CANDIDATE"] else "BUDGET"
+     times[stage] = time.monotonic() - tic
+     costs[stage] = cpu() - cpu0
+     result = dict(
+--- ../PROPOSITION_A_PILOT_V6/replay.py
++++ centre/replay.py
+@@ -264,6 +264,7 @@
+             typ = r["type"]
+             if typ == "end":
+                 break
++            require(not flags, "continued after fourth candidate")
+             if typ == "node":
+                 require(state == "integrals" and r["shape"] == list(x), "node phase")
+                 idx = next(expected)
+@@ -369,7 +370,7 @@
+             and F(r["delta_max"]) == max((F(v["delta"]) for v in rows), default=F(0)),
+             "receipt summary",
+         )
+-        if counts["COUNTEREXAMPLE_CANDIDATE"]:
++        if flags or counts["COUNTEREXAMPLE_CANDIDATE"]:
+             require(r["state"] == "COUNTEREXAMPLE_CANDIDATE", "counterexample")
+         elif r["state"] == "BUDGET":
+             require(not r["parents"], "budget credit")
+--- ../PROPOSITION_A_PILOT_V4/campaign.py
++++ outer/campaign.py
+@@ -57,7 +57,7 @@
+     out.mkdir()
+     records = []
+     for b in json.loads((HOME_DIR / "reference/boxes.json").read_text()):
+-        c, w = remain(start, MODES["pilot"][2:])
++        c, w = remain(start, MODES["main"][2:])
+         c = min(c, 24)
+         w = min(w, 60)
+         if min(c, w) <= 0:
+@@ -249,4 +249,4 @@
+ 
+ 
+ if __name__ == "__main__":
+-    sys.exit(main())
++    raise SystemExit("Use the combined main_run.py after approval")
+--- ../PROPOSITION_A_PILOT_V4/check.py
++++ outer/check.py
+@@ -501,9 +501,11 @@
+ 
+ 
+ def job_check(file, root, kind, parent, mode, identity, samples, holes):
+-    data = [json.loads(x) for x in file.read_text().splitlines()]
+-    header = data[0]
+-    end = data[-1]
++    def records():
++        with file.open() as fp:
++            yield from map(json.loads, fp)
++    data = records()
++    header = next(data)
+     require(
+         header
+         == dict(
+@@ -515,7 +517,7 @@
+         ),
+         "job header",
+     )
+-    require(end["type"] == "end", "incomplete journal")
++    end = None
+     stack = [("", parent)]
+     acc = {}
+     levels = 0
+@@ -529,7 +531,12 @@
+     last = 0
+     prior = {}
+     frontier = None
+-    for row in data[1:-1]:
++    for row in data:
++        if row["type"] == "end":
++            end = row
++            require(next(data, None) is None, "trailing record")
++            break
++        require(row.get("status") != "INHERITED", "no inheritance")
+         require(stack, "extraneous node")
+         path, b = stack[-1]
+         require(row.get("path") == path, "DFS path or interrupted journal")
+@@ -743,7 +750,7 @@
+         state = "ready"
+         last = 0
+     require(
+-        not stack and set(end["statuses"]) == states and stage_count == end["stages"],
++        end is not None and not stack and set(end["statuses"]) == states and stage_count == end["stages"],
+         "frontier or summary mismatch",
+     )
+     require(opened == end["opened"] and opened <= 4095, "box budget")
+--- ../PROPOSITION_A_PILOT_V4/run.py
++++ outer/run.py
+@@ -30,7 +30,7 @@
+ 
+ AXIS = HOME_DIR / "build/axis"
+ ENTRY = HOME_DIR / "build/entry"
+-MODES = {"pilot": (120, 300, 4 * 3600, 6 * 3600)}
++MODES = {"main": (300, 750, 96 * 3600, 240 * 3600)}
+ BAD = {"INVALID", "INCONSISTENT", "PARTIAL", "COUNTEREXAMPLE_CANDIDATE"}
+ 
+ 
+@@ -264,10 +264,6 @@
+                     break
+                 count += 1
+                 meta = geometry_constants(root[0], b[1], b[3])
+-                take = inherited(b, meta)
+-                if take:
+-                    node(path, b, "INHERITED", source=V57, scope=take)
+-                    continue
+                 cumulative = {}
+                 rule = None
+                 failure = None
