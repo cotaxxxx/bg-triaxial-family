@@ -1,0 +1,25 @@
+2 boxes.jsonl hash ok True original commit same
+2 charts.jsonl hash ok True original commit same
+3 work/local/proof/intersections.jsonl hash ok True original commit same
+3 work/main/D1/charts.jsonl hash ok True original commit same
+3 work/main/D2/charts.jsonl hash ok True original commit same
+3 work/main/Z1/charts.jsonl hash ok True original commit same
+3 work/main/Z2/charts.jsonl hash ok True original commit same
+bp 1 ORDERED ['D1', 'D2']
+rows 7918 7918 identical in order True
+Z1 strips meeting y=5/16: [] z=6: []
+D1 strips meeting y=5/16: [] z=6: []
+Z2 strips meeting y=5/16: [('main.Z2.charts.49', 5.90234375, 5.93359375), ('main.Z2.charts.52', 5.90234375, 5.93359375)] z=6: []
+D2 strips meeting y=5/16: [('main.D2.charts.40', 2.25390625, 2.28515625), ('main.D2.charts.42', 2.2578125, 2.2890625)] z=6: []
+zip roots with start+journal ['out/start.json']
+rule totals mine {'3': 256, '1': 5263, '2': 3905} summary {'1': 5263, '2': 3905, '3': 256}
+pole nodes {'nodes': 3883, 'undecided': 3103, 'decided': 780, 'contacts': 3452, 'with contact': 780, 'conflict': 0}
+problems 0 []
+grid 324 shapes, off the table 0
+((1, 1, 1, 1), (0, 0)) 23
+((1, -1, 1, 1), (1, 0)) 35
+((1, -1, 1, -1), (1, 1)) 43
+((-1, -1, 1, 1), (0, 0)) 28
+((-1, -1, 1, -1), (0, 1)) 150
+((-1, -1, -1, -1), (0, 0)) 45
+sphere A 1.3329777643666665 4/3 ; T 0.30842513753404277 0.30842513753404244
