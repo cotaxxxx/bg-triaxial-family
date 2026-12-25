@@ -1,0 +1,2 @@
+First compare.py attempt stopped before writing comparisons: Fraction <= numpy.longdouble TypeError. Converted diagnostic values to float and repeated on identical exported nodes.
+First synthetic transport test selected a fixture by full task rather than method, axis and q plus the physical box. It stopped with missing stage. Corrected the mock selector and repeated replay only. No new numerical calls.
