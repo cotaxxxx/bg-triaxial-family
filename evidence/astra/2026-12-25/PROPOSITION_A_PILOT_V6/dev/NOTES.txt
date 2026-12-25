@@ -1,0 +1,6 @@
+All surface evaluations are registered in 20a8d13. No sample or research PC runs.
+First DCT self-check: cosine helper exited 1 on grid n=9, k=6.
+The 256-bit enclosure straddled an exact dyadic boundary at cos(pi/3)=1/2.
+Handled this identity exactly in both generators. Replayed without repeating any integrals.
+Development point workers used separate per-point limits 30 CPU s / 90 wall s as component diagnostics, not a pilot shape run.
+The initial mutation harness assumed type was the first key on the end row. It stopped on the last mutation. It now looks up the parsed key. The archived first-axis raw receipts were compared with the original rows before moving the staging file (cross-device rename initially failed). No integral was repeated.
