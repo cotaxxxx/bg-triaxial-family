@@ -1,0 +1,6 @@
+2 e2_s True
+2 e2_t True
+2 e2_r True
+4 e2_s True
+4 e2_t True
+4 e2_r True

@@ -1,0 +1,17 @@
+cut6 0 [('cut', 'direct'), ('node', 'SPLIT'), ('node', 'BUDGET'), ('node', 'BUDGET')]
+rejected drop
+rejected resurrect
+rejected budget
+rejected skip
+registered 1 [('stage', 'direct'), ('node', 'COVERED')]
+registered 2 [('stage', 'direct'), ('node', 'COVERED')]
+registered 3 [('stage', 'direct'), ('gate', None), ('stage', 'E'), ('node', 'COVERED')]
+registered 4 [('stage', 'direct'), ('gate', None), ('stage', 'E'), ('node', 'COVERED')]
+registered 5 [('stage', 'direct'), ('node', 'COVERED')]
+registered 6 [('stage', 'direct'), ('node', 'COVERED')]
+registered 7 [('stage', 'direct'), ('gate', None), ('stage', 'C1'), ('node', 'COVERED')]
+cut10 4 [('stage', 'direct'), ('gate', None), ('stage', 'E'), ('cut', 'C1'), ('node', 'SPLIT'), ('node', 'BUDGET'), ('node', 'BUDGET')]
+rejected drop
+rejected resurrect
+rejected budget
+rejected skip

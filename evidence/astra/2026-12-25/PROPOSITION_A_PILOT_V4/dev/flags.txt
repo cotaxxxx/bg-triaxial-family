@@ -1,0 +1,5 @@
+CXX=/usr/bin/c++
+CPPFLAGS=
+LDFLAGS=
+MPFR_LINK=-l:libmpfr.so.6
+CXXFLAGS=-std=c++17 -O2 -Wall -Wextra -Werror -fno-fast-math
