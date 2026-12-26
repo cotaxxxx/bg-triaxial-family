@@ -80,8 +80,9 @@
 |---|---|
 |段 3〜5 の最初の依頼|`evidence/chat/2026-12-27/JUDGE_REQUEST_ASTRA_LEMMA_L_AND_STAGES_3_5_20261227.md`|
 |共通の目盛りの裁定|`evidence/chat/2026-12-27/JUDGE_RULING_AND_REQUEST_ASTRA_PROPOSITION_I_COMMON_MAPS_20261227.md`|
-|設計稿と核の設計 R2|枝 `claude-code/proposition-i-kernel-design-20261226`（設計稿 `8b27339`、R2 `a922cee`）|
-|上界と点数|同じ枝の `431c1de`、BOUNDS_AND_COUNTS.md と counts.py|
+|命題 I の設計稿|枝 `claude-code/proposition-i-design-20261226`、`8b27339`、`evidence/claude-code/2026-12-26/PROPOSITION_I_DESIGN/DESIGN.md`|
+|核の設計 R2（設計稿の訂正を含む）|枝 `claude-code/proposition-i-kernel-design-20261226`、`a922cee`、`evidence/claude-code/2026-12-26/PROPOSITION_I_KERNEL_DESIGN/DESIGN_R2.md`|
+|上界と点数|核の設計と同じ枝の `431c1de`、BOUNDS_AND_COUNTS.md と counts.py|
 |補題 L の確認（前のチャットの Astra）|`8c4bad6`、`evidence/astra/2026-12-27/PROPOSITION_I_BOUNDS_REVIEW/REVIEW.md`|
 |段 2 の結果|枝 `evidence/dig/proposition-i-stage2-20261227`、`94d9270`|
 
