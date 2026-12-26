@@ -1,0 +1,20 @@
+C midpoint 1.1750 cpu 1.43
+R midpoint 1.2306 cpu 2.43
+C+R midpoint 1.3665 cpu 2.47
+C-R midpoint 0.9835 cpu 2.68
+C+R midpoint minus C midpoint: 0.1915 ; C minus (C-R): 0.1915 ; R itself: 1.2306
+own values at the box centre: E/r = 0.1915, (dE/dr)/r = 1.2306
+mixed quotient, q=6: one of 16 cells value 0.38 s, one auxiliary derivative 1.29 s -> 16*(value+2 derivatives) = 47 s, limit 10 s
+same cell: angular full width q=6 6.69, q=10 0.0261, q=14 0.000102 ; line 0.0156
+(3, 7) (5, 0) axis 1 panels 94 full angular width q=6 0.035  q=10 0.000137  q=14 5.34e-07  q=16 3.34e-08
+(3, 7) (5, 0) axis 2 panels 104 full angular width q=6 0.0273  q=10 0.000106  q=14 4.16e-07  q=16 2.6e-08
+(3, 7) (5, 3) axis 1 panels 101 full angular width q=6 0.0122  q=10 4.77e-05  q=14 1.86e-07  q=16 1.16e-08
+(3, 7) (5, 3) axis 2 panels 109 full angular width q=6 0.0108  q=10 4.22e-05  q=14 1.65e-07  q=16 1.03e-08
+(3, 7) (3, 2) axis 1 panels 84 full angular width q=6 0.0428  q=10 0.000167  q=14 6.54e-07  q=16 4.09e-08
+(3, 7) (3, 2) axis 2 panels 83 full angular width q=6 0.036  q=10 0.00014  q=14 5.49e-07  q=16 3.43e-08
+(0, 1) (5, 0) axis 1 panels 88 full angular width q=6 0.0111  q=10 4.33e-05  q=14 1.69e-07  q=16 1.06e-08
+(0, 1) (5, 0) axis 2 panels 88 full angular width q=6 0.0111  q=10 4.33e-05  q=14 1.69e-07  q=16 1.06e-08
+(0, 5) (1, 0) axis 1 panels 64 full angular width q=6 0.00806  q=10 3.15e-05  q=14 1.23e-07  q=16 7.68e-09
+(0, 5) (1, 0) axis 2 panels 64 full angular width q=6 0.00806  q=10 3.15e-05  q=14 1.23e-07  q=16 7.68e-09
+(0, 0) (3, 0) axis 1 panels 64 full angular width q=6 0.0231  q=10 9.02e-05  q=14 3.52e-07  q=16 2.2e-08
+(0, 0) (3, 0) axis 2 panels 64 full angular width q=6 0.0272  q=10 0.000106  q=14 4.15e-07  q=16 2.59e-08
