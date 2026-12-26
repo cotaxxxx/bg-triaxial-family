@@ -1,16 +1,27 @@
-first unresolved leaves 0
-full unresolved leaves 0
-{"cpu_ns":1143993763703,"status":"COVERED"}
-first unresolved leaves 0
-full unresolved leaves 0
-{"cpu_ns":4061930246,"status":"COVERED"}
 known tensor, restrictions and signed cap PASS
-resume retained 22
+first unresolved leaves 0
+full unresolved leaves 0
+{"cpu_ns":1145562526666,"status":"COVERED"}
+resume retained 24
 synthetic True unresolved leaves 0
 synthetic False unresolved leaves 0
+first unresolved leaves 0
+full unresolved leaves 0
+{"cpu_ns":3427321890,"status":"COVERED"}
 1 vs 12 workers PASS
 rejected missing
 rejected swap
 rejected narrow
 rejected box
 rejected coefficient
+first unresolved leaves 0
+full unresolved leaves 0
+{"cpu_ns":5376978092,"status":"COVERED"}
+synthetic True unresolved leaves 0
+synthetic False unresolved leaves 0
+deep run PASS, maximum closed depth 13 boxes 4494
+65535 boxes accepted, unresolved 32768 pending 16 next parents covered 1919
+rejected 65537 boxes
+rejected truncated first parent
+rejected depth 29
+rejected premature unresolved

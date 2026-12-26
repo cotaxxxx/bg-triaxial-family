@@ -2,8 +2,8 @@ import argparse, re, platform, resource, signal, time, subprocess, os, sys
 from pathlib import Path
 
 HOME = Path(__file__).resolve().parent
-SCOPE = "9483506752cb8bebb949a850dc6e4957882b28a5"
-PARENT = "fbf35d5e85b6b31e96c7b965f5a20f0e37f636f0"
+SCOPE = "539f14b831bad17e3efdd011d279b5c48b0af234"
+PARENT = "8b7b02068de76811fadbbdec6f720f781712e180"
 
 
 def need(ok, msg):
@@ -286,9 +286,16 @@ def main():
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--resume", choices=["power", "termination"])
     ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--deep", action="store_true")
     ap.add_argument("--interrupt", action="store_true")
     args = ap.parse_args()
     MOCK = args.mock
+    if args.deep:
+        assert MOCK
+        import kernel
+        from tests import deep_function
+        kernel.fake = deep_function
+        MOCK = "deep"
     assert (
         Path.cwd() == HOME
         and sys.dont_write_bytecode

@@ -9,6 +9,13 @@ def run(out, *rest, rc=0):
     assert x.returncode == rc
 
 
+def deep_function(s, t, r, b):
+    x = 2 * s.log() / a(S[-1]).log() - 1
+    y = 2 * t.log() / A(6).log() - 1
+    z = (2 * b).cos()
+    return A(1) / 128 + A(52) / 1000 + (1 - x) * (1 - y) + (1 - x) + (1 - y) + (1 - z)
+
+
 def polynomial():
     d = tables(True)[0]
     rows = {}
@@ -85,6 +92,69 @@ def tamper(db):
         db.execute("release corrupt")
 
 
+def limits():
+    # Only the very first parent is indecisive, at every depth.
+    def constant(B, i):
+        if i == 1 and all(pair[1] <= grid[1] for pair, grid in zip(B, (S, T, R, W))):
+            return point(F(0))
+        return point(F(1))
+
+    P = dict.fromkeys(range(5), constant)
+    rows = list(tree(P, False, lambda: None))
+    assert len(rows) == 65535 + 1919
+    assert rows[65534][0] == rows[0][0] != rows[65535][0]
+    assert all(row[-1] == "COVERED" for row in rows[65535:])
+    assert max(len(row[1]) for row in rows) == 28
+    un = audit_tree(P, False, rows, lambda: None)
+    assert len(un) == 32768
+    pending = next(n for n, row in enumerate(rows) if row[2] is None)
+    assert all(row[2:] == [None, None, "UNRESOLVED"] for row in rows[pending:65535])
+    print(
+        "65535 boxes accepted, unresolved",
+        len(un),
+        "pending",
+        65535 - pending,
+        "next parents covered",
+        1919,
+    )
+
+    def reject(name, bad):
+        try:
+            audit_tree(P, False, bad, lambda: None)
+        except (AssertionError, StopIteration):
+            print("rejected", name)
+        else:
+            raise AssertionError(name)
+
+    def extra_split(index):
+        key, path = rows[index][:2]
+        return (
+            rows[:index]
+            + [[key, path, "0", "0", "SPLIT"]]
+            + [[key, path + d, None, None, "UNRESOLVED"] for d in "01"]
+            + rows[index + 1 :]
+        )
+
+    reject("65537 boxes", extra_split(65534))
+    reject("truncated first parent", rows[:65534])
+    reject("depth 29", extra_split(28))
+    reject(
+        "premature unresolved",
+        [[rows[0][0], "", None, None, "UNRESOLVED"]] + rows[65535:],
+    )
+
+
+def deep(out):
+    run(out, "--deep")
+    db = sqlite3.connect(out / "run.db")
+    assert obj(db, "finished")["status"] == "COVERED"
+    rows = obj(db, "tree0")
+    depth = max(len(row[1]) for row in rows if row[-1] == "COVERED")
+    assert 12 < depth <= 28 and len({tuple(row[0]) for row in rows}) == 1920
+    replay(out / "run.db")
+    print("deep run PASS, maximum closed depth", depth, "boxes", len(rows))
+
+
 if __name__ == "__main__":
     assert __debug__
     polynomial()
@@ -105,3 +175,5 @@ if __name__ == "__main__":
             assert obj(db, k) == obj(second, k)
         print("1 vs 12 workers PASS")
         tamper(db)
+        deep(Path(td) / "deep")
+    limits()

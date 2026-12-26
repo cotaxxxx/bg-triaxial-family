@@ -108,13 +108,21 @@ def bound(P, B, i, first, check):
     return min(x for x, y in vals), max(y for x, y in vals)
 
 
+MAX_DEPTH = 28
+MAX_BOXES = 65535
+
+
 def tree(P, first, tick):
     errors(False)
     for key, B in parents(first):
         stack = [("", B)]
+        allocated = 1
         while stack:
             tick()
             path, b = stack.pop()
+            if allocated == MAX_BOXES:
+                yield [list(key), path, None, None, "UNRESOLVED"]
+                continue
             l, h = bound(P, b, key[2], first, False)
             status = (
                 "COVERED"
@@ -122,13 +130,15 @@ def tree(P, first, tick):
                 else (
                     "RETURN"
                     if h + F(1, 128) <= 0
-                    else "UNRESOLVED" if len(path) == 12 else "SPLIT"
+                    else "UNRESOLVED" if len(path) == MAX_DEPTH else "SPLIT"
                 )
             )
             yield [list(key), path, str(l), str(h), status]
             if status == "RETURN":
                 raise ValueError(("return to Judge", key, path))
             if status == "SPLIT":
+                allocated += 2
+                assert allocated <= MAX_BOXES
                 x, y = split(b, len(path))
                 stack.extend([(path + "1", y), (path + "0", x)])
 
@@ -148,14 +158,26 @@ def audit_tree(P, first, rows, tick):
         ]
         count += 1
 
+        visited = splits = 0
+
         def walk(b, path):
+            nonlocal visited, splits
             tick()
             id_, code, l, h, status = next(it)
-            assert id_ == list(key) and code == path and len(path) <= 12
+            visited += 1
+            assert id_ == list(key) and code == path and len(code) <= MAX_DEPTH
+            assert visited <= MAX_BOXES
+            if 1 + 2 * splits == MAX_BOXES:
+                assert status == "UNRESOLVED" and l is None and h is None
+                unresolved.append([id_, path])
+                return
+            assert l is not None and h is not None
             L, H = bound(P, b, key[2], first, True)
             assert F(l) <= L <= H <= F(h)
             if status == "SPLIT":
-                assert len(path) < 12 and F(l) <= F(1, 128) and F(h) > -F(1, 128)
+                splits += 1
+                assert 1 + 2 * splits <= MAX_BOXES
+                assert len(path) < MAX_DEPTH and F(l) <= F(1, 128) and F(h) > -F(1, 128)
                 k = len(path) % 4
                 for digit in range(2):
                     sub = b.copy()
@@ -168,13 +190,14 @@ def audit_tree(P, first, rows, tick):
             else:
                 assert (
                     status == "UNRESOLVED"
-                    and len(path) == 12
+                    and len(path) == MAX_DEPTH
                     and F(l) * 128 <= 1
                     and F(h) * 128 > -1
                 )
                 unresolved.append([id_, path])
 
         walk(B, "")
+        assert visited == 1 + 2 * splits <= MAX_BOXES
     assert count == (320 if first else 1920) and next(it, None) == None
     return unresolved
 
