@@ -4,6 +4,8 @@
 
 対象：`evidence/claude-code/2026-12-26/PROPOSITION_I_DESIGN/DESIGN.md`、SHA-256 `6525ef17965c9a094434499238cd91dd242e81a844e5976f7b173c81ac5c528a`。
 
+> **訂正（同日）：この査読の PASS は取り消す。** 三か所に反例がある（Astra の独立確認 `958f64d`）。補題 9 の行は cosh η̂·Z についての結果で、文面の Z については成り立たない。詳しくは `REQUEST_CLAUDE_CODE_PROPOSITION_I_THREE_REPAIRS_20261226.md`。
+
 ## 結論
 
 設計は PASS。式と補題に誤りは見つからなかった。設計がいちばん不確かとした「一点 0.05 秒」は、下見では大きく下回る。次の段に進んでよい。
