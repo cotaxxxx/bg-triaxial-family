@@ -1,0 +1,1 @@
+Closed cells, every missing quadrant, threshold equality, imaginary vectors, outer singularity: OK
