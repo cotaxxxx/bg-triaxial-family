@@ -7,7 +7,7 @@ from fractions import Fraction as F
 from gate import write,need
 import maps,mesh,poly5 as P,boxes
 from geometry import A,aa
-from stages34 import loadpoly,append
+from stages34 import loadpoly,append,check_timing
 
 def rss():return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024
 def tick_time():return time.process_time()
@@ -52,11 +52,43 @@ def same_tensor(X,Y,units):
     for i in range(0,len(a),1000000):need(np.all(np.abs(a[i:i+1000000]-b[i:i+1000000])<=units),'mock transform replay')
 def load_restricted(base,names,extra,check):
     return [P.Poly(np.load(base/(n+'.npy'),mmap_mode='r',allow_pickle=False),0,check) for n in names]
+class MeasuredPoly:
+    """Time each face separately, including both faces of a layer box."""
+    def __init__(self,stats,name,poly,phase):
+        self.poly=poly
+        self.phase=phase
+        self.row=stats.setdefault(name,dict(kept_terms=len(poly.terms),boxes=0,audit_boxes=0,
+                                            bound_cpu=0.,audit_bound_cpu=0.))
+        need(self.row['kept_terms']==len(poly.terms),'kept term count')
+
+    def bound(self,B):
+        start=tick_time()
+        result=self.poly.bound(B)
+        self.row[self.phase+'bound_cpu']+=tick_time()-start
+        self.row[self.phase+'boxes']+=1
+        return result
+
+def rate(seconds,work):
+    return seconds/work if work else None
+
+def term_metrics(stats,btime,atime):
+    need(set(stats)==set(mesh.face_names()),'table inventory')
+    work=0
+    for row in stats.values():
+        need(row['boxes']==row['audit_boxes']>0,'table box count')
+        n=row['boxes']*row['kept_terms']
+        work+=n
+        row['cpu_seconds_per_box_term']=rate(row['bound_cpu'],n)
+        row['audit_cpu_seconds_per_box_term']=rate(row['audit_bound_cpu'],n)
+    return dict(tables=stats,box_terms=work,cpu_seconds_per_box_term=rate(btime,work),
+                audit_cpu_seconds_per_box_term=rate(atime,work))
+
 def run_trees(base,ledger,den,gi,shape_axes,extras,depthcap,boxcap,budget):
-    groups=boxes.parent_groups();counts=[];verify=[];btime=atime=0.0;eps=F(1,den)
+    groups=boxes.parent_groups();stats={};counts=[];verify=[];btime=atime=0.0;eps=F(1,den)
     with ledger.open('x') as f:
         for names,parents in groups.items():
             polys=load_restricted(base,names,extras,False);extra=max(F(extras[n]) for n in names)
+            polys=[MeasuredPoly(stats,name,p,'') for name,p in zip(names,polys)]
             start=tick_time()
             for key,B in parents:
                 budget.tick()
@@ -69,6 +101,7 @@ def run_trees(base,ledger,den,gi,shape_axes,extras,depthcap,boxcap,budget):
     with ledger.open('r') as f:
         for names,parents in groups.items():
             polys=load_restricted(base,names,extras,True);extra=max(F(extras[n]) for n in names)
+            polys=[MeasuredPoly(stats,name,p,'audit_') for name,p in zip(names,polys)]
             start=tick_time()
             for key,B in parents:
                 c=boxes.verify_tree(key,shape_axes+B,polys,eps,depthcap,boxcap,extra,budget.tick,f.readline);verify.append(c)
@@ -78,7 +111,8 @@ def run_trees(base,ledger,den,gi,shape_axes,extras,depthcap,boxcap,budget):
     return dict(status='PASS' if all(c['status']=='PASS' for c in counts) else 'STOP',
                 depth=max(c['depth'] for c in counts),maxboxes=max(c['boxes'] for c in counts),
                 boxes=sum(c['boxes'] for c in counts),subparents=len(counts),box_cpu=btime,audit_cpu=atime,
-                unresolved=sum(c['status']!='PASS' for c in counts),ledger_bytes=ledger.stat().st_size)
+                unresolved=sum(c['status']!='PASS' for c in counts),ledger_bytes=ledger.stat().st_size,
+                **term_metrics(stats,btime,atime))
 def run5(out,prev,den,budget):
     plan=maps.production_plan(den,budget.tick);write(out/'MOCK_PLAN.json',plan)
     mock=[];nall=0;time0=tick_time()
@@ -122,19 +156,16 @@ def run5(out,prev,den,budget):
         np.save(actual/(n+'.npy'),x,allow_pickle=False)
     del C
     write(actual/'EXTRAS.json',extras)
-    gi,_,_,_=maps.fixed_plan(den);actual_m=run_trees(actual,actual/'boxes.jsonl',den,gi,[],extras,depth,cap,budget)
+    gi,fixed,_,_=maps.fixed_plan(den);actual_m=run_trees(actual,actual/'boxes.jsonl',den,gi,[],extras,depth,cap,budget)
     write(actual/'MEASURE.json',actual_m)
     # Extrapolation, not a certified time bound. Fixed-shape point timing includes
     # preparation and native but excludes reference tests and coefficient work.
-    n=0;point_cpu=0.;point_bytes=0
-    for name in mesh.face_names():
-        file=prev/(name+'.jsonl');point_bytes+=file.stat().st_size
-        with file.open() as f:
-            for line in f:
-                p=json.loads(line)['point'];point_cpu+=p['cpu_seconds'];n+=1
-    point_verify=json.loads((prev/"VERIFY_TIMING.json").read_text())
-    need(point_verify["verified_points"]==n,"point verify timing count")
-    primary_est=point_cpu/n*nall; verify_est=point_verify["point_verify_seconds"]/n*nall
+    point_bytes=sum((prev/(name+'.jsonl')).stat().st_size for name in mesh.face_names())
+    timing=json.loads((prev/'VERIFY_TIMING.json').read_text())
+    check_timing(timing,fixed)
+    n=timing['points']
+    primary_est=timing['point_cpu_seconds']/n*nall
+    verify_est=timing['point_verify_seconds']/n*nall
     point_est=primary_est+verify_est
     trans=sum(m['transform_cpu']+m['transform_check_cpu'] for m in mock)
     restr=sum(m['shape_parents']*(m['restriction_cpu']+m['restriction_check_cpu']) for m in mock)

@@ -1,8 +1,8 @@
 from geometry import *
 from fractions import Fraction as F
 from gate import write,need
-from evaluate import evaluate,verify,point_polar,point_cut
-from primary import unpack,pack
+from evaluate import BetaGroup,evaluate,verify,point_polar,point_cut
+from primary import pack
 import maps,mesh,poly5 as P
 import json,time,os
 import numpy as np
@@ -36,19 +36,53 @@ def run3(out,lib,budget):
 
 def append(f,row):
     f.write(json.dumps(row,separators=(',',':'),sort_keys=True)+'\n')
-def coefficient(out,gi,den,plan,name,lib,budget,check=False,metrics=None):
+def timing():
+    return dict(point_cpu_seconds=0.,point_verify_seconds=0.,sample_seconds=0.,
+                points=0,verified_points=0,groups=0,verified_groups=0,samples=0)
+
+def check_timing(metrics,plan):
+    n=mesh.total_points(plan)
+    groups=sum(nj for name in mesh.face_names() for nj,_ in mesh.sampled_rows(plan,name))
+    need(metrics['points']==metrics['verified_points']==n and
+         metrics['groups']==metrics['verified_groups']==groups and
+         metrics['samples']==(n+999)//1000,'point timing counts')
+
+def coefficient(out,gi,den,plan,name,lib,budget,check,metrics):
     tol=A(1)/(den*3200);s,t=maps.FIXED;path=out/(name+'.jsonl')
+    group=None
     with path.open('r' if check else 'x') as f:
-        def source(i,j,k):
-            ID=[name,i,j,k];p=mesh.point(s,t,gi,den,plan,name,i,j,k);budget.tick()
+        def receipt(row):
             if check:
-                line=f.readline();need(bool(line),'short points')
-                row=json.loads(line);need(row['id']==ID,'point ID')
-                ts=time.process_time();W=verify(p,row['point'],tol,budget.tick,lib)
-                if metrics is not None:metrics['point_verify_seconds']+=time.process_time()-ts;metrics['verified_points']+=1
-                n=P.centre(W,tol);need(n==row['centre'],'centre');return n
-            rec=evaluate(p,lib,tol,budget.tick);n=P.centre(unpack(rec['W']),tol)
-            append(f,dict(id=ID,point=rec,centre=n));return n
+                line=f.readline()
+                need(line and json.loads(line)==row,'group/point replay')
+            else:append(f,row)
+        def source(i,j,k):
+            nonlocal group
+            budget.tick();start=time.process_time()
+            p=mesh.point(s,t,gi,den,plan,name,i,j,k)
+            need(p['id']==[name,i,j,k],'point ID')
+            if k==0:
+                group=BetaGroup(p)
+                receipt(group.record)
+                metrics['verified_groups' if check else 'groups']+=1
+            table=group.table(p)
+            rec,W=group.point(p,table,lib,tol)
+            n=P.centre(W,tol)
+            receipt(dict(id=p['id'],point=rec,centre=n))
+            elapsed=time.process_time()-start
+            if check:
+                # Global zero-based index across all faces, independent of W.
+                if metrics['verified_points']%1000==0:
+                    start=time.process_time()
+                    group.compare_unshared(p,table)
+                    metrics['sample_seconds']+=time.process_time()-start
+                    metrics['samples']+=1
+                metrics['point_verify_seconds']+=elapsed
+                metrics['verified_points']+=1
+            else:
+                metrics['point_cpu_seconds']+=elapsed
+                metrics['points']+=1
+            return n
         X=mesh.position_coeff(plan,name,source,budget.tick,check)
         if check:
             need(not f.readline(),'surplus points')
@@ -82,7 +116,7 @@ def test_recipes(gi,den):
 
 def layer_eval(C,kind,a,z,j,theta):
     need(0<=j<16 and 0<=theta<=1,'layer cell')
-    return (1-theta)*poli(C,kind+f'{j:02d}',[a,z])+theta*poli(C,kind+f'{j+1:02d}',[a,z])
+    return aa(1-theta)*poli(C,kind+f'{j:02d}',[a,z])+aa(theta)*poli(C,kind+f'{j+1:02d}',[a,z])
 def chart1_value(C,gi,den,a,k,z):
     B=maps.bounds_i(gi,den);top=1-16*aa(B['w'])
     if k==A(1):return poli(C,'L00',[a,z])
@@ -137,13 +171,13 @@ def run4(out,den,lib,budget):
     gi,plan,counts,L=maps.fixed_plan(den)
     need(mesh.total_points(plan)==sum(counts.values()),'fixed count')
     write(out/'PLAN.json',dict(group=gi,shape=[str(v) for v in maps.FIXED],plan=plan,counts=counts,leb=L))
+    metrics=timing()
     for name in mesh.face_names():
-        coefficient(out,gi,den,plan,name,lib,budget)
+        coefficient(out,gi,den,plan,name,lib,budget,False,metrics)
         print('stage4 table',name,flush=True)
     # independently rebuild all point panels, native results and coefficient transform
-    metrics=dict(point_verify_seconds=0.0,verified_points=0)
     for name in mesh.face_names():coefficient(out,gi,den,plan,name,lib,budget,True,metrics)
-    need(metrics['verified_points']==mesh.total_points(plan),'verified point count');write(out/'VERIFY_TIMING.json',metrics)
+    check_timing(metrics,plan);write(out/'VERIFY_TIMING.json',metrics)
     C=loadpoly(out);n=0
     for i,r in enumerate(test_recipes(gi,den)):
         pt,vals=test_point(C,gi,den,r);rec=evaluate(pt,lib,A(1)/(den*3200),budget.tick)

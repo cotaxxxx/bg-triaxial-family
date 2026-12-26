@@ -9,6 +9,8 @@ EXPECTED={128:41780669,32:25830192,16:20732885}
 def ai(x):
     return real_interval(aa(F(x.a)),aa(F(x.b)))
 def atanh_i(x):return C.ln((1+x)/(1-x))/2
+# Fixed rational bounds depend only on the map group and epsilon.
+@lru_cache(None)
 def bounds_i(gi,den):
     g=C.GROUPS[gi];eps=F(1,den);a=C.ln(C.I(g['a1']))
     k=C.ln(C.I(7))/2;w=C.width(eps,g['M2']);v=C.width(eps,g['M2t'])

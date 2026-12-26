@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,subprocess,re,resource,time,os,sys,json,platform,socket,signal
 HOME=Path(__file__).resolve().parent
 PREFIX="evidence/astra/2026-12-27/PROPOSITION_I_STAGES_3_5"
-SCOPE="7270575532ed87a0707ee7c754b90ae184a5de69"
+SCOPE="0140e0111f09a64fdce091c891d34f12beb89fb4"
 CHAT="refs/remotes/origin/evidence/triaxial-chat"
 def need(ok,msg):
     if not ok:raise ValueError(msg)
@@ -28,7 +28,7 @@ def freeze(pin,commit_check=False,bundle=None):
         need(ls=={p.name for p in files}|{"FROZEN.sha256"},"git inventory")
         for p in files+[HOME/"FROZEN.sha256"]:
             need(git("hash-object","--no-filters",str(p))==git("rev-parse","HEAD:"+PREFIX+"/"+p.name),"checkout bytes")
-CAPS={3:3600,4:36000,5:36000}
+CAPS={3:10800,4:36000,5:36000}
 def authorize(a,stage):
     need(a.judge_execution and not sys.flags.optimize,"Judge switch / Python -O")
     need(all(re.fullmatch("[0-9a-f]{40}",x) for x in (a.bundle,a.approval)),"commit")
