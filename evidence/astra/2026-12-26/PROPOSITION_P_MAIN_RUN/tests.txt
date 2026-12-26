@@ -1,0 +1,16 @@
+first unresolved leaves 0
+full unresolved leaves 0
+{"cpu_ns":1143993763703,"status":"COVERED"}
+first unresolved leaves 0
+full unresolved leaves 0
+{"cpu_ns":4061930246,"status":"COVERED"}
+known tensor, restrictions and signed cap PASS
+resume retained 22
+synthetic True unresolved leaves 0
+synthetic False unresolved leaves 0
+1 vs 12 workers PASS
+rejected missing
+rejected swap
+rejected narrow
+rejected box
+rejected coefficient
