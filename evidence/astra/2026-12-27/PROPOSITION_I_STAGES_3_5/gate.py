@@ -29,6 +29,8 @@ def freeze(pin,commit_check=False,bundle=None):
         for p in files+[HOME/"FROZEN.sha256"]:
             need(git("hash-object","--no-filters",str(p))==git("rev-parse","HEAD:"+PREFIX+"/"+p.name),"checkout bytes")
 CAPS={3:10800,4:36000,5:36000}
+ADOPTED_STAGE3=("d7d0fd67c8c517e18533ff83202c2e3a005027a0",
+                "671ebd1b2c1dfba6e02fe1cdc73b51a74f6ad9131a66fcfdfcd87877a2f1d6c2")
 def authorize(a,stage):
     need(a.judge_execution and not sys.flags.optimize,"Judge switch / Python -O")
     need(all(re.fullmatch("[0-9a-f]{40}",x) for x in (a.bundle,a.approval)),"commit")
@@ -45,7 +47,9 @@ def authorize(a,stage):
         prev=Path(a.previous).resolve()
         verify_output(prev);obj=json.loads((prev/"SUMMARY.json").read_text())
         start=json.loads((prev/"START.json").read_text())
-        need(start["stage"]==stage-1 and start["bundle"]==a.bundle and start["frozen"]==a.frozen,
+        previous=(start["bundle"],start["frozen"])
+        need(start["stage"]==stage-1 and
+             (previous==(a.bundle,a.frozen) or (stage==4 and previous==ADOPTED_STAGE3)),
              "prerequisite identity")
         need(obj["status"]=="PASS" and obj["eps"]==a.eps,"previous PASS/epsilon")
         need(start["approval"]!=a.approval,"approval separation")

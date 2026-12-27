@@ -11,6 +11,33 @@ import stages34 as S
 import stage5
 import json
 from rejection import run as stage2_rejections
+
+def check_start(stage):
+    import run as launcher
+    from unittest.mock import patch
+    class Started(Exception):pass
+    with TemporaryDirectory() as d:
+        prev=Path(d)/'previous';prev.mkdir()
+        manifest=prev/'RESULT.sha256'
+        manifest.write_text('synthetic previous result\n')
+        out=Path(d)/'out';out.mkdir()
+        argv=['run.py',str(stage),'--judge-execution','--bundle','1'*40,'--approval','2'*40,
+              '--ruling','evidence/chat/2026-12-27/JUDGE_TEST.md','--frozen','3'*64,
+              '--out',str(out),'--eps','16','--previous',str(prev)]
+        write=launcher.write
+        def write_start(path,data):
+            need(path==out/'START.json','expected START')
+            write(path,data)
+            raise Started
+        with (patch.object(sys,'argv',argv),patch.object(launcher,'authorize',return_value=out),
+              patch.object(launcher,'Budget'),patch.object(launcher,'write',write_start)):
+            try:launcher.main()
+            except Started:pass
+            else:raise RuntimeError('missing START')
+        start=json.loads((out/'START.json').read_text())
+        need(start['stage']==stage and start['eps']==16 and start['status']=='STARTED' and
+             start['previous_result']==launcher.sha(manifest),'START prerequisite')
+
 def synthetic_charts(gi,den):
     # On inner charts use 1+z. Face j has j+1+z so reversed weights fail.
     C={}
@@ -93,6 +120,9 @@ def synthetic_measures(out):
 
 def run():
     results=stage2_rejections()
+    for stage in (4,5):
+        check_start(stage)
+        results.append((f'stage {stage} START.json','PASS'))
     def reject(label,f):
         try:f()
         except (ValueError,ArithmeticError):results.append((label,'REJECT'));return

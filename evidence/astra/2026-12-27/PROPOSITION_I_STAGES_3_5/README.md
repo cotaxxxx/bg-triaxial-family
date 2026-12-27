@@ -35,6 +35,7 @@ counts.py は標準ライブラリのみ。COMMON_MAPS.md §接続の証明が10
 
 EPS値は例。CPU時間はプロセス＋終了したコンパイラ子の時計、RLIMIT_CPU、各点・小片・箱のtick。強制終了時はSTOP.jsonやRESULT.sha256の完成を保証しない。SUMMARY.jsonとRESULT.sha256の両方、status PASS、正しい承認が必要。
 段4/5は前段出力のSHA、PASS、ε、束、前承認との別commit・祖先関係を確認する。段3は承認文のSTAGE2 PASSを監査の採用確認として受ける。前段出力を改変しない。
+段4の前段は現束の段3、または採用済み段3（BUNDLE `d7d0fd67c8c517e18533ff83202c2e3a005027a0` と FROZEN `671ebd1b2c1dfba6e02fe1cdc73b51a74f6ad9131a66fcfdfcd87877a2f1d6c2` の組）に限る。段5の前段は現束の段4に限る。
 
     python3 -B audit.py /absolute/result    # 監査環境のみ
 

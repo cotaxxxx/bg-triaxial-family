@@ -30,7 +30,6 @@ def main():
             r=run3(out,lib,budget) if a.stage==3 else run4(out,a.eps,lib,budget)
             lib.environment()
         else:
-            from pathlib import Path
             from stage5 import run5
             r=run5(out,Path(a.previous).resolve(),a.eps,budget)
         budget.tick()
