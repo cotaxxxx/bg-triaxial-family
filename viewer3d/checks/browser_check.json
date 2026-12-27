@@ -1,0 +1,147 @@
+{
+ "requests_other_than_the_file": [],
+ "console_errors": [],
+ "outside_D": [
+  [
+   0.3,
+   3,
+   "outside",
+   "主張なし",
+   0
+  ],
+  [
+   0.26,
+   1,
+   "outside",
+   "主張なし",
+   0
+  ],
+  [
+   0.8,
+   6.2,
+   "outside",
+   "主張なし",
+   0
+  ]
+ ],
+ "flow_layer_drawn": false,
+ "desktop": {
+  "map_drag": {
+   "y": 0.4492,
+   "z": 4.128,
+   "yaw": 0.72,
+   "pitch": 0.42,
+   "zoom": 1,
+   "vol": true,
+   "out": false,
+   "t": 0,
+   "path": 0,
+   "playing": false,
+   "big": "3"
+  },
+  "click_next_to_edge_y1": {
+   "y": 1,
+   "z": 3,
+   "yaw": 0.72,
+   "pitch": 0.42,
+   "zoom": 1,
+   "vol": true,
+   "out": false,
+   "t": 0,
+   "path": 0,
+   "playing": false,
+   "big": "中心と円"
+  },
+  "view_drag_and_wheel": {
+   "yaw": [
+    0.72,
+    -0.17999999999999994
+   ],
+   "pitch": [
+    0.42,
+    0.7799999999999999
+   ],
+   "zoom": [
+    1,
+    1.2523227161918644
+   ]
+  },
+  "typed": {
+   "y": 0.63,
+   "z": 2.31,
+   "yaw": 0.72,
+   "pitch": 0.42,
+   "zoom": 1,
+   "vol": true,
+   "out": false,
+   "t": 0,
+   "path": 0,
+   "playing": false,
+   "big": "3"
+  },
+  "play": {
+   "running": true,
+   "t": 0.04880714285714304,
+   "stopped": true
+  },
+  "stops": [
+   [
+    "y = 0.9：5個",
+    0.9,
+    2.31,
+    "5"
+   ],
+   [
+    "y = 0.63：3個",
+    0.63,
+    2.31,
+    "3"
+   ],
+   [
+    "y = 0.5：1個",
+    0.5,
+    2.31,
+    "1"
+   ],
+   [
+    "y = 0.32：3個",
+    0.32,
+    2.31,
+    "3"
+   ]
+  ]
+ },
+ "horizontal_scroll_desktop": false,
+ "phone_touch": {
+  "map": {
+   "from": [
+    0.9,
+    3,
+    "5"
+   ],
+   "to": [
+    0.401,
+    2.592,
+    "3"
+   ]
+  },
+  "rotate": {
+   "yaw": [
+    0.72,
+    0.18000000000000005
+   ],
+   "pitch": [
+    0.42,
+    0.6450000000000001
+   ]
+  },
+  "pinch": {
+   "zoom": [
+    1,
+    2.0588235294117645
+   ],
+   "page_scrolled": 0
+  }
+ },
+ "horizontal_scroll_phone": false
+}

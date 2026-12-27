@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楕円体の停留点</title>
+<style>
+:root{--bg:#fbfbf9;--fg:#1c2330;--mut:#5b6472;--line:#d5d9e0;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif}
+header{padding:12px 16px 4px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;max-width:1400px;margin:auto}
+h1{font-size:19px;margin:0 0 2px;line-height:1.3}
+h2{font-size:14px;margin:0 0 6px;font-weight:600}
+.sub{color:var(--mut);font-size:13px;max-width:100ch}footer .sub{display:none}label{white-space:nowrap}
+button,select,input[type=number]{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+button{cursor:pointer;min-height:36px}
+button[aria-pressed="true"]{background:#1c2330;color:#fff;border-color:#1c2330}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #0072B2;outline-offset:1px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"map view" "say say" "path path";gap:12px;padding:8px 16px 16px;max-width:1400px;margin:auto}
+#cMap{grid-area:map}#cView{grid-area:view}#cSay{grid-area:say}#cPath{grid-area:path}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+canvas{width:100%;display:block;border-radius:8px;touch-action:none}
+#map{aspect-ratio:1/.86;background:#fff;cursor:crosshair}
+#view{aspect-ratio:1/.86;background:#f6f7f9;cursor:grab}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.row label{font-size:13px;color:var(--mut);display:inline-flex;gap:6px;align-items:center}
+input[type=number]{width:6.6em}input[type=range]{flex:1;min-width:140px;height:32px}
+.key{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12.5px;color:var(--mut);margin-top:6px}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.key i{display:inline-block;width:18px;height:12px;border-radius:3px;border:1px solid #0002}
+.key i.ln{height:0;border:0;border-top:3px solid;border-radius:0}.key i.ds{border-top-style:dashed}
+.key svg{width:16px;height:16px;flex:none}
+#say{display:flex;gap:16px;align-items:flex-start}
+#num{flex:none;min-width:92px;text-align:center;border-radius:10px;padding:6px 10px;border:1px solid #0002}
+#num b{display:block;font-size:34px;line-height:1.15;font-weight:650}#num b.w{font-size:17px;line-height:1.4;padding:6px 0}
+#num small{font-size:12px}
+#txt{font-size:16px}#txt p{margin:0 0 4px}#txt .s{font-size:13px;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);margin-top:6px}
+#stops button{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:3px 9px;text-align:center;font-weight:400}th{color:var(--mut)}
+details{margin-top:6px;font-size:13px}summary{cursor:pointer;color:var(--mut)}
+footer{padding:0 16px 24px;color:var(--mut);font-size:12px;max-width:1400px;margin:auto;overflow-wrap:anywhere}
+footer code{font-size:11px}
+@media(max-width:820px){footer .sub{display:block;font-size:12px}select{max-width:62vw}
+ main{display:flex;flex-direction:column;padding:4px 10px 12px;gap:6px}
+ header{padding:8px 12px 2px;flex-wrap:nowrap;align-items:center}header .sub{display:none}h1{font-size:15px}header button{padding:4px 8px;font-size:12.5px;min-height:32px;white-space:nowrap}header .row{flex-wrap:nowrap}
+ /* one screen: map, 3D view and the description; the controls and keys follow */
+ #cMap,#cView{display:contents}h2{font-size:12.5px;margin:2px 0 0}#cMap>*{order:1}#cView>*{order:2}#cSay{order:3}#cPath{order:4}#cMap .row{order:5}#cView .key{order:6}#cMap .key{order:7}
+ #map,#view{border:1px solid var(--line)}#map{aspect-ratio:1/.68}#view{aspect-ratio:1/.7}.card{padding:8px 10px}.row{margin-top:2px}
+ #cView .row{gap:5px}#cView .row button{padding:5px 6px;font-size:11.5px;white-space:nowrap}
+ #say{gap:10px}#txt{font-size:14.5px}#num{min-width:74px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 data-t="title"></h1><div class="sub" data-t="sub"></div></div>
+  <div class="row" style="margin:0"><button id="bJa" aria-pressed="true">日本語</button><button id="bEn" aria-pressed="false">English</button></div>
+</header>
+<main>
+  <section class="card" id="cMap">
+    <h2 data-t="mapTitle"></h2>
+    <canvas id="map" tabindex="0" role="img"></canvas>
+    <div class="row">
+      <label>y <input type="number" id="iy" min="0.25" max="1" step="0.001"></label>
+      <label>z <input type="number" id="iz" min="1" max="6.5" step="0.001"></label>
+      <button id="zOut" data-a="zout">−</button><button id="zIn" data-a="zin">＋</button>
+    </div>
+    <div class="key" id="mapKey"></div>
+  </section>
+  <section class="card" id="cView">
+    <h2 data-t="viewTitle"></h2>
+    <canvas id="view" tabindex="0" role="img"></canvas>
+    <div class="row">
+      <button id="bVol" aria-pressed="true" data-t="vol"></button>
+      <button id="bOut" aria-pressed="false" data-t="out"></button>
+      <button id="vOut" data-a="zout">−</button><button id="vIn" data-a="zin">＋</button><button id="vReset" data-t="reset"></button>
+    </div>
+    <div class="key" id="viewKey"></div>
+  </section>
+  <section class="card" id="cSay">
+    <div id="say"><div id="num"></div><div id="txt" aria-live="polite"></div></div>
+    <details><summary data-t="why"></summary><div id="signs" style="overflow-x:auto;margin-top:6px"></div><div class="note" data-t="whyNote"></div></details>
+  </section>
+  <section class="card" id="cPath">
+    <div class="row" style="margin-top:0"><label><span data-t="path"></span> <select id="path"></select></label><button id="play"></button>
+      <input id="slider" type="range" min="0" max="1000" value="0"></div>
+    <div class="row" id="stops"></div>
+    <div class="note" id="pathNote"></div>
+  </section>
+</main>
+<footer><div class="sub" data-t="sub"></div><div data-t="foot1"></div><div id="foot2"></div><div data-t="foot3"></div></footer>
+<script>
+"use strict";
+const DATA = __DATA__;
+const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const DOM = {y0: 5/16, y1: 1, z0: 1, z1: 6}, WIN = {y0: .25, y1: 1, z0: 1, z1: 6.5};
+const FILL = {1: "#f1f3ee", 3: "#cbe2d0", 5: "#86bd97", edge: "#c3c6cc"};
+const ARC = {Z1: ["#0072B2", 0], Z2: ["#3a9bd9", 0], D1: ["#D55E00", 1], D2: ["#b87400", 1]};
+const TYPE = {min: "#0b6b46", i1: "#c2410c", i2: "#5b3a9e", deg: "#1c2330"};
+
+/* ===== 1. PROVED PART: signs from the ledger, then the theorems of Paper III ===== */
+const LED = {}, BY = 48, BZ = 48, UN = 16384;
+for (const q in DATA.ledger) {
+  const a = DATA.ledger[q], bins = Array.from({length: BY*BZ}, () => []);
+  for (let k = 0; k < a.length; k += 5) {
+    const c = (v, o, s, n) => clamp(Math.floor((v/UN - o)*s), 0, n - 1);
+    const i0 = c(a[k] - 1, .25, 64, BY), i1 = c(a[k] + a[k+1], .25, 64, BY), j0 = c(a[k+2] - 1, 1, 8, BZ), j1 = c(a[k+2] + a[k+3], 1, 8, BZ);
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) bins[i*BZ + j].push(k);
+  }
+  LED[q] = {a, bins};
+}
+/* signed line number of a ledger box containing (y, z), or 0 if no sign box contains it.  y*2^14 is exact in binary64. */
+function ledger(q, y, z) {
+  const {a, bins} = LED[q], Y = y*UN, Z = z*UN, i = clamp(Math.floor((y - .25)*64), 0, BY - 1), j = clamp(Math.floor((z - 1)*8), 0, BZ - 1);
+  for (const k of bins[i*BZ + j]) if (a[k] <= Y && Y <= a[k] + a[k+1] && a[k+2] <= Z && Z <= a[k+2] + a[k+3]) return a[k+4];
+  return 0;
+}
+const inD = (y, z) => y >= DOM.y0 && y <= DOM.y1 && z >= DOM.z0 && z <= DOM.z1;
+/* Theorem 2 and Corollary 4 of Paper III.  No numerically computed position enters here. */
+function classify(y, z) {
+  if (!inD(y, z)) return {status: "outside"};
+  const row = {Ay: ledger("Z1", y, z), Ty: ledger("D1", y, z), Ax: ledger("Z2", y, z), Tx: ledger("D2", y, z)}, s = {};
+  for (const k in row) s[k] = Math.sign(row[k]);
+  const pair = (A, T) => A > 0 && T < 0 ? 1 : (A < 0 || T > 0 ? 0 : null);       // null: not decided by the signs that were read
+  const known = s.Ay && s.Ty && s.Ax && s.Tx, Ny = pair(s.Ay, s.Ty), Nx = pair(s.Ax, s.Tx);
+  const centre = s.Ay && s.Ax ? (s.Ax < 0 ? "i2" : s.Ay < 0 ? "i1" : "min") : "deg";   // "deg": near Z1 or Z2, type not asserted
+  const r = {status: known ? "ok" : "edge", row, s, Ny, Nx, centre, circle: false, N: null};
+  if (known && y === 1) { r.circle = Ny === 1 && Nx === 1; r.N = r.circle ? Infinity : 1; }
+  else if (known) r.N = 1 + 2*Ny + 2*Nx;
+  return r;
+}
+
+/* ===== 2. GUIDE PART: positions in double precision (no error bounds, not part of any proof) ===== */
+function gauss(n) {
+  const x = [], w = [];
+  for (let i = 0; i < n; i++) {
+    let t = Math.cos(Math.PI*(i + .75)/(n + .5)), d = 1;
+    for (let it = 0; it < 50; it++) { let a = 1, b = t; for (let k = 2; k <= n; k++) [a, b] = [b, ((2*k - 1)*t*b - (k - 1)*a)/k]; d = n*(t*b - a)/(t*t - 1); const e = b/d; t -= e; if (Math.abs(e) < 1e-16) break; }
+    x.push(t); w.push(2/((1 - t*t)*d*d));
+  }
+  return [x, w];
+}
+const [GX, GW] = gauss(96), NF = 72, C2 = Array.from({length: NF}, (_, k) => Math.cos(Math.PI*(k + .5)/(2*NF))**2);
+/* (1/r) dE/dr at the point r e_i; semi-axes l (own axis first).  Rays from the point; sinh map for the near contact when r -> 1. */
+function slope(r, l) {
+  const [a2, b2, c2] = l.map(v => v*v), d2 = 1 - r*r, d = Math.sqrt(d2), sm = Math.asinh(1/d); let sum = 0;
+  for (let i = 0; i < GX.length; i++) {
+    const c = d*Math.sinh(sm*GX[i]), rt2 = Math.max(0, 1 - c*c), s = Math.sqrt(d2 + r*r*c*c), t = c > 0 ? d2/(s + r*c) : s - r*c, xi = r + t*c;
+    let q = 0;
+    for (let k = 0; k < NF; k++) {
+      const cc = C2[k], P = a2*c*c + rt2*(b2*cc + c2*(1 - cc)), N2 = xi*xi/a2 + t*t*rt2*(cc/b2 + (1 - cc)/c2), g = Math.min(1, s/Math.sqrt(P*N2)), ac = Math.acos(g);
+      const G = g > 1 - 1e-12 ? 2 : 2*g*ac/Math.sqrt(1 - g*g);
+      q += xi*(G - ac*ac) - s*G*a2*c/P;
+    }
+    sum += GW[i]*sm*Math.sqrt(d2 + c*c)/2*t*t/s*q/NF;
+  }
+  return sum/r;
+}
+const RMIN = 1e-3, RMAX = 1 - 1e-7;
+/* zero of the slope on one axis: {r} or {r, flag} when the computed slope has no sign change (reported, never hidden) */
+function position(axis, y, z) {
+  const l = axis === "y" ? [y, 1, z] : [1, y, z]; let a = RMIN, b = RMAX, fa = slope(a, l), fb = slope(b, l);
+  if (!(fa > 0)) return {r: a, flag: "centre", fa, fb};
+  if (!(fb < 0)) return {r: b, flag: "pole", fa, fb};
+  for (let it = 0, side = 0; it < 60 && b - a > 1e-9; it++) {
+    const m = it % 3 === 2 ? (a + b)/2 : (a*fb - b*fa)/(fb - fa), f = slope(m, l); if (f === 0) return {r: m};
+    if (f > 0) { a = m; fa = f; if (side > 0) fb /= 2; side = 1; } else { b = m; fb = f; if (side < 0) fa /= 2; side = -1; }
+    if (Math.abs(f) < 1e-13) return {r: m};
+  }
+  return {r: (a + b)/2};
+}
+let memo = {};
+function points(y, z, c) {
+  if (memo.y === y && memo.z === z) return memo.p;
+  const p = {}; if (c.status !== "outside") { if (c.Ny === 1) p.y = position("y", y, z); if (c.Nx === 1) p.x = y === 1 && p.y ? p.y : position("x", y, z); }
+  memo = {y, z, p}; return p;
+}
+
+/* ===== 3. TEXT ===== */
+const T = {
+ja: {
+ title: "楕円体の停留点：形の地図と 3D", sub: "角度エネルギーの停留点が、楕円体の形によってどう変わるかを見る道具です。説明用であり、証明の一部ではありません。",
+ mapTitle: "形の地図　半軸は (1, y, z)。触れるか、なぞって形を選ぶ", viewTitle: "選んだ楕円体　なぞって回す・つまむかホイールで拡大",
+ zout: "縮小", zin: "拡大", reset: "向きを戻す", vol: "体積をそろえる", out: "円板の外にはない", play: "▶ 再生", pause: "❚❚ 停止", path: "用意した道",
+ yl: "y（短い半軸）", zl: "z（長い半軸）", noclaim: "D の外：主張なし", oblate: "扁平（z = 1）", prolate: "扁長（y = 1）", ball: "球",
+ reg: {1: "1個", 3: "3個", 5: "5個"}, sy: "短い軸に一対", sx: "中間の軸に一対", sb: "両方の軸に一対ずつ",
+ key: {1: "1個", 3: "3個", 5: "5個", edge: "境目の近く（個数は断定しない）"}, lines: "線は説明用（証明済みの帯の中央）",
+ types: {min: "極小", i1: "指数1の鞍点", i2: "指数2の鞍点", deg: "中心（境目の近く。線の上では退化）", circle: "停留円（y = 1）"},
+ approx: "位置は目安", approxLong: "個数と型は証明済み。位置は目安の計算（証明ではない）", ax: {x: "中間の軸", y: "短い軸", z: "最長軸"}, axEq: {y1: "同じ長さの二軸", z1: "最長軸（中間の軸と同じ長さ）", ball: "軸"},
+ disk: "円板", none: "ここに停留点はない", ballRef: "点線：同じ体積の球", unit: "長さ 1",
+ numU: "停留点", numEdge: "境目の近く", numOut: "主張なし", numCirc: "中心と円",
+ c5: "停留点は5個。中心と、短い軸の上の一対と、中間の軸の上の一対。", c3y: "停留点は3個。中心と、短い軸の上の一対。", c3x: "停留点は3個。中心と、中間の軸の上の一対。", c1: "停留点は1個。中心だけ。",
+ cc: "停留点は、中心と、赤道の面の円一つ。円の上の点はすべて停留点。", t: {min: "中心は極小（近くでは、どちらへ動いても増える）", i1: "中心は指数1の鞍点（短い軸の向きには減り、ほかの二本の軸の向きには増える）", i2: "中心は指数2の鞍点（円板の中のどの向きにも減り、最長軸の向きには増える）"},
+ ty: "短い軸の対は指数1の鞍点", tx: "中間の軸の対は指数2の鞍点", tc: "円は、円に垂直な向きに指数1（円に沿っては変わらない）", sep: "。", join: "、",
+ edge: "境目の近く。この形の個数は、ここでは断定しません。", near: {Ay: "短い軸の対が中心で出入りする線 Z₁", Ty: "短い軸の対が極で出入りする線 ∂₁", Ax: "中間の軸の対が中心で出入りする線 Z₂", Tx: "中間の軸の対が極で出入りする線 ∂₂"}, nearS: a => `近くにあるのは、${a.join("と、")}。`,
+ sure: a => `${a.join("と")}があることは決まっています。`, sureY: "短い軸の一対", sureX: "中間の軸の一対",
+ outside: "この形は、第3論文が扱う範囲 D = [5/16, 1] × [1, 6] の外です。停留点については何も主張しません。",
+ shape: (y, z, k) => `半軸 (1, ${y}, ${z})` + (k ? `　体積をそろえた半軸 (${k})` : ""), kind: {ball: "球", oblate: "扁平な回転楕円体（二本の長い軸が同じ長さ）", prolate: "扁長な回転楕円体（二本の短い軸が同じ長さ）", tri: "三本の軸がすべて違う楕円体"},
+ flag: n => `${n}の位置は、目安の計算では求まりませんでした。`,
+ why: "根拠：四つの符号と台帳の箱", whyH: ["", "中心での符号 A", "極での符号 T", "対"], whyRow: ["短い軸", "中間の軸"], whyNote: "対があるのは A > 0 かつ T < 0 のときだけ（第3論文 定理 2）。型は系 4。かっこの数字は、符号の台帳 map.jsonl を展開したときの行番号。「?」は、その形を含む符号の箱がないこと。", yes: "ある", no: "ない", unk: "断定しない",
+ paths: ["自由（地図で選ぶ）", "円がほどける（z = 3、y を縮める）", "消えた対が戻る（z = 2.31、y を縮める）", "扁平の辺（球 → 板）", "扁長の辺（球 → 針）", "針から板へ"],
+ pnote: ["", "回転楕円体（y = 1）の停留円は、y を少しでも縮めると二つの対にほどけます。さらに縮めると、短い軸の対が中心に吸収されます。", "y を一方向に縮めるだけで、中間の軸の対がいったん消え、また現れます。", "二本の長い軸が同じ長さのまま、平たくなります（第1論文の族）。", "二本の短い軸が同じ長さのまま、細長くなります（第1論文の族）。", "D の右上の角（針）から左下の角（板）へ、三本の軸がすべて違う形を通って進みます。"],
+ stopN: c => c.status === "edge" ? "境目" : c.circle ? "円" : c.N + "個",
+ foot1: "個数・軸・型：古田 勝士「1個、3個、5個、そして外にはなにもない」（論文 III、doi:10.5281/zenodo.25695235）の定理 2 と系 4、論文 II（doi:10.5281/zenodo.24581453）の定理 1。範囲は D = [5/16, 1] × [1, 6]。",
+ foot2: m => `入力（${m.repo}）：符号の台帳 map.jsonl.gz、commit <code>${m.map_commit}</code>、SHA-256 <code>${m.map_sha256}</code>。曲線の帯 strips_exact.json、commit <code>${m.strips_commit}</code>、SHA-256 <code>${m.strips_sha256}</code>。`,
+ foot3: "このファイルは単体で動きます。第三者のコード、フォント、外部への通信はありません。コード：MIT ライセンス。文章：CC BY 4.0。© 2026 古田 勝士（DAYBREAK）。"
+},
+en: {
+ title: "Stationary points of an ellipsoid: shape map and 3D view", sub: "See how the stationary points of the angle energy change with the shape of the ellipsoid. This is an illustration and not part of any proof.",
+ mapTitle: "Shape map — semi-axes (1, y, z). Tap or drag to choose a shape", viewTitle: "The chosen ellipsoid — drag to rotate, pinch or wheel to zoom",
+ zout: "zoom out", zin: "zoom in", reset: "Reset view", vol: "Equal volume", out: "None outside the disk", play: "▶ Play", pause: "❚❚ Stop", path: "Prepared path",
+ yl: "y (short semi-axis)", zl: "z (long semi-axis)", noclaim: "outside D: no claim", oblate: "oblate (z = 1)", prolate: "prolate (y = 1)", ball: "ball",
+ reg: {1: "1", 3: "3", 5: "5"}, sy: "pair on short axis", sx: "pair on middle axis", sb: "a pair on each",
+ key: {1: "1 point", 3: "3 points", 5: "5 points", edge: "near a boundary (number not asserted)"}, lines: "lines are illustrations (centres of the proved strips)",
+ types: {min: "minimum", i1: "saddle of index 1", i2: "saddle of index 2", deg: "centre (near a boundary; degenerate on the line)", circle: "stationary circle (y = 1)"},
+ approx: "positions approximate", approxLong: "Numbers and types are proved. Positions are approximate (not a proof)", ax: {x: "middle axis", y: "short axis", z: "longest axis"}, axEq: {y1: "two equal axes", z1: "longest axis (equal to the middle axis)", ball: "axis"},
+ disk: "disk", none: "no stationary point here", ballRef: "dotted: ball of the same volume", unit: "length 1",
+ numU: "points", numEdge: "near a boundary", numOut: "no claim", numCirc: "centre and circle",
+ c5: "There are 5 stationary points: the centre, a pair on the short axis, and a pair on the middle axis.", c3y: "There are 3 stationary points: the centre and a pair on the short axis.", c3x: "There are 3 stationary points: the centre and a pair on the middle axis.", c1: "There is 1 stationary point: the centre.",
+ cc: "The stationary points are the centre and one circle in the equatorial plane; every point of the circle is stationary.", t: {min: "The centre is a minimum (nearby, the energy rises in every direction)", i1: "The centre is a saddle of index 1 (the energy falls along the short axis and rises along the other two axes)", i2: "The centre is a saddle of index 2 (the energy falls in every direction within the disk and rises along the longest axis)"},
+ ty: "the short-axis pair consists of saddles of index 1", tx: "the middle-axis pair consists of saddles of index 2", tc: "the circle has index 1 across it (the energy is constant along it)", sep: ".", join: "; ",
+ edge: "Near a boundary. The number for this shape is not asserted here.", near: {Ay: "Z₁, where the short-axis pair enters or leaves at the centre", Ty: "∂₁, where the short-axis pair enters or leaves at the poles", Ax: "Z₂, where the middle-axis pair enters or leaves at the centre", Tx: "∂₂, where the middle-axis pair enters or leaves at the poles"}, nearS: a => `Close by: ${a.join("; and ")}.`,
+ sure: a => `Certain in any case: ${a.join(" and ")}.`, sureY: "the pair on the short axis", sureX: "the pair on the middle axis",
+ outside: "This shape is outside the range D = [5/16, 1] × [1, 6] of Paper III. Nothing is claimed about its stationary points.",
+ shape: (y, z, k) => `Semi-axes (1, ${y}, ${z})` + (k ? `; at equal volume (${k})` : ""), kind: {ball: "ball", oblate: "oblate spheroid (the two long axes are equal)", prolate: "prolate spheroid (the two short axes are equal)", tri: "ellipsoid with three different axes"},
+ flag: n => `The approximate computation did not find the position of ${n}.`,
+ why: "Reason: the four signs and their ledger boxes", whyH: ["", "sign A at the centre", "sign T at the poles", "pair"], whyRow: ["short axis", "middle axis"], whyNote: "A pair exists only when A > 0 and T < 0 (Paper III, Theorem 2). Types: Corollary 4. Numbers in brackets are line numbers of the decompressed sign ledger map.jsonl. “?” means that no sign box contains the shape.", yes: "yes", no: "no", unk: "not asserted",
+ paths: ["free (choose on the map)", "the circle comes apart (z = 3, y shrinks)", "a pair that comes back (z = 2.31, y shrinks)", "oblate edge (ball → plate)", "prolate edge (ball → needle)", "from needle to plate"],
+ pnote: ["", "The stationary circle of the spheroid (y = 1) comes apart into two pairs as soon as y shrinks. Later the short-axis pair is absorbed at the centre.", "Shrinking y in one direction only, the middle-axis pair disappears and then appears again.", "The two long axes stay equal while the body flattens (the family of Paper I).", "The two short axes stay equal while the body lengthens (the family of Paper I).", "From the top right corner of D (needle) to the bottom left corner (plate), through shapes with three different axes."],
+ stopN: c => c.status === "edge" ? "boundary" : c.circle ? "circle" : String(c.N),
+ foot1: "Numbers, axes and types: K. Furuta, Paper III (doi:10.5281/zenodo.25695235), Theorem 2 and Corollary 4; Paper II (doi:10.5281/zenodo.24581453), Theorem 1. Range: D = [5/16, 1] × [1, 6].",
+ foot2: m => `Inputs (${m.repo}): sign ledger map.jsonl.gz, commit <code>${m.map_commit}</code>, SHA-256 <code>${m.map_sha256}</code>. Strips of the curves strips_exact.json, commit <code>${m.strips_commit}</code>, SHA-256 <code>${m.strips_sha256}</code>.`,
+ foot3: "This file is self-contained: no third-party code, no fonts, no network access. Code: MIT licence. Text: CC BY 4.0. © 2026 Katsushi Furuta (DAYBREAK)."
+}};
+
+/* ===== 4. STATE AND PATHS ===== */
+const VIEW0 = {yaw: .72, pitch: .42, zoom: 1};
+const S = {lang: "ja", y: .9, z: 3, path: 0, t: 0, playing: false, vol: true, out: false, mz: 1, ...VIEW0, show: {points: true, flow: false}};
+const lerp = (a, b, t) => t >= 1 ? b : a + (b - a)*t;
+const PATHS = [null,
+  {at: t => [lerp(1, .6, t), 3], stops: [[1, 3], [.97, 3], [.85, 3], [.65, 3]], v: "y"},
+  {at: t => [lerp(1, 5/16, t), 2.31], stops: [[.9, 2.31], [.63, 2.31], [.5, 2.31], [.32, 2.31]], v: "y"},
+  {at: t => [lerp(1, 5/16, t), 1], stops: [[1, 1], [.5, 1], [.35, 1]], v: "y"},
+  {at: t => [1, lerp(1, 6, t)], stops: [[1, 1], [1, 1.5], [1, 3], [1, 5.5]], v: "z"},
+  {at: t => t <= 0 ? [1, 6] : t >= 1 ? [5/16, 1] : [Math.exp(Math.log(5/16)*t), Math.exp(Math.log(6)*(1 - t))], stops: [[1, 6], null, null, null, [5/16, 1]], v: "yz"}];
+PATHS[5].stops = [0, .2, .45, .75, 1].map(PATHS[5].at);
+const tOf = (p, y, z) => { const P = PATHS[p]; let b = 0, e = 9; for (let k = 0; k <= 2000; k++) { const [u, w] = P.at(k/2000), d = Math.abs(u - y) + Math.abs(w - z); if (d < e) { e = d; b = k/2000; } } return b; };
+const L = () => T[S.lang];
+
+/* ===== 5. MAP ===== */
+function fit(cv) { const d = Math.min(3, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.round(w*d) || cv.height !== Math.round(h*d)) { cv.width = Math.round(w*d); cv.height = Math.round(h*d); } const g = cv.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.font = "12px system-ui,-apple-system,'Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif"; return [g, w, h, d]; }
+let win = {...WIN}, geo = null, raster = {};
+function setWindow() {
+  const f = 1/S.mz, wy = (WIN.y1 - WIN.y0)*f, wz = (WIN.z1 - WIN.z0)*f, y0 = clamp(S.y - wy/2, WIN.y0, WIN.y1 - wy), z0 = clamp(S.z - wz/2, WIN.z0, WIN.z1 - wz);
+  win = {y0, y1: y0 + wy, z0, z1: z0 + wz};
+}
+function regionRaster(w, h) {
+  const key = [w, h, win.y0, win.z0, S.mz].join(); if (raster.key === key) return raster.cv;
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const g = cv.getContext("2d"), im = g.createImageData(w, h), rgb = {};
+  for (const k in FILL) rgb[k] = [1, 3, 5].map(i => parseInt(FILL[k].slice(i, i + 2), 16));
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const y = win.y0 + (win.y1 - win.y0)*(i + .5)/w, z = win.z1 - (win.z1 - win.z0)*(j + .5)/h; if (!inD(y, z)) continue;
+    const c = classify(y, z), p = rgb[c.status === "ok" ? c.N : "edge"], o = 4*(j*w + i); im.data[o] = p[0]; im.data[o+1] = p[1]; im.data[o+2] = p[2]; im.data[o+3] = 255;
+  }
+  g.putImageData(im, 0, 0); raster = {key, cv}; return cv;
+}
+function halo(g, s, x, y, col = "#1c2330") { g.lineWidth = 3.5; g.strokeStyle = "#ffffffd9"; g.lineJoin = "round"; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); }
+function drawMap() {
+  const [g, W, H, d] = fit($("map")), t = L(), narrow = W < 460, m = {l: 40, r: narrow ? 30 : 34, t: 10, b: 50}, w = W - m.l - m.r, h = H - m.t - m.b;
+  const X = y => m.l + (y - win.y0)/(win.y1 - win.y0)*w, Y = z => m.t + (win.z1 - z)/(win.z1 - win.z0)*h; geo = {m, w, h, X, Y};
+  g.save(); g.beginPath(); g.rect(m.l, m.t, w, h); g.clip(); g.fillStyle = "#fff"; g.fillRect(m.l, m.t, w, h);
+  g.strokeStyle = "#dfe2e7"; g.lineWidth = 1; for (let k = -h; k < w; k += 9) { g.beginPath(); g.moveTo(m.l + k, m.t + h); g.lineTo(m.l + k + h, m.t); g.stroke(); }
+  const q = Math.min(d, 2); g.imageSmoothingEnabled = false; g.drawImage(regionRaster(Math.round(w*q), Math.round(h*q)), m.l, m.t, w, h);
+  g.save(); g.beginPath(); g.rect(X(DOM.y0), Y(DOM.z1), X(1) - X(DOM.y0), Y(1) - Y(DOM.z1)); g.clip();
+  for (const k in ARC) { g.beginPath(); DATA.arcs[k].forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.strokeStyle = ARC[k][0]; g.lineWidth = 2; g.setLineDash(ARC[k][1] ? [6, 4] : []); g.stroke(); }
+  g.restore(); g.strokeStyle = "#1c2330"; g.lineWidth = 1.2; g.strokeRect(X(DOM.y0), Y(DOM.z1), X(1) - X(DOM.y0), Y(1) - Y(DOM.z1));
+  if (PATHS[S.path]) { g.beginPath(); for (let k = 0; k <= 60; k++) { const [a, b] = PATHS[S.path].at(k/60); k ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b)); } g.strokeStyle = "#1c233066"; g.lineWidth = 2; g.stroke(); for (const [a, b] of PATHS[S.path].stops) { g.beginPath(); g.arc(X(a), Y(b), 3.5, 0, 7); g.fillStyle = "#1c2330"; g.fill(); } }
+  if (S.mz === 1) {
+    g.textAlign = "center"; const lab = (y, z, n, s) => { g.font = "600 15px system-ui,'Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif"; halo(g, t.reg[n], X(y), Y(z)); g.font = "11px system-ui,'Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif"; if (s) halo(g, s, X(y), Y(z) + 14, "#3b4454"); };
+    lab(.92, 1.4, 1); lab(.62, narrow ? 1.62 : 1.55, 3, t.sy); lab(.375, 1.62, 1); lab(narrow ? .82 : .87, 2.62, 5, t.sb); lab(.47, 3.7, 3, t.sx); lab(.86, 5.6, 1);
+    g.font = "11px system-ui,'Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif"; halo(g, t.noclaim, X(.625), Y(6.2), "#5b6472");
+  }
+  g.font = "italic 600 13px Georgia,serif"; g.textAlign = "left";
+  for (const [k, a, i, dx, dy] of [["Z₁", "Z1", .22, -20, 0], ["∂₁", "D1", .62, 8, 10], ["Z₂", "Z2", .3, 0, -7], ["∂₂", "D2", .55, 0, 15]]) { const p = DATA.arcs[a].filter(p => p[0] >= Math.max(win.y0, DOM.y0) && p[0] <= win.y1 && p[1] >= win.z0 && p[1] <= Math.min(win.z1, 6)); if (p.length > 8) { const v = p[Math.floor(i*p.length)]; halo(g, k, X(v[0]) + dx, Y(v[1]) + dy, ARC[a][0]); } }
+  const [cy, cz] = DATA.cross; g.beginPath(); g.arc(X(cy), Y(cz), 3, 0, 7); g.fillStyle = "#1c2330"; g.fill(); halo(g, "X", X(cy) + 6, Y(cz) - 6);
+  const px = X(S.y), py = Y(S.z); g.strokeStyle = "#1c233055"; g.lineWidth = 1; g.beginPath(); g.moveTo(px, m.t); g.lineTo(px, m.t + h); g.moveTo(m.l, py); g.lineTo(m.l + w, py); g.stroke();
+  g.restore();
+  g.beginPath(); g.arc(px, py, 8, 0, 7); g.fillStyle = "#ffffffcc"; g.fill(); g.strokeStyle = "#1c2330"; g.lineWidth = 2.5; g.stroke(); g.beginPath(); g.arc(px, py, 2.5, 0, 7); g.fillStyle = "#1c2330"; g.fill();
+  g.font = "12px system-ui,'Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif"; g.fillStyle = "#5b6472"; g.textAlign = "center";
+  const step = r => { const b = 10**Math.floor(Math.log10(r/4)); return [1, 2, 5, 10].map(k => k*b).find(k => r/k <= 7); }, sy = step(win.y1 - win.y0), sz = step(win.z1 - win.z0), dec = s => Math.max(0, -Math.floor(Math.log10(s) + 1e-9));
+  for (let v = Math.ceil(win.y0/sy - 1e-9)*sy; v <= win.y1 + 1e-9; v += sy) if (S.mz > 1 || Math.abs(v - .3) > .001) g.fillText(v.toFixed(dec(sy)), X(v), m.t + h + 15);
+  if (S.mz === 1) g.fillText("5/16", X(DOM.y0), m.t + h + 15);
+  g.textAlign = "right"; for (let v = Math.ceil(win.z0/sz - 1e-9)*sz; v <= win.z1 + 1e-9; v += sz) g.fillText(v.toFixed(dec(sz)), m.l - 6, Y(v) + 4);
+  g.textAlign = "center"; g.fillText(t.yl, m.l + w/2, m.t + h + 44); g.save(); g.translate(11, m.t + h/2); g.rotate(-Math.PI/2); g.fillText(t.zl, 0, 0); g.restore();
+  if (S.mz === 1) {
+    g.font = "italic 12px Georgia,serif"; g.fillStyle = "#1c2330"; const K = DATA.marks;
+    for (const [n, y] of [["c", K.co], ["b", K.bo]]) { g.fillRect(X(y) - .75, m.t + h - 4, 1.5, 9); g.fillText(n + "ₒ", X(y), m.t + h + 29); }
+    g.textAlign = "left"; for (const [n, z] of [["b", K.bp], ["c", K.cp]]) { g.fillRect(X(1) - 4, Y(z) - .75, 9, 1.5); g.fillText(n + "ₚ", X(1) + 8, Y(z) + 4); }
+    g.font = "11px system-ui,'Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif"; g.fillStyle = "#5b6472"; g.textAlign = "center"; g.fillText(t.ball, X(1), m.t + h + 29); if (!narrow) { g.save(); g.translate(m.l + w + 24, Y(3.4)); g.rotate(-Math.PI/2); g.fillText(t.prolate, 0, 0); g.restore(); g.fillText(t.oblate, X(.82), m.t + h + 29); }
+  }
+}
+
+/* ===== 6. 3D VIEW ===== */
+function icon(g, type, x, y, r, ring = "#fff") {
+  g.beginPath(); g.setLineDash([]);
+  if (type === "i1") g.rect(x - r*.88, y - r*.88, r*1.76, r*1.76); else if (type === "min") { g.moveTo(x - r*1.1, y - r*.8); g.lineTo(x + r*1.1, y - r*.8); g.lineTo(x, y + r*1.15); g.closePath(); }
+  else if (type === "deg") { g.moveTo(x, y - r*1.25); g.lineTo(x + r*1.25, y); g.lineTo(x, y + r*1.25); g.lineTo(x - r*1.25, y); g.closePath(); } else g.arc(x, y, r, 0, 7);
+  g.lineJoin = "round"; g.lineWidth = 4; g.strokeStyle = ring; g.stroke(); if (type === "deg") { g.fillStyle = "#fff"; g.fill(); g.lineWidth = 2.2; g.strokeStyle = TYPE.deg; g.stroke(); } else { g.fillStyle = TYPE[type]; g.fill(); }
+}
+/* Layers are drawn in this order.  A layer without data gives no drawing and no switch.  "flow" is the slot for Paper IV. */
+const LAYERS = [
+  {id: "flow", available: () => DATA.flow !== null, draw() { throw new Error("flow layer: no renderer in stage 1"); }},
+  {id: "points", available: () => true, draw: drawPoints}];
+function drawPoints(g, V) {
+  const c = V.c, p = points(S.y, S.z, c); if (c.status === "outside") return;
+  if (c.circle) { g.setLineDash([]); for (const [w, col] of [[7, "#fff"], [3.6, TYPE.i1]]) { V.curve(a => [p.y.r*Math.cos(a), p.y.r*Math.sin(a), 0]); g.lineWidth = w; g.strokeStyle = col; g.stroke(); } }
+  else if (S.y < 1) { const L0 = []; if (p.x) L0.push([[p.x.r, 0, 0], "i2"], [[-p.x.r, 0, 0], "i2"]); if (p.y) L0.push([[0, p.y.r, 0], "i1"], [[0, -p.y.r, 0], "i1"]); L0.map(([q, k]) => [V.pr(q), k]).sort((a, b) => a[0][2] - b[0][2]).forEach(([q, k]) => icon(g, k, q[0], q[1], 7)); }
+  const o = V.pr([0, 0, 0]); icon(g, c.centre, o[0], o[1], 7);
+}
+let lastV = null;
+function drawView() {
+  const [g, W, H] = fit($("view")), t = L(), c = classify(S.y, S.z), k = S.vol ? Math.cbrt(S.y*S.z) : 1, ax = [1/k, S.y/k, S.z/k];
+  const cy = Math.cos(S.yaw), sy = Math.sin(S.yaw), cp = Math.cos(S.pitch), sp = Math.sin(S.pitch);
+  const rot = (x, y, z) => { const a = cy*x + sy*y, b = -sy*x + cy*y; return [a, cp*z + sp*b, sp*z - cp*b]; };   // screen right, screen up, towards the viewer
+  const ex = Math.hypot(ax[0]*cy, ax[1]*sy), ey = Math.hypot(ax[2]*cp, ax[0]*sp*sy, ax[1]*sp*cy);
+  const base = Math.min(W, H)/2/(S.vol ? 2.25 : 3), sc = Math.min(base, (H/2 - 26)/ey, (W/2 - 26)/ex)*S.zoom, ox = W/2, oy = H/2;
+  const pr = q => { const r = rot(q[0]*ax[0], q[1]*ax[1], q[2]*ax[2]); return [ox + sc*r[0], oy - sc*r[1], r[2]]; };
+  const curve = (f, a = 0, b = 2*Math.PI, n = 120) => { g.beginPath(); for (let i = 0; i <= n; i++) { const q = pr(f(a + (b - a)*i/n)); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } };
+  const V = {g, W, H, sc, ax, pr, curve, c}; lastV = V;
+  // silhouette: the normal at Lq is along q/l, so q is orthogonal to d/l (d = view direction, l = semi-axes)
+  const n = [rot(1, 0, 0)[2]/ax[0], rot(0, 1, 0)[2]/ax[1], rot(0, 0, 1)[2]/ax[2]], nn = Math.hypot(...n), u = n.map(v => v/nn);
+  let e1 = Math.abs(u[2]) < .9 ? [-u[1], u[0], 0] : [0, -u[2], u[1]]; const l1 = Math.hypot(...e1); e1 = e1.map(v => v/l1); const e2 = [u[1]*e1[2] - u[2]*e1[1], u[2]*e1[0] - u[0]*e1[2], u[0]*e1[1] - u[1]*e1[0]];
+  const sil = () => curve(a => [0, 1, 2].map(i => Math.cos(a)*e1[i] + Math.sin(a)*e2[i])), front = q => q[0]*u[0] + q[1]*u[1] + q[2]*u[2] >= 0;
+  const grid = fr => { g.strokeStyle = fr ? "#4a6a9a55" : "#4a6a9a26"; g.lineWidth = 1; g.beginPath();
+    const seg = f => { let on = false; for (let i = 0; i <= 72; i++) { const q = f(i/72*2*Math.PI), s = pr(q); if (front(q) === fr) { on ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1]); on = true; } else on = false; } };
+    for (const h of [-.866, -.5, .5, .866]) { const r = Math.sqrt(1 - h*h); seg(a => [r*Math.cos(a), r*Math.sin(a), h]); } for (let m = 0; m < 6; m++) { const b = m*Math.PI/6; seg(a => [Math.cos(a)*Math.cos(b), Math.cos(a)*Math.sin(b), Math.sin(a)]); } g.stroke(); };
+  const [hx, hy] = [ox - sc*ex*.35, oy - sc*ey*.4], R = sc*Math.max(ex, ey)*1.25, gr = g.createRadialGradient(hx, hy, 0, hx, hy, R);
+  if (S.out) { gr.addColorStop(0, "#f7ead2"); gr.addColorStop(1, "#ecd9b4"); } else { gr.addColorStop(0, "#e9f0fa"); gr.addColorStop(1, "#b9cbe6"); }
+  sil(); g.fillStyle = gr; g.globalAlpha = S.out ? .75 : .85; g.fill(); g.globalAlpha = 1; if (!S.out) grid(false);
+  if (S.vol) { g.beginPath(); g.arc(ox, oy, sc, 0, 7); g.setLineDash([2, 5]); g.strokeStyle = "#5b6472"; g.lineWidth = 1.3; g.stroke(); g.setLineDash([]); }
+  const E = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], axis = (i, s0, s1) => { const a = pr(E[i].map(v => v*s0)), b = pr(E[i].map(v => v*s1)); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); };
+  g.lineWidth = 1.6; g.strokeStyle = "#5b6472"; const zf = sp >= 0 ? 1 : -1; axis(2, -zf*1.06, 0);
+  curve(a => [Math.cos(a), Math.sin(a), 0]); g.fillStyle = S.out ? "#ffffff" : "#ffffffb8"; g.fill(); g.strokeStyle = S.out ? "#1c2330" : "#4b5a72"; g.lineWidth = S.out ? 2.2 : 1.5; g.stroke();
+  g.strokeStyle = "#5b6472"; g.lineWidth = 1.6; axis(0, -1.06, 1.06); axis(1, -1.06, 1.06); axis(2, 0, zf*1.06);
+  if (!S.out) grid(true); sil(); g.strokeStyle = S.out ? "#a98d55" : "#4b658f"; g.lineWidth = 1.5; g.stroke();
+  for (const a of LAYERS) if (S.show[a.id] && a.available()) a.draw(g, V);
+  g.font = "12px system-ui,-apple-system,'Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif";
+  const eq = t.axEq, nm = S.y === 1 && S.z === 1 ? [eq.ball, eq.ball, eq.ball] : S.y === 1 ? [eq.y1, eq.y1, t.ax.z] : S.z === 1 ? [t.ax.x, t.ax.y, eq.z1] : [t.ax.x, t.ax.y, t.ax.z];
+  const placed = []; for (const i of [2, 0, 1]) { let b = null; for (const s of [1, -1]) { const q = pr(E[i].map(v => v*s*1.1)); const w = g.measureText(nm[i]).width, off = i < 2 && Math.hypot(q[0] - ox, q[1] - oy) < 46, x = clamp(q[0] + (q[0] >= ox ? 6 : -w - 6), 4, W - w - 4), y = clamp(q[1] + (q[1] > oy ? 13 : -3), 28, H - 24), hit = placed.some(p => Math.abs(p[1] - y) < 15 && x < p[0] + p[2] && p[0] < x + w), v = (hit ? 100 : 0) + (off ? 50 : 0) - (i < 2 ? q[1] : -q[1])*.01; if (!b || v < b.v) b = {v, x, y, w}; } placed.push([b.x, b.y, b.w]); g.textAlign = "left"; halo(g, nm[i], b.x, b.y); }
+  if (S.out) { g.textAlign = "center"; g.font = "600 13px system-ui,'Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif"; const y0 = sc*Math.abs(cp)*ax[2]*.52; if (y0 > sc*Math.abs(sp)*Math.max(ax[0], ax[1])*.6 && c.status !== "outside") { halo(g, t.none, ox, oy - y0, "#7a5a16"); halo(g, t.none, ox, oy + y0 + 8, "#7a5a16"); } }
+  g.font = "11.5px system-ui,'Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif"; g.textAlign = "left"; if (c.status !== "outside") halo(g, t.approx, 8, 17, "#5b6472"); if (S.vol) { g.textAlign = "right"; halo(g, t.ballRef, W - 8, 17, "#5b6472"); }
+  if (!S.vol) { g.strokeStyle = "#1c2330"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(10, H - 10); g.lineTo(10 + sc, H - 10); g.stroke(); g.textAlign = "left"; halo(g, t.unit, 10, H - 15, "#5b6472"); }
+}
+
+/* ===== 7. DESCRIPTION ===== */
+const num = v => String(+v.toFixed(4));
+function describe(y, z) {
+  const c = classify(y, z), t = L(), p = points(y, z, c), k = Math.cbrt(y*z), out = {c, lines: []};
+  if (c.status === "outside") { out.big = t.numOut; out.lines.push(t.outside); }
+  else if (c.status === "edge") {
+    out.big = t.numEdge; out.lines.push(t.edge); let m = [t.nearS(Object.keys(c.s).filter(q => !c.s[q]).map(q => t.near[q]))];
+    const sure = []; if (y < 1) { if (c.Ny === 1) sure.push(t.sureY); if (c.Nx === 1) sure.push(t.sureX); } if (sure.length) m.push(t.sure(sure)); out.lines.push(m.join(S.lang === "ja" ? "" : " "));
+  } else {
+    out.big = c.circle ? t.numCirc : String(c.N); out.lines.push(c.circle ? t.cc : c.N === 5 ? t.c5 : c.Ny ? t.c3y : c.Nx ? t.c3x : t.c1);
+    const m = [t.t[c.centre]]; if (c.circle) m.push(t.tc); else { if (c.Ny) m.push(t.ty); if (c.Nx) m.push(t.tx); } out.lines.push(m.join(t.join) + t.sep);
+  }
+  for (const [q, n] of [["y", t.sureY], ["x", t.sureX]]) if (p[q] && p[q].flag) out.lines.push(t.flag(n));
+  out.small = t.kind[y === 1 ? (z === 1 ? "ball" : "prolate") : z === 1 ? "oblate" : "tri"] + (S.lang === "ja" ? "　" : ". ") + t.shape(num(y), num(z), S.vol ? [1, y, z].map(v => (v/k).toFixed(3)).join(", ") : "");
+  return out;
+}
+function drawText() {
+  const d = describe(S.y, S.z), t = L(), c = d.c, digit = /^\d$/.test(d.big);
+  $("num").innerHTML = `<b class="${digit ? "" : "w"}">${d.big}</b>` + (digit ? `<small>${t.numU}</small>` : ""); $("num").style.background = c.status === "ok" ? FILL[c.circle ? 5 : c.N] : c.status === "edge" ? "#e6e8eb" : "#fff";
+  $("txt").innerHTML = d.lines.map((s, i) => `<p${i > 1 ? ' class="s"' : ""}>${s}</p>`).join("") + `<p class="s">${d.small}</p>` + (c.status === "ok" ? `<p class="s">${t.approxLong}${t.sep}</p>` : "");
+  if (c.status === "outside") $("signs").textContent = "—"; else { const f = k => c.s[k] ? (c.s[k] > 0 ? "+" : "−") + ` (${Math.abs(c.row[k])})` : "?", y = n => n === 1 ? t.yes : n === 0 ? t.no : t.unk; $("signs").innerHTML = `<table><tr>${t.whyH.map(h => `<th>${h}</th>`).join("")}</tr><tr><th>${t.whyRow[0]}</th><td>${f("Ay")}</td><td>${f("Ty")}</td><td>${y(c.Ny)}</td></tr><tr><th>${t.whyRow[1]}</th><td>${f("Ax")}</td><td>${f("Tx")}</td><td>${y(c.Nx)}</td></tr></table>`; }
+  if (document.activeElement !== $("iy")) $("iy").value = num(S.y); if (document.activeElement !== $("iz")) $("iz").value = num(S.z);
+}
+function chrome() {
+  const t = L(); document.documentElement.lang = S.lang; document.title = t.title; document.querySelectorAll("[data-t]").forEach(e => e.textContent = t[e.dataset.t]); document.querySelectorAll("[data-a]").forEach(e => e.setAttribute("aria-label", t[e.dataset.a]));
+  $("map").setAttribute("aria-label", t.mapTitle); $("view").setAttribute("aria-label", t.viewTitle); $("slider").setAttribute("aria-label", t.path);
+  $("bJa").setAttribute("aria-pressed", S.lang === "ja"); $("bEn").setAttribute("aria-pressed", S.lang === "en"); $("foot2").innerHTML = t.foot2(DATA.meta);
+  $("mapKey").innerHTML = [1, 3, 5, "edge"].map(k => `<span><i style="background:${FILL[k]}"></i>${t.key[k]}</span>`).join("") + `<span><i class="ln" style="border-color:#0072B2"></i><i class="ln ds" style="border-color:#D55E00"></i>${t.lines}</span>`;
+  $("viewKey").innerHTML = ["min", "i1", "i2", "deg", "circle"].map(k => `<span><canvas data-i="${k}" style="width:18px;height:18px;flex:none"></canvas>${t.types[k]}</span>`).join("");
+  document.querySelectorAll("[data-i]").forEach(cv => { const [g] = fit(cv); if (cv.dataset.i === "circle") { g.beginPath(); g.ellipse(9, 9, 7.5, 4, 0, 0, 7); g.lineWidth = 2.6; g.strokeStyle = TYPE.i1; g.stroke(); } else icon(g, cv.dataset.i, 9, 9, 5.5); });
+  $("path").innerHTML = t.paths.map((s, i) => `<option value="${i}">${s}</option>`).join(""); $("path").value = S.path; pathChrome();
+}
+function pathChrome() {
+  const t = L(), P = PATHS[S.path]; $("play").textContent = S.playing ? t.pause : t.play; $("play").disabled = $("slider").disabled = !P; $("pathNote").textContent = t.pnote[S.path]; $("stops").innerHTML = "";
+  if (P) for (const [y, z] of P.stops) { const b = document.createElement("button"), c = classify(y, z); b.textContent = (P.v === "yz" ? `(${+y.toFixed(2)}, ${+z.toFixed(2)})` : `${P.v} = ${+(P.v === "y" ? y : z).toFixed(2)}`) + `：${t.stopN(c)}`; b.onclick = () => { stop(); S.t = tOf(S.path, y, z); setShape(y, z); }; $("stops").appendChild(b); }
+}
+let queued = false;
+function render() { if (S.mz > 1 && !drag) setWindow(); drawMap(); drawView(); drawText(); $("slider").value = Math.round(S.t*1000); }
+function draw() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
+function setShape(y, z) { S.y = clamp(y, WIN.y0, WIN.y1); S.z = clamp(z, WIN.z0, WIN.z1); draw(); }
+function setPath(p, t = 0) { S.path = p; S.t = t; if (p) { const [y, z] = PATHS[p].at(t); setShape(y, z); } pathChrome(); draw(); }
+function stop() { if (S.playing) { S.playing = false; pathChrome(); } }
+
+/* ===== 8. INPUT ===== */
+let drag = false, clock = 0;
+{ const cv = $("map"), at = e => { const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, {m, w, h} = geo, sn = 9; let u = win.y0 + (x - m.l)/w*(win.y1 - win.y0), v = win.z1 - (y - m.t)/h*(win.z1 - win.z0), py = (win.y1 - win.y0)/w*sn, pz = (win.z1 - win.z0)/h*sn; u = Math.round(u*1e4)/1e4; v = Math.round(v*1e3)/1e3; if (Math.abs(u - 1) < py) u = 1; if (Math.abs(v - 1) < pz) v = 1; if (S.path) setPath(0); setShape(u, v); };   // the two edges attract the pointer
+  cv.addEventListener("pointerdown", e => { stop(); drag = true; cv.setPointerCapture(e.pointerId); at(e); e.preventDefault(); cv.focus({preventScroll: true}); }); cv.addEventListener("pointermove", e => { if (drag) at(e); }); for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, () => { drag = false; draw(); });
+  cv.addEventListener("keydown", e => { const k = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1]}[e.key]; if (k) { e.preventDefault(); stop(); if (S.path) setPath(0); setShape(+(S.y + k[0]*.005/S.mz).toFixed(6), +(S.z + k[1]*.02/S.mz).toFixed(6)); } }); }
+{ const cv = $("view"), P = new Map(); let gap = 0; const zoom = f => { S.zoom = clamp(S.zoom*f, .5, 12); draw(); }, turn = (dx, dy) => { S.yaw -= dx*.009; S.pitch = clamp(S.pitch + dy*.009, -Math.PI/2, Math.PI/2); draw(); };
+  cv.addEventListener("pointerdown", e => { P.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); gap = 0; e.preventDefault(); cv.focus({preventScroll: true}); });
+  cv.addEventListener("pointermove", e => { const o = P.get(e.pointerId); if (!o) return; P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 1) turn(e.clientX - o[0], e.clientY - o[1]); else { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(d/gap); gap = d; } });
+  for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, e => { P.delete(e.pointerId); gap = 0; });
+  cv.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(-e.deltaY*.0015)); }, {passive: false});
+  cv.addEventListener("keydown", e => { const k = {ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12]}[e.key]; if (k) { e.preventDefault(); turn(...k); } });
+  $("vIn").onclick = () => zoom(1.4); $("vOut").onclick = () => zoom(1/1.4); $("vReset").onclick = () => { Object.assign(S, VIEW0); draw(); }; }
+$("zIn").onclick = () => { S.mz = Math.min(64, S.mz*2); setWindow(); draw(); }; $("zOut").onclick = () => { S.mz = Math.max(1, S.mz/2); setWindow(); draw(); };
+for (const [id, k] of [["iy", "y"], ["iz", "z"]]) $(id).addEventListener("change", () => { const v = parseFloat($(id).value); if (!isFinite(v)) return draw(); stop(); if (S.path) setPath(0); $(id).blur(); setShape(k === "y" ? v : S.y, k === "z" ? v : S.z); });
+$("bVol").onclick = () => { S.vol = !S.vol; $("bVol").setAttribute("aria-pressed", S.vol); draw(); }; $("bOut").onclick = () => { S.out = !S.out; $("bOut").setAttribute("aria-pressed", S.out); draw(); };
+$("bJa").onclick = () => { S.lang = "ja"; chrome(); draw(); }; $("bEn").onclick = () => { S.lang = "en"; chrome(); draw(); };
+$("path").onchange = () => { stop(); setPath(+$("path").value); }; $("slider").oninput = () => { stop(); if (S.path) setPath(S.path, $("slider").value/1000); };
+$("play").onclick = () => { if (S.playing) return stop(); if (S.t >= 1) S.t = 0; S.playing = true; clock = 0; pathChrome(); requestAnimationFrame(tick); };
+function tick(now) { if (!S.playing) return; if (clock) S.t = Math.min(1, S.t + (now - clock)/14000); clock = now; [S.y, S.z] = PATHS[S.path].at(S.t); render(); if (S.t >= 1) stop(); else requestAnimationFrame(tick); }
+new ResizeObserver(() => { chrome(); draw(); }).observe(document.body);
+window.__viewer = {DATA, S, PATHS, LAYERS, classify, points, position, slope, describe, setShape, setPath, render, win: () => win, geo: () => geo};
+chrome(); render();
+</script>
+</body>
+</html>

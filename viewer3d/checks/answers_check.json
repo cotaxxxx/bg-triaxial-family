@@ -1,0 +1,278 @@
+{
+ "shapes": {
+  "region / left": {
+   "right": 60
+  },
+  "region / lower left": {
+   "right": 60
+  },
+  "region / bottom": {
+   "right": 60
+  },
+  "region / right": {
+   "right": 60
+  },
+  "region / top": {
+   "right": 59,
+   "near a boundary": 1
+  },
+  "region / lower right": {
+   "right": 59,
+   "near a boundary": 1
+  },
+  "side of Z1": {
+   "near a boundary": 35,
+   "answered inside a strip": 21,
+   "right": 120
+  },
+  "side of D1": {
+   "near a boundary": 43,
+   "answered inside a strip": 17,
+   "right": 116
+  },
+  "side of Z2": {
+   "near a boundary": 30,
+   "right": 141,
+   "answered inside a strip": 1
+  },
+  "side of D2": {
+   "right": 174,
+   "answered inside a strip": 1,
+   "near a boundary": 5
+  },
+  "edge z=1": {
+   "right": 197,
+   "answered inside a strip": 2,
+   "near a boundary": 2
+  },
+  "edge y=1": {
+   "right": 199,
+   "near a boundary": 2
+  },
+  "edge y=5/16": {
+   "right": 197,
+   "near a boundary": 4
+  },
+  "edge z=6": {
+   "right": 201
+  },
+  "corner": {
+   "right": 4
+  },
+  "row of Paper III": {
+   "right": 4
+  }
+ },
+ "rows_of_paper_III": [
+  [
+   0.9,
+   2.31,
+   5,
+   [
+    959,
+    4879,
+    3629,
+    6657
+   ]
+  ],
+  [
+   0.63,
+   2.31,
+   3,
+   [
+    1620,
+    4650,
+    3551,
+    7649
+   ]
+  ],
+  [
+   0.5,
+   2.31,
+   1,
+   [
+    877,
+    4645,
+    3547,
+    6840
+   ]
+  ],
+  [
+   0.32,
+   2.31,
+   3,
+   [
+    945,
+    4723,
+    3615,
+    7389
+   ]
+  ]
+ ],
+ "path_frames": {
+  "1": {
+   "right": 975,
+   "answered inside a strip": 19,
+   "near a boundary": 7
+  },
+  "2": {
+   "right": 729,
+   "near a boundary": 118,
+   "answered inside a strip": 154
+  },
+  "3": {
+   "right": 978,
+   "near a boundary": 14,
+   "answered inside a strip": 9
+  },
+  "4": {
+   "right": 987,
+   "near a boundary": 12,
+   "answered inside a strip": 2
+  },
+  "5": {
+   "right": 989,
+   "near a boundary": 8,
+   "answered inside a strip": 4
+  }
+ },
+ "path_sequences": {
+  "1": [
+   [
+    "circle",
+    1
+   ],
+   [
+    5,
+    627
+   ],
+   [
+    "edge",
+    7
+   ],
+   [
+    3,
+    366
+   ]
+  ],
+  "2": [
+   [
+    "circle",
+    1
+   ],
+   [
+    5,
+    521
+   ],
+   [
+    "edge",
+    10
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    "edge",
+    51
+   ],
+   [
+    1,
+    301
+   ],
+   [
+    "edge",
+    57
+   ],
+   [
+    3,
+    46
+   ]
+  ],
+  "3": [
+   [
+    1,
+    513
+   ],
+   [
+    "edge",
+    7
+   ],
+   [
+    3,
+    337
+   ],
+   [
+    "edge",
+    7
+   ],
+   [
+    1,
+    137
+   ]
+  ],
+  "4": [
+   [
+    1,
+    211
+   ],
+   [
+    "edge",
+    5
+   ],
+   [
+    "circle",
+    527
+   ],
+   [
+    "edge",
+    7
+   ],
+   [
+    1,
+    251
+   ]
+  ],
+  "5": [
+   [
+    1,
+    102
+   ],
+   [
+    "edge",
+    4
+   ],
+   [
+    3,
+    423
+   ],
+   [
+    "edge",
+    4
+   ],
+   [
+    1,
+    468
+   ]
+  ]
+ },
+ "wrong": 0,
+ "wrong_examples": [],
+ "ledger_lookups": {
+  "compared": 27524,
+  "different": 0
+ },
+ "grid": {
+  "shapes": 7209,
+  "signs_not_read": {
+   "Z2": 15,
+   "Z1": 12,
+   "D1": 5,
+   "D2": 1
+  },
+  "numerical_sign_differs_from_ledger": [],
+  "number_of_differences": 0
+ },
+ "positions_not_found": [],
+ "number_of_positions_not_found": 0
+}

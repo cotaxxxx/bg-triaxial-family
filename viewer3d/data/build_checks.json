@@ -1,0 +1,37 @@
+{
+ "external_references_in_html": [],
+ "html_bytes": 221802,
+ "html_sha256": "f08575bbe49f42f98c3c6b79ab676a1c32796915eab40f441791a50420a611f8",
+ "ledger_rows": {
+  "D1.curve": 112,
+  "D1.extended": 29,
+  "D1.sign": 1745,
+  "D2.curve": 72,
+  "D2.extended": 2,
+  "D2.sign": 1554,
+  "Z1.curve": 276,
+  "Z1.extended": 73,
+  "Z1.sign": 2670,
+  "Z2.curve": 154,
+  "Z2.extended": 138,
+  "Z2.sign": 1093
+ },
+ "opposite_sign_boxes_that_meet": {
+  "D1": 0,
+  "D2": 0,
+  "Z1": 0,
+  "Z2": 0
+ },
+ "sign_boxes_meeting_D": {
+  "D1": 1708,
+  "D2": 1406,
+  "Z1": 2629,
+  "Z2": 912
+ },
+ "strip_centres_inside_a_sign_box": {
+  "D1": 3,
+  "D2": 8,
+  "Z1": 28,
+  "Z2": 12
+ }
+}
