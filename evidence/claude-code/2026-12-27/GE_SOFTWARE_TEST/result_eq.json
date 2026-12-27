@@ -1,0 +1,86 @@
+{
+ "case": "eq",
+ "registration": "f2ec6e05505af0d5079034827a73c2e9e673df0a",
+ "python": "3.13.18",
+ "backend": "arb",
+ "package": "1.1.0",
+ "zip_sha256": "4b1ec6ec4b6f0e17c2cb8d2c98cd269db95dffab13b6ebd73be536fb7db6d82b",
+ "claimed": {
+  "leaves": 1,
+  "volume": "5",
+  "fraction": "1"
+ },
+ "excluded": {
+  "leaves": 0,
+  "volume": "0",
+  "fraction": "0"
+ },
+ "undecided": {
+  "leaves": 0,
+  "volume": "0",
+  "fraction": "0"
+ },
+ "breakdown": [
+  [
+   "DECIDED",
+   "ANSWER",
+   "roots=1",
+   1
+  ]
+ ],
+ "calls": 1,
+ "budget": 15,
+ "ledger_sha256": "63cad07905c91ce5609b83ea2a8def281183c9b72a6a5f5bfc7e3cc2d96139c1",
+ "roots": [
+  {
+   "exact": [
+    "5194514487341/1099511627776",
+    "2597257243673/549755813888"
+   ],
+   "decimal": [
+    "4.72438340451935800956",
+    "4.72438340452390548308"
+   ],
+   "width": 4.547473508864641e-12
+  }
+ ],
+ "pieces": 6,
+ "piece_kinds": {
+  "SIGN": 2,
+  "MONO": 3,
+  "ROOT": 1
+ },
+ "isolate": [
+  {
+   "box": [
+    "1",
+    "6"
+   ],
+   "evals": 55,
+   "complete": true,
+   "reason": null,
+   "detail": null,
+   "windows": 1,
+   "trail": 4
+  }
+ ],
+ "verify": {
+  "ruled": 1,
+  "unruled": 0,
+  "covered": 1,
+  "ruled_with_witness": 1,
+  "ruled_without_witness": 0,
+  "replay": {
+   "0": [
+    "INTERVAL_MATCH",
+    "INTERVAL_MATCH",
+    "STATE_MATCH"
+   ]
+  }
+ },
+ "seconds": {
+  "header": 2.9,
+  "run": 11.2,
+  "verify": 3.4
+ }
+}

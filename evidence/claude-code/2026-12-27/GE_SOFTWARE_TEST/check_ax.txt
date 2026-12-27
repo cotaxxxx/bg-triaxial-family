@@ -1,0 +1,10 @@
+geoenclosure.check 1.1.0
+ledger: geoenclosure/0.5, written by package 1.1.0, backend arb, 128 bits
+ledger_sha256: 86542b33f514e9e55197b7441a5b9a77f1ffd7df178a59e0a6fae683fa34ca3c
+leaves: 1 = claimed 1 + excluded 0 + undecided 0
+replayed: 1 leaves; 0 were never evaluated in the run
+claimed leaves with a rule: 1 referring to a witness or a count, 0 not; without a rule: 0
+claimed leaves with a recomputed cover: 1
+PASS
+DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a mathematical proof.
+exit 0
