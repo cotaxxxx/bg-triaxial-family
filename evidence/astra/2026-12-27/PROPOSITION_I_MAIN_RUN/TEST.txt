@@ -1,0 +1,37 @@
+{"boxes":56640,"bundle":"316989b528d6afd178e5bbd18c99aa44815ab182","depth":0,"parents":{"COVERED":56640,"RETURN_JUDGE":0,"UNRESOLVED":0},"points":624,"profile":"toy","status":"PASS"}
+interrupted point 1
+interrupted sample 2
+interrupted coef 2
+interrupted restrict 1
+interrupted box 1
+{"boxes":56640,"bundle":"316989b528d6afd178e5bbd18c99aa44815ab182","depth":0,"parents":{"COVERED":56640,"RETURN_JUDGE":0,"UNRESOLVED":0},"points":624,"profile":"toy","status":"PASS"}
+byte identity PASS
+full PASS {'COVERED': 56640, 'UNRESOLVED': 0, 'RETURN_JUDGE': 0}
+index.zip SHA-256 b8d1a8a2ad450177c20607a47c91f40c6de5fc721173e802e8a474683739d223
+ZIP only PASS {'COVERED': 56640, 'UNRESOLVED': 0, 'RETURN_JUDGE': 0}
+rejected missing FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpk9blqdrb/12/tickets/
+rejected swap ValueError: wrong ticket hash
+rejected narrow ValueError: all point kernel replay
+rejected unit ValueError: reconstruction ('coef', 0, 'A')
+rejected truncated ValueError: reconstruction ('box', 0, 0)
+rejected foreign ValueError: foreign/corrupt ('point', 0, 0, 0, 'A')
+PASS
+{"boxes":64320,"bundle":"63de2b417c0303eaf83684df5d76ff5e48aa77f7","depth":1,"parents":{"COVERED":52800,"RETURN_JUDGE":0,"UNRESOLVED":3840},"points":624,"profile":"cap","status":"RETURN_JUDGE"}
+index.zip SHA-256 0846ab01c43c8bafcba40a16b5be006de3a95797018cd86549cfd1e1ce5482f2
+ZIP only RETURN_JUDGE {'COVERED': 52800, 'UNRESOLVED': 3840, 'RETURN_JUDGE': 0}
+{"boxes":56640,"bundle":"8df012643918df2e269462459e569602656d8926","depth":0,"parents":{"COVERED":52800,"RETURN_JUDGE":3840,"UNRESOLVED":0},"points":624,"profile":"negative","status":"RETURN_JUDGE"}
+index.zip SHA-256 6fa59f248178afaa74ecd4a0bb28b02a3beb1ec5719dd752bae16234bbf07131
+ZIP only RETURN_JUDGE {'COVERED': 52800, 'UNRESOLVED': 0, 'RETURN_JUDGE': 3840}
+PASS
+rejected approval FROZEN
+interrupted point 1
+rejected ticket digest
+rejected terminal result
+PASS
+2 real tickets; distinct process pools; all point and sample replay PASS
+ZIP split/rejoin [2000276, 89000110]
+shape group 0 130 Kbar PASS
+shape group 1 154 Kbar PASS
+stage5 PASS 126 files 2837ce3f7def5e2fa05e02337c31527fde99ef1c
+stage2 10+1 byte match
+stage3-5 7 byte match
