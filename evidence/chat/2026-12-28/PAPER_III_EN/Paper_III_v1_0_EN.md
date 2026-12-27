@@ -20,7 +20,7 @@ $$
 K_\lambda=M_\lambda B,\qquad M_\lambda=\mathrm{diag}(\lambda^{-1/3},\lambda^{-1/3},\lambda^{2/3}),\qquad \lambda>0,
 $$
 
-and asks how the number, the dimension and the type of the stationary components change with the shape. Here B is the closed unit ball; the spheroid is oblate for λ < 1, a ball for λ = 1 and prolate for λ > 1. The answer was that, besides the centre, there are only a pair of saddles on the axis for $c_o$ < λ < $b_o$ and a saddle circle on the equator for $b_p$ < λ < $c_p$ (conditionally on the computational assertions C1 to C6 of that paper).
+and asks how the number, the dimension and the type of the stationary components change with the shape. Here B is the closed unit ball; the spheroid is oblate for λ < 1, a ball for λ = 1 and prolate for λ > 1. The answer was that, besides the centre, there are only a pair of saddles on the axis for $c_o$ < λ < $b_o$ and a saddle circle in the equatorial plane for $b_p$ < λ < $c_p$ (conditionally on the computational assertions C1 to C6 of that paper).
 
 The present paper asks the same question, as far as the number of stationary points is concerned, for the family of volume-preserving triaxial ellipsoids, which contains that family.
 
@@ -36,7 +36,7 @@ The present paper asks the same question, as far as the number of stationary poi
 | for y < 1, no stationary point in the disk off the two axes | Proposition P (Section 5) |
 | no stationary point outside the disk | Proposition I (Section 6) |
 
-**The approach.** We do not search for candidates and examine them one by one. For Proposition A we show that every zero on an axis is a crossing in the same direction, from positive to negative. Two crossings in the same direction cannot follow one another, so there is at most one zero. For Propositions P and I we construct in each case a quantity with the property that, where it is positive, no stationary point can exist, and we verify its sign over a large range at once. The quantity is C inside the disk and W outside it.
+**The approach.** We do not search for candidates and examine them one by one. In Proposition A we show that every zero of a function H on the open half-axis, whose zeros are the stationary points there, is a crossing from positive to negative. Two crossings in the same direction cannot follow one another, so there is at most one zero on each of the two positive half-axes. In Propositions P and I we construct in each case one quantity and verify over a large range at once that it is positive. For y < 1, Proposition P uses C > 0 to exclude stationary points in the disk where $q_xq_y$ ≠ 0. For every shape in D, Proposition I uses W > 0 to exclude stationary points where $q_z$ ≠ 0.
 
 **Limits.** Only shapes in D are treated. We count interior stationary points only; points on the surface and shapes outside D are not treated (Section 9).
 
@@ -89,7 +89,7 @@ $$
 **Theorem 2 (number in the whole interior).** Let the shape lie in D. There is no stationary point in the interior of the ellipsoid outside the disk Δ. Consequently:
 
 - For y < 1 the stationary points in the whole interior are the centre, $N_y$ pairs on the short axis and $N_x$ pairs on the middle axis, and their number is $N=1+2N_y+2N_x\in\{1,3,5\}$.
-- For y = 1 the stationary points in the whole interior are the centre and one circle on the equator if $b_p$ < z < $c_p$, and the centre alone otherwise.
+- For y = 1 the stationary points in the whole interior are the centre and one circle in the equatorial plane if $b_p$ < z < $c_p$, and the centre alone otherwise.
 
 For y < 1 the number is read from the map as follows. $N_y$ = 1 means that the shape lies between $\partial_1$ and $Z_1$, and $N_x$ = 1 that it lies between $\partial_2$ and $Z_2$. Where the two bands overlap the number is 5, in exactly one of them it is 3, and in neither it is 1.
 
@@ -147,7 +147,7 @@ Since $E_K$ is invariant under similarities, the number of stationary points is 
 | shapes with a pair on the middle axis only | none | yes (the region with 3 on the left) |
 | shapes with simultaneous events at the centre and the poles | none | exactly one (the crossing point X) |
 
-The main point of the difference is that **the stationary circle comes apart into two pairs**. On a prolate spheroid the short and middle axes are equal and the stationary points form a circle on the equator (the saddle circle of Paper I). When the short axis is shortened slightly and the symmetry is broken, the circle disappears, and only one pair on the short axis and one pair on the middle axis remain. Together with the centre this gives 5 points in the disk.
+The main point of the difference is that **the stationary circle comes apart into two pairs**. On a prolate spheroid the short and middle axes are equal, and for $b_p$ < z < $c_p$ the stationary points other than the centre form a circle in the equatorial plane (the saddle circle of Paper I). For each fixed z in this interval, a sufficiently small decrease of y from 1 breaks the symmetry; the circle disappears, and only one pair on the short axis and one pair on the middle axis remain, because $A_i$ > 0 and $T_i$ < 0 persist on both axes by continuity. Together with the centre this gives 5 points in the disk.
 
 What happens after the circle has come apart depends on the long semi-axis z. For z = 3 the short-axis pair is absorbed at the centre and the middle-axis pair remains (Figure 3). At other heights the middle-axis pair may leave and enter through the poles. At the crossing point X the condition for the short-axis pair to enter the centre and the condition for the middle-axis pair to reach the poles hold at the same time, and only the centre remains in the interior.
 
@@ -184,7 +184,7 @@ The 3 points with a pair on the middle axis only are different from the 3 points
 
 **Proposition A.** Let the shape lie in D. On the positive half 0 < r < 1 of each of the short and middle axes there is exactly one stationary point if $A_i$ > 0 and $T_i$ < 0, and none otherwise.
 
-*Proof.* On axis i put $e(r)=E(r\,e_i)$, $\sigma=r^2$ and $H(\sigma)=e'(r)/r$. The derivatives in the other two directions vanish by mirror symmetry, so the stationary points on the axis are the zeros of H. H is continuous up to both ends (at the pole, $k\le|\xi-q|$ bounds the r-derivative of the integrand of e uniformly, and dominated convergence applies), with H(0) = $A_i$ and H(1) = $T_i$.
+*Proof.* On axis i put $e(r)=E(r\,e_i)$, $\sigma=r^2$ and $H(\sigma)=e'(r)/r$. The derivatives in the other two directions vanish by mirror symmetry, so the stationary points on the axis with 0 < r < 1 are the zeros of H for 0 < σ < 1. H is continuous up to both ends (at the pole, $k\le|\xi-q|$ bounds the r-derivative of the integrand of e uniformly, and dominated convergence applies), with H(0) = $A_i$ and H(1) = $T_i$.
 
 The range of shapes and σ is divided into finitely many closed boxes, and on each box one of the following three is proved by interval arithmetic.
 
@@ -286,7 +286,13 @@ $$
 \xi=\frac{(\zeta_x,\ \zeta_y,\ \zeta_z\cosh\alpha+\sinh\alpha)}{\cosh\alpha+\zeta_z\sinh\alpha},\qquad \zeta\in S^2 .
 $$
 
-For κ = 1 the contact point stays at ζ = (cos β, sin β, 0) for every α. For this reason the integrand differentiated in α also extends, near α = 0, up to κ = 1 by dominated convergence (the estimates are in Section 2 of the assembly document of Theorem 2 and the documents cited there). Since $\partial_{q_z}E$ vanishes at α = 0, W equals this α-derivative at α = 0 and extends continuously, κ = 1 included.
+Write $J(\alpha,\kappa,\beta)=\partial_{q_z}E(q)$ in these coordinates. For κ = 1 the contact point stays at ζ = (cos β, sin β, 0) for every α. Away from this single point the integrand differentiated in α converges, and the bounds given in Section 2 of the assembly document of Theorem 2 and the documents cited there allow dominated convergence. Hence $\partial_\alpha J$ extends continuously to κ = 1 near α = 0. Since J(0, κ, β) = 0,
+
+$$
+W=\frac{\alpha}{\tanh\alpha}\int_0^1(\partial_\alpha J)(a\alpha,\kappa,\beta)\,da .
+$$
+
+So W extends continuously to α = 0 with the value $\partial_\alpha J(0,\kappa,\beta)$, κ = 1 included.
 
 For W defined in this way, **W > 0** on the whole closed ball and for all shapes in D (computation below and Section 7). Hence $\partial_{q_z}E\ne0$ at every interior point with $q_z$ ≠ 0. ∎
 
@@ -325,13 +331,13 @@ The index of a stationary point is the number of negative eigenvalues of the Hes
 
 **Corollary 4.** Let the shape lie in D. In (a) and (b) let y < 1. A "pair" means stationary points on a coordinate axis other than the centre.
 
-(a) Within the disk, the points of the short-axis pair are saddles and those of the middle-axis pair are maxima; all are non-degenerate.
+(a) Within the disk, the points of the short-axis pair are saddles and those of the middle-axis pair are local maxima; all are non-degenerate.
 
 (b) Within the ellipsoid, the points of the short-axis pair are saddles of index 1 and those of the middle-axis pair are saddles of index 2.
 
-(c) The index of the centre is 0 (a minimum) if $A_y$ > 0, 1 if $A_y$ < 0 < $A_x$, and 2 if $A_x$ < 0. The centre is degenerate only when the shape lies on $Z_1$ or $Z_2$, and it is then a degenerate saddle. In all cases, degenerate ones included, the index of the centre is the number of negative values among $A_x$ and $A_y$, and the dimension of the kernel is the number of zeros among them. In particular the centre at $c_p$ is a degenerate saddle of index 0 with a two-dimensional kernel: a degenerate point of index 0 need not be a minimum. Hence only the centre can be a minimum, and it is one only if $A_y$ > 0.
+(c) The index of the centre is 0 (a strict local minimum) if $A_y$ > 0, 1 if $A_y$ < 0 < $A_x$, and 2 if $A_x$ < 0. The centre is degenerate only when the shape lies on $Z_1$ or $Z_2$, and it is then a degenerate saddle. In all cases, degenerate ones included, the index of the centre is the number of negative values among $A_x$ and $A_y$, and the dimension of the kernel is the number of zeros among them. In particular the centre at $c_p$ is a degenerate saddle of index 0 with a two-dimensional kernel: a degenerate point of index 0 need not be a local minimum. Hence only the centre can be a local minimum, and it is one only if $A_y$ > 0.
 
-(d) For y = 1 and $b_p$ < z < $c_p$ the stationary circle on the equator is non-degenerate in the two directions perpendicular to the circle, with index 1 there. Only the direction along the circle is degenerate (Morse–Bott type).
+(d) For y = 1 and $b_p$ < z < $c_p$ the stationary circle in the equatorial plane is non-degenerate in the two directions perpendicular to the circle, with index 1 there. Only the direction along the circle is degenerate (Morse–Bott type).
 
 *Proof.* First let y < 1. At a point on a coordinate axis the Hessian is diagonal by mirror symmetry. Dividing the identity of Section 5 by $q_xq_y$ gives
 
@@ -341,7 +347,7 @@ $$
 
 At a stationary point on the short axis $\partial_{q_y}E=0$, and letting $q_x\to0$ gives $\partial_{q_x}^2E>0$. At a stationary point on the middle axis $\partial_{q_x}E=0$, and letting $q_y\to0$ gives $\partial_{q_y}^2E<0$. The second derivative along the axis is $e''=2\sigma\,dH/d\sigma<0$ by Section 4. This proves (a). For (b), add that $\partial_{q_z}^2E=W>0$ on the disk.
 
-Next we prove (c). The Hessian at the centre is diagonal with entries $A_x$, $A_y$ and W(0) > 0. Letting the point tend to the centre in the identity above gives $A_x-A_y=(1/y-y)\,C(0)\ge0$, with equality only for y = 1. Hence $A_x$ < 0 < $A_y$ is impossible, and the index takes only the three values stated. For y = 1 we have $A_x=A_y$, so the index is 0 or 2, and at $c_p$ the kernel is two-dimensional. If $A_i=0$, then H < 0 immediately next to the centre, as shown in Section 4, that is, $e'(r)<0$. E decreases when one leaves the centre along axis i, and it increases along the longest axis because W(0) > 0. So the centre is neither a minimum nor a maximum.
+Next we prove (c). The Hessian at the centre is diagonal with entries $A_x$, $A_y$ and W(0) > 0. Letting the point tend to the centre in the identity above gives $A_x-A_y=(1/y-y)\,C(0)\ge0$, with equality only for y = 1. Hence $A_x$ < 0 < $A_y$ is impossible, and the index takes only the three values stated. For y = 1 we have $A_x=A_y$, so the index is 0 or 2, and at $c_p$ the kernel is two-dimensional. If $A_i=0$, then H < 0 immediately next to the centre, as shown in Section 4, that is, $e'(r)<0$. E decreases when one leaves the centre along axis i, and it increases along the longest axis because W(0) > 0. So the centre is neither a local minimum nor a local maximum.
 
 Finally, in (d) the second derivative in the radial direction is negative by Section 4, that in the direction of the longest axis is positive because W > 0, and that along the circle is zero by rotational symmetry. ∎
 
@@ -350,7 +356,7 @@ Finally, in (d) the second derivative in the radial direction is negative by Sec
 | short-axis pair | + | − | + | 1 |
 | middle-axis pair | − | − | + | 2 |
 
-The circle of Corollary 4(d) is the saddle circle of Paper I. When y decreases slightly from 1 and the circle comes apart, two saddles of index 1 and two saddles of index 2 remain. Along the former circle these are two low points and two high points.
+The circle of Corollary 4(d) is the saddle circle of Paper I. When y decreases slightly from 1 and the circle comes apart, two saddles of index 1 and two saddles of index 2 remain. In the angular direction the short-axis pair gives local minima and the middle-axis pair gives local maxima.
 
 ## 7 Computation and verification
 

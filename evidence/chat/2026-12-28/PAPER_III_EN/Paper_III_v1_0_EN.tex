@@ -155,9 +155,9 @@ components change with the shape. Here B is the closed unit ball; the
 spheroid is oblate for λ \textless{} 1, a ball for λ = 1 and prolate for
 λ \textgreater{} 1. The answer was that, besides the centre, there are
 only a pair of saddles on the axis for \(c_o\) \textless{} λ \textless{}
-\(b_o\) and a saddle circle on the equator for \(b_p\) \textless{} λ
-\textless{} \(c_p\) (conditionally on the computational assertions C1 to
-C6 of that paper).
+\(b_o\) and a saddle circle in the equatorial plane for \(b_p\)
+\textless{} λ \textless{} \(c_p\) (conditionally on the computational
+assertions C1 to C6 of that paper).
 
 The present paper asks the same question, as far as the number of
 stationary points is concerned, for the family of volume-preserving
@@ -204,13 +204,16 @@ no stationary point outside the disk & Proposition I (Section 6) \\
 \end{longtable}
 
 \textbf{The approach.} We do not search for candidates and examine them
-one by one. For Proposition A we show that every zero on an axis is a
-crossing in the same direction, from positive to negative. Two crossings
-in the same direction cannot follow one another, so there is at most one
-zero. For Propositions P and I we construct in each case a quantity with
-the property that, where it is positive, no stationary point can exist,
-and we verify its sign over a large range at once. The quantity is C
-inside the disk and W outside it.
+one by one. In Proposition A we show that every zero of a function H on
+the open half-axis, whose zeros are the stationary points there, is a
+crossing from positive to negative. Two crossings in the same direction
+cannot follow one another, so there is at most one zero on each of the
+two positive half-axes. In Propositions P and I we construct in each
+case one quantity and verify over a large range at once that it is
+positive. For y \textless{} 1, Proposition P uses C \textgreater{} 0 to
+exclude stationary points in the disk where \(q_xq_y\) ≠ 0. For every
+shape in D, Proposition I uses W \textgreater{} 0 to exclude stationary
+points where \(q_z\) ≠ 0.
 
 \textbf{Limits.} Only shapes in D are treated. We count interior
 stationary points only; points on the surface and shapes outside D are
@@ -309,8 +312,8 @@ the disk Δ. Consequently:
   middle axis, and their number is \(N=1+2N_y+2N_x\in\{1,3,5\}\).
 \item
   For y = 1 the stationary points in the whole interior are the centre
-  and one circle on the equator if \(b_p\) \textless{} z \textless{}
-  \(c_p\), and the centre alone otherwise.
+  and one circle in the equatorial plane if \(b_p\) \textless{} z
+  \textless{} \(c_p\), and the centre alone otherwise.
 \end{itemize}
 
 For y \textless{} 1 the number is read from the map as follows. \(N_y\)
@@ -493,11 +496,14 @@ exactly one (the crossing point X) \\
 
 The main point of the difference is that \textbf{the stationary circle
 comes apart into two pairs}. On a prolate spheroid the short and middle
-axes are equal and the stationary points form a circle on the equator
-(the saddle circle of Paper I). When the short axis is shortened
-slightly and the symmetry is broken, the circle disappears, and only one
-pair on the short axis and one pair on the middle axis remain. Together
-with the centre this gives 5 points in the disk.
+axes are equal, and for \(b_p\) \textless{} z \textless{} \(c_p\) the
+stationary points other than the centre form a circle in the equatorial
+plane (the saddle circle of Paper I). For each fixed z in this interval,
+a sufficiently small decrease of y from 1 breaks the symmetry; the
+circle disappears, and only one pair on the short axis and one pair on
+the middle axis remain, because \(A_i\) \textgreater{} 0 and \(T_i\)
+\textless{} 0 persist on both axes by continuity. Together with the
+centre this gives 5 points in the disk.
 
 What happens after the circle has come apart depends on the long
 semi-axis z. For z = 3 the short-axis pair is absorbed at the centre and
@@ -610,8 +616,9 @@ is exactly one stationary point if \(A_i\) \textgreater{} 0 and \(T_i\)
 
 \emph{Proof.} On axis i put \(e(r)=E(r\,e_i)\), \(\sigma=r^2\) and
 \(H(\sigma)=e'(r)/r\). The derivatives in the other two directions
-vanish by mirror symmetry, so the stationary points on the axis are the
-zeros of H. H is continuous up to both ends (at the pole,
+vanish by mirror symmetry, so the stationary points on the axis with 0
+\textless{} r \textless{} 1 are the zeros of H for 0 \textless{} σ
+\textless{} 1. H is continuous up to both ends (at the pole,
 \(k\le|\xi-q|\) bounds the r-derivative of the integrand of e uniformly,
 and dominated convergence applies), with H(0) = \(A_i\) and H(1) =
 \(T_i\).
@@ -803,12 +810,20 @@ and change the integration variable to ζ by
 \xi=\frac{(\zeta_x,\ \zeta_y,\ \zeta_z\cosh\alpha+\sinh\alpha)}{\cosh\alpha+\zeta_z\sinh\alpha},\qquad \zeta\in S^2 .
 \]
 
-For κ = 1 the contact point stays at ζ = (cos β, sin β, 0) for every α.
-For this reason the integrand differentiated in α also extends, near α =
-0, up to κ = 1 by dominated convergence (the estimates are in Section 2
-of the assembly document of Theorem 2 and the documents cited there).
-Since \(\partial_{q_z}E\) vanishes at α = 0, W equals this α-derivative
-at α = 0 and extends continuously, κ = 1 included.
+Write \(J(\alpha,\kappa,\beta)=\partial_{q_z}E(q)\) in these
+coordinates. For κ = 1 the contact point stays at ζ = (cos β, sin β, 0)
+for every α. Away from this single point the integrand differentiated in
+α converges, and the bounds given in Section 2 of the assembly document
+of Theorem 2 and the documents cited there allow dominated convergence.
+Hence \(\partial_\alpha J\) extends continuously to κ = 1 near α = 0.
+Since J(0, κ, β) = 0,
+
+\[
+W=\frac{\alpha}{\tanh\alpha}\int_0^1(\partial_\alpha J)(a\alpha,\kappa,\beta)\,da .
+\]
+
+So W extends continuously to α = 0 with the value
+\(\partial_\alpha J(0,\kappa,\beta)\), κ = 1 included.
 
 For W defined in this way, \textbf{W \textgreater{} 0} on the whole
 closed ball and for all shapes in D (computation below and Section 7).
@@ -886,25 +901,26 @@ other than the centre.
 \def\labelenumi{(\alph{enumi})}
 \item
   Within the disk, the points of the short-axis pair are saddles and
-  those of the middle-axis pair are maxima; all are non-degenerate.
+  those of the middle-axis pair are local maxima; all are
+  non-degenerate.
 \item
   Within the ellipsoid, the points of the short-axis pair are saddles of
   index 1 and those of the middle-axis pair are saddles of index 2.
 \item
-  The index of the centre is 0 (a minimum) if \(A_y\) \textgreater{} 0,
-  1 if \(A_y\) \textless{} 0 \textless{} \(A_x\), and 2 if \(A_x\)
-  \textless{} 0. The centre is degenerate only when the shape lies on
-  \(Z_1\) or \(Z_2\), and it is then a degenerate saddle. In all cases,
-  degenerate ones included, the index of the centre is the number of
-  negative values among \(A_x\) and \(A_y\), and the dimension of the
-  kernel is the number of zeros among them. In particular the centre at
-  \(c_p\) is a degenerate saddle of index 0 with a two-dimensional
-  kernel: a degenerate point of index 0 need not be a minimum. Hence
-  only the centre can be a minimum, and it is one only if \(A_y\)
-  \textgreater{} 0.
+  The index of the centre is 0 (a strict local minimum) if \(A_y\)
+  \textgreater{} 0, 1 if \(A_y\) \textless{} 0 \textless{} \(A_x\), and
+  2 if \(A_x\) \textless{} 0. The centre is degenerate only when the
+  shape lies on \(Z_1\) or \(Z_2\), and it is then a degenerate saddle.
+  In all cases, degenerate ones included, the index of the centre is the
+  number of negative values among \(A_x\) and \(A_y\), and the dimension
+  of the kernel is the number of zeros among them. In particular the
+  centre at \(c_p\) is a degenerate saddle of index 0 with a
+  two-dimensional kernel: a degenerate point of index 0 need not be a
+  local minimum. Hence only the centre can be a local minimum, and it is
+  one only if \(A_y\) \textgreater{} 0.
 \item
   For y = 1 and \(b_p\) \textless{} z \textless{} \(c_p\) the stationary
-  circle on the equator is non-degenerate in the two directions
+  circle in the equatorial plane is non-degenerate in the two directions
   perpendicular to the circle, with index 1 there. Only the direction
   along the circle is degenerate (Morse--Bott type).
 \end{enumerate}
@@ -934,7 +950,7 @@ the kernel is two-dimensional. If \(A_i=0\), then H \textless{} 0
 immediately next to the centre, as shown in Section 4, that is,
 \(e'(r)<0\). E decreases when one leaves the centre along axis i, and it
 increases along the longest axis because W(0) \textgreater{} 0. So the
-centre is neither a minimum nor a maximum.
+centre is neither a local minimum nor a local maximum.
 
 Finally, in (d) the second derivative in the radial direction is
 negative by Section 4, that in the direction of the longest axis is
@@ -954,8 +970,9 @@ middle-axis pair & − & − & + & 2 \\
 
 The circle of Corollary 4(d) is the saddle circle of Paper I. When y
 decreases slightly from 1 and the circle comes apart, two saddles of
-index 1 and two saddles of index 2 remain. Along the former circle these
-are two low points and two high points.
+index 1 and two saddles of index 2 remain. In the angular direction the
+short-axis pair gives local minima and the middle-axis pair gives local
+maxima.
 
 \subsection{7 Computation and verification}
 

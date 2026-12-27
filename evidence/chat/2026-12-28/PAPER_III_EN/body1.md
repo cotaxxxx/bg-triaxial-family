@@ -20,7 +20,7 @@ $$
 K_\lambda=M_\lambda B,\qquad M_\lambda=\mathrm{diag}(\lambda^{-1/3},\lambda^{-1/3},\lambda^{2/3}),\qquad \lambda>0,
 $$
 
-and asks how the number, the dimension and the type of the stationary components change with the shape. Here B is the closed unit ball; the spheroid is oblate for λ < 1, a ball for λ = 1 and prolate for λ > 1. The answer was that, besides the centre, there are only a pair of saddles on the axis for $c_o$ < λ < $b_o$ and a saddle circle on the equator for $b_p$ < λ < $c_p$ (conditionally on the computational assertions C1 to C6 of that paper).
+and asks how the number, the dimension and the type of the stationary components change with the shape. Here B is the closed unit ball; the spheroid is oblate for λ < 1, a ball for λ = 1 and prolate for λ > 1. The answer was that, besides the centre, there are only a pair of saddles on the axis for $c_o$ < λ < $b_o$ and a saddle circle in the equatorial plane for $b_p$ < λ < $c_p$ (conditionally on the computational assertions C1 to C6 of that paper).
 
 The present paper asks the same question, as far as the number of stationary points is concerned, for the family of volume-preserving triaxial ellipsoids, which contains that family.
 
@@ -36,7 +36,7 @@ The present paper asks the same question, as far as the number of stationary poi
 | for y < 1, no stationary point in the disk off the two axes | Proposition P (Section 5) |
 | no stationary point outside the disk | Proposition I (Section 6) |
 
-**The approach.** We do not search for candidates and examine them one by one. For Proposition A we show that every zero on an axis is a crossing in the same direction, from positive to negative. Two crossings in the same direction cannot follow one another, so there is at most one zero. For Propositions P and I we construct in each case a quantity with the property that, where it is positive, no stationary point can exist, and we verify its sign over a large range at once. The quantity is C inside the disk and W outside it.
+**The approach.** We do not search for candidates and examine them one by one. In Proposition A we show that every zero of a function H on the open half-axis, whose zeros are the stationary points there, is a crossing from positive to negative. Two crossings in the same direction cannot follow one another, so there is at most one zero on each of the two positive half-axes. In Propositions P and I we construct in each case one quantity and verify over a large range at once that it is positive. For y < 1, Proposition P uses C > 0 to exclude stationary points in the disk where $q_xq_y$ ≠ 0. For every shape in D, Proposition I uses W > 0 to exclude stationary points where $q_z$ ≠ 0.
 
 **Limits.** Only shapes in D are treated. We count interior stationary points only; points on the surface and shapes outside D are not treated (Section 9).
 
@@ -89,7 +89,7 @@ $$
 **Theorem 2 (number in the whole interior).** Let the shape lie in D. There is no stationary point in the interior of the ellipsoid outside the disk Δ. Consequently:
 
 - For y < 1 the stationary points in the whole interior are the centre, $N_y$ pairs on the short axis and $N_x$ pairs on the middle axis, and their number is $N=1+2N_y+2N_x\in\{1,3,5\}$.
-- For y = 1 the stationary points in the whole interior are the centre and one circle on the equator if $b_p$ < z < $c_p$, and the centre alone otherwise.
+- For y = 1 the stationary points in the whole interior are the centre and one circle in the equatorial plane if $b_p$ < z < $c_p$, and the centre alone otherwise.
 
 For y < 1 the number is read from the map as follows. $N_y$ = 1 means that the shape lies between $\partial_1$ and $Z_1$, and $N_x$ = 1 that it lies between $\partial_2$ and $Z_2$. Where the two bands overlap the number is 5, in exactly one of them it is 3, and in neither it is 1.
 
@@ -147,7 +147,7 @@ Since $E_K$ is invariant under similarities, the number of stationary points is 
 | shapes with a pair on the middle axis only | none | yes (the region with 3 on the left) |
 | shapes with simultaneous events at the centre and the poles | none | exactly one (the crossing point X) |
 
-The main point of the difference is that **the stationary circle comes apart into two pairs**. On a prolate spheroid the short and middle axes are equal and the stationary points form a circle on the equator (the saddle circle of Paper I). When the short axis is shortened slightly and the symmetry is broken, the circle disappears, and only one pair on the short axis and one pair on the middle axis remain. Together with the centre this gives 5 points in the disk.
+The main point of the difference is that **the stationary circle comes apart into two pairs**. On a prolate spheroid the short and middle axes are equal, and for $b_p$ < z < $c_p$ the stationary points other than the centre form a circle in the equatorial plane (the saddle circle of Paper I). For each fixed z in this interval, a sufficiently small decrease of y from 1 breaks the symmetry; the circle disappears, and only one pair on the short axis and one pair on the middle axis remain, because $A_i$ > 0 and $T_i$ < 0 persist on both axes by continuity. Together with the centre this gives 5 points in the disk.
 
 What happens after the circle has come apart depends on the long semi-axis z. For z = 3 the short-axis pair is absorbed at the centre and the middle-axis pair remains (Figure 3). At other heights the middle-axis pair may leave and enter through the poles. At the crossing point X the condition for the short-axis pair to enter the centre and the condition for the middle-axis pair to reach the poles hold at the same time, and only the centre remains in the interior.
 

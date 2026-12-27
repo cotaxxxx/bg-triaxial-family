@@ -6,8 +6,8 @@ Every directory whose name begins with seven hexadecimal digits holds files exac
 
 | Directory | Content |
 |---|---|
-| `paper/` | the paper (English, PDF, Markdown and TeX) and the approved Japanese text |
-| `figures/` | script and data for the four figures (floating point, illustrations only): `python3 figures.py` |
+| `paper/` | the paper (English, PDF, Markdown and TeX) ; `paper/ja/` holds the Japanese text with its figures and build script |
+| `figures/` | script and data for the four figures (floating point, illustrations only): run `python3 figures.py` inside this directory; needs NumPy, SciPy, Matplotlib and Shapely |
 | `197bd7d_bundle_A/` | bundle of Proposition A: plan, code, checker, inputs (including the sign ledger `map.jsonl.gz`) |
 | `2f02460_assembly_A/` | assembly of Proposition A |
 | `27d8429_audit_or_ruling/` | audit of the result of Proposition A, with the audit scripts |
@@ -15,11 +15,14 @@ Every directory whose name begins with seven hexadecimal digits holds files exac
 | `1ff8188_withdrawn_bundle_P/` | bundle of the withdrawn first computation; kept as a record, not used in the proof |
 | `840cc0d_audit_or_ruling/` | audit of the result of Proposition P, with the audit scripts |
 | `1e6a6fa_assembly_theorem_1/` | assembly of Theorem 1 |
+| `8b27339_design_I/`, `958f64d_design_review_I/` | design of the proof of Proposition I and its independent review (estimates near the equator of the sphere, Section 6 of the paper) |
 | `8c4bad6_bounds_review_I/`, `7270575_audit_or_ruling/` | review of the bounds for Proposition I, and the ruling on the gap found there |
 | `ce85263_bundle_I/` | bundle of Proposition I |
 | `fff73ba_audit_or_ruling/` | audit of the result of Proposition I, with the audit scripts |
 | `5713835_audit_or_ruling/` | adoption of Proposition I |
 | `e875bb7_assembly_theorem_2/` | assembly of Theorem 2 |
+
+Relative links inside the working documents refer to the layout of the repository and do not work across these directories. In particular, the request cited at the head of the assembly of Theorem 2 is in `5713835_audit_or_ruling/evidence/chat/2026-12-28/`.
 
 The original result files are separate files of the same Zenodo record:
 
