@@ -7,3 +7,4 @@
 \renewcommand{\texttt}[1]{{\footnotesize\ttfamily #1}}
 \makeatletter\g@addto@macro\verbatim@font{}\makeatother
 \usepackage{float}\floatplacement{figure}{H}
+\usepackage{needspace}\let\oldlt\longtable\def\longtable{\needspace{11\baselineskip}\oldlt}
