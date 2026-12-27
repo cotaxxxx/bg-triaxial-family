@@ -429,6 +429,7 @@ The bundles of the computations, the registered results, the audit records and t
 |:-------------------------------------|:---------------------------------------------|
 | Bundle of Proposition A | `197bd7d34b270e788cf435500c47fe96e0112f7d` |
 | Assembly of Proposition A (equality at the ends, signs in the six regions) | `2f0246034374762ecd53001f353c6d2cd5135745` |
+| Result of Proposition A (in two parts) | `4c4d976f9a8170ca8168641178062bce252961f5` |
 | Audit of the result of Proposition A | `27d8429d2673993bb045023bf9c59ca5fc0ed12d` |
 | Bundle of Proposition P (corrected) | `bf5465bda92531783d5f5198f34f207bd854845b` |
 | Withdrawn earlier result of Proposition P (not used in the proof) | `31d73ca848c802a96124757c9cf2ff2c6ec8ce74` |
@@ -474,7 +475,9 @@ The assembly documents write the axis ratio as 1 : s : st and number the short, 
 
 \begingroup\jafont\XeTeXlinebreaklocale "ja"\XeTeXlinebreakskip=0pt plus 1pt
 
-**1個、3個、5個、そして外にはなにもない ― 三軸楕円体の角度エネルギーの停留点を数える**
+**1個、3個、5個、そして外にはなにもない**
+
+**三軸楕円体の角度エネルギーの停留点を数える**
 
 凸体とその内部の一点に対して、その点から境界の点を見る向きと、そこでの外向き法線とがなす角（動径–法線角）の二乗を、錐体積に関して平均したものを角度エネルギーと呼ぶ。この連作の論文 I は、体積保存回転楕円体族での停留点を分類し、論文 II は三本の軸がすべて違う楕円体について、停留点が出入りする境目を形の地図の上の四本の曲線として決めた。地図の各領域にいくつの停留点があるかは、論文 II では決めなかった。本論文は、楕円体の内部全体での個数を決める。
 

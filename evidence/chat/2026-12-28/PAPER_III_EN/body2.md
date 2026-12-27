@@ -248,6 +248,7 @@ The bundles of the computations, the registered results, the audit records and t
 |:-------------------------------------|:---------------------------------------------|
 | Bundle of Proposition A | `197bd7d34b270e788cf435500c47fe96e0112f7d` |
 | Assembly of Proposition A (equality at the ends, signs in the six regions) | `2f0246034374762ecd53001f353c6d2cd5135745` |
+| Result of Proposition A (in two parts) | `4c4d976f9a8170ca8168641178062bce252961f5` |
 | Audit of the result of Proposition A | `27d8429d2673993bb045023bf9c59ca5fc0ed12d` |
 | Bundle of Proposition P (corrected) | `bf5465bda92531783d5f5198f34f207bd854845b` |
 | Withdrawn earlier result of Proposition P (not used in the proof) | `31d73ca848c802a96124757c9cf2ff2c6ec8ce74` |

@@ -7,7 +7,9 @@ app='''
 
 \\begingroup\\jafont\\XeTeXlinebreaklocale "ja"\\XeTeXlinebreakskip=0pt plus 1pt
 
-**1個、3個、5個、そして外にはなにもない ― 三軸楕円体の角度エネルギーの停留点を数える**
+**1個、3個、5個、そして外にはなにもない**
+
+**三軸楕円体の角度エネルギーの停留点を数える**
 
 '''+ab+'\n\n\\endgroup\n'
 import sys
