@@ -1,11 +1,12 @@
 # 裁定と依頼：第4論文（勾配場）、円板の流れの設計
 
-2026-12-28 ｜ Judge：古田勝士（選択カード） ｜ 文：Claude（監査） ｜ 宛先：Claude Code（設計） ｜ `DIAGNOSTIC_ONLY`
+2026-12-28 ｜ Judge：古田勝士（選択カード） ｜ 文：Claude（監査） ｜ 宛先：ChatGPT Codex（設計。2026-12-28 05:40 の裁定で Claude Code から変更） ｜ `DIAGNOSTIC_ONLY`
 
 ## 裁定
 1. 流れの長さは、**楕円体そのままの長さ**で測る。dp/dt = −∇_p E。q で書くと dq_i/dt = −E_i/ℓ_i²、ℓ = (1, y, z)。
 2. 範囲は、**円板を固めてから内部全体へ**。広げるかは円板の結果のあとで決める。
 3. 設計と文献調べを同時に進める。**計算は流さない。**
+4. 設計は ChatGPT Codex が書く。設計と後の実装が同じ担当になるので、**設計の独立な確認は Claude Code**、監査は Claude が行う。
 
 形の範囲は第3論文と同じ D = [5/16, 1] × [1, 6]。記号も第3論文（doi:10.5281/zenodo.25695235）に合わせる。準備書は同じフォルダの `PREP_GRADIENT_FIELD.md`。
 
@@ -37,4 +38,4 @@ y < 1 の形で、開いた円板 Δ の中の流れを考える。表面に達�
 6. 上の当たりが間違っている、または足りないと思う所があれば、そう書く。**数値は自分で確かめ直してよいが、証明の材料にはしない。**
 
 ## 進め方
-自分の新しい枝に、`evidence/claude-code/2026-12-28/PAPER_IV_RIM_DESIGN/DESIGN.md` として push する。main、STATE、`evidence/triaxial-chat` には push しない。`chat_checks` は開かない。研究 PC は使わない。質量、時間、量子は持ち込まない。
+自分の新しい枝に、`evidence/astra/2026-12-28/PAPER_IV_RIM_DESIGN/DESIGN.md` として push する。main、STATE、`evidence/triaxial-chat` には push しない。`chat_checks` は開かない。研究 PC は使わない。質量、時間、量子は持ち込まない。
