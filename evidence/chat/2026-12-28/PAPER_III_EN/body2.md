@@ -261,5 +261,7 @@ The bundles of the computations, the registered results, the audit records and t
 | Audit of the result of Proposition I | `fff73bac81d9d233d47646fdd75097c0d1af1b07` |
 | Assembly of Theorem 2 | `e875bb7911f446f1b4be958db47569c25cf51608` |
 
+The Zenodo record of this paper (doi:10.5281/zenodo.25695235) also contains a reproduction archive with the bundles, the assembly documents, the audit records and the figure scripts, and the original result files of the three computations.
+
 The assembly documents write the axis ratio as 1 : s : st and number the short, middle and longest axes 1, 2 and 3. They correspond to (y, z) of this paper by y = 1/s and z = t. The quantities C and W are called $C_{12}$ and $W_3$ there.
 
