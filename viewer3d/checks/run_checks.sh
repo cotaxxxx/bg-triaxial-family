@@ -8,5 +8,5 @@ sh viewer3d/make_viewer.sh > "$T/a"; sh viewer3d/make_viewer.sh > "$T/b"; cmp "$
 python3 -I $C/make_cases.py "$T/strips_exact.json" "$T/cases.json"
 (node $C/positions.js $H "$T/uncertified_axis_points.json" "$T/pos.json"; python3 $C/positions.py "$T/pos.json" "$T/uncertified_axis_points.json" $C/positions_check.json > /dev/null) &
 node $C/browser_check.js $H "$T/cases.json" $C "$T" > /dev/null
-python3 -I $C/compare.py "$T/cases.json" "$T/page_answers.json" "$T/map.gz" "$T/strips_exact.json" - $C/answers_check.json
+python3 -I -B $C/compare.py "$T/cases.json" "$T/page_answers.json" "$T/map.gz" "$T/strips_exact.json" - $C/answers_check.json
 wait; rm -rf "$T"
