@@ -26,7 +26,7 @@ Every directory whose name begins with seven hexadecimal digits holds files exac
 
 | Directory | Content |
 |---|---|
-| \`paper/\` | the paper (English); \`paper/ja/\` holds the approved Japanese text; `REVIEW_EN_AND_FIXES.md` records the last review |
+| \`paper/\` | the paper (English); \`paper/ja/\` holds the approved Japanese text; \`REVIEW_EN_AND_FIXES.md\` records the last review |
 | \`figures/\` | script for the figures (floating point, illustrations only): \`python3 figures.py\` |
 | \`04a993e_design_two_shapes/\` | proof that there are exactly two shapes; design of the interval computation |
 | \`fd16269_check_and_bundle/\` | independent check of that proof; bundle of the computation: code, checker, tests, frozen hashes |

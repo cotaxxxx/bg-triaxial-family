@@ -9,7 +9,7 @@ import sys
 ja=open('../Paper_V_JA.src.md').read()
 refs=ja[ja.index('## 文献'):].replace('## 文献','## References').rstrip().replace('doi:10.5281/zenodo.25695235','doi:\\allowbreak{}10.5281/zenodo.25695235')
 ab=ja[ja.index('## 要旨')+5:ja.index('## 1 はじめに')].strip()
-app='\n\n## Appendix. Title and abstract in Japanese\n\n\\begingroup\\jafont\\XeTeXlinebreaklocale "ja"\\XeTeXlinebreakskip=0pt plus 1pt\n\n**球と、もう一つだけ**\n\n**密度を片寄せても中心が動かない回転楕円体**\n\n'+ab+'\n\n\\endgroup\n'
+app='\n\n\\newpage\n\n## Appendix. Title and abstract in Japanese\n\n\\begingroup\\jafont\\XeTeXlinebreaklocale "ja"\\XeTeXlinebreakskip=0pt plus 1pt\n\n**球と、もう一つだけ**\n\n**密度を片寄せても中心が動かない回転楕円体**\n\n'+ab+'\n\n\\endgroup\n'
 open('Spheroid_tilt_v1_0_EN.md','w').write((open('body.md').read().rstrip()+'\n\n'+refs+app).replace('DOIPLACEHOLDER',sys.argv[1]).replace('P4DOI',sys.argv[2]))
 P
 M=${N}_EN

@@ -461,6 +461,8 @@ The Zenodo record of this paper also contains a reproduction archive with the de
 
 [12] K. Furuta, *What Stays and What Leaves: How Angle Energy Determines the Fate of Points in Triaxial Ellipsoids*, Version 1.0, Zenodo, 2026. doi:10.5281/zenodo.25728481
 
+\newpage
+
 ## Appendix. Title and abstract in Japanese
 
 \begingroup\jafont\XeTeXlinebreaklocale "ja"\XeTeXlinebreakskip=0pt plus 1pt
