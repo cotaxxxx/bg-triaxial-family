@@ -451,4 +451,4 @@ AI は著者ではない。著者は日本語の原稿の全文を確認し、20
 
 [11] M. Goffeng, J. Helsing, M. Sundqvist, Finding geometric criteria for negative eigenvalues of the Neumann–Poincaré operator, arXiv:2611.09739, 2026.
 
-[12] K. Furuta, *What Stays and What Leaves: How Angle Energy Determines the Fate of Points in Triaxial Ellipsoids*, Version 1.0, Zenodo, 2026. P4DOI
+[12] K. Furuta, *What Stays and What Leaves: How Angle Energy Determines the Fate of Points in Triaxial Ellipsoids*, Version 1.0, Zenodo, 2026. doi:10.5281/zenodo.25728481

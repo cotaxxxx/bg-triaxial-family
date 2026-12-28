@@ -5,7 +5,7 @@
 **Publication date**：2026-12-29
 **Creators**：Furuta, Katsushi ｜ ORCID 0009-0005-3129-8043 ｜ Affiliation DAYBREAK
 **Version**：1.0
-**Language**：English
+**Language**：English、Japanese
 **License**：文書 CC BY 4.0、コード MIT（論文 III・IV と同じ）
 **DOI**：DOIPLACEHOLDER
 
@@ -23,7 +23,7 @@
 - Continues → doi:10.5281/zenodo.24495446（論文 I）
 - References → doi:10.5281/zenodo.24581453（論文 II）
 - References → doi:10.5281/zenodo.25695235（論文 III）
-- References → P4DOI（論文 IV）
+- References → doi:10.5281/zenodo.25728481（論文 IV）
 - Is supplemented by → https://github.com/cotaxxxx/bg-triaxial-family
 
 **Upload**：Spheroid_tilt_v1_0_EN.pdf、Spheroid_tilt_v1_0_JA.pdf、Spheroid_tilt_v1_0_reproduction.zip
