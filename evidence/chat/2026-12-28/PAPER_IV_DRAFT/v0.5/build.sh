@@ -1,0 +1,1 @@
+pandoc Paper_IV_draft_JA.md -o Paper_IV_draft_JA.pdf --pdf-engine=xelatex -H head.tex --shift-heading-level-by=-1 -V geometry:a4paper,margin=25mm -V fontsize=11pt -V mainfont="Noto Serif CJK JP" -V mainfontoptions="ItalicFont=*,ItalicFeatures={FakeSlant=0.2}" -V sansfont="Noto Sans CJK JP" -V monofont="DejaVu Sans Mono" -V colorlinks=true
