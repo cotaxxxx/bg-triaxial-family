@@ -5,7 +5,7 @@ DOI：DOIPLACEHOLDER
 **Resource type**：Publication / Preprint
 
 **Title**
-What Stays and What Leaves: Where Points Go under an Angle Energy on Triaxial Ellipsoids
+What Stays and What Leaves: How Angle Energy Determines the Fate of Points in Triaxial Ellipsoids
 
 **Publication date**：2026-12-28
 

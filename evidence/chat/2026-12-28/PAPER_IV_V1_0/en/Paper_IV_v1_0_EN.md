@@ -1,5 +1,5 @@
 ---
-title: "What Stays and What Leaves: Where Points Go under an Angle Energy on Triaxial Ellipsoids"
+title: "What Stays and What Leaves: How Angle Energy Determines the Fate of Points in Triaxial Ellipsoids"
 author: "Katsushi Furuta (DAYBREAK) · ORCID 0009-0005-3129-8043"
 date: "Version 1.0 · 28 December 2026 · doi to be assigned"
 ---
