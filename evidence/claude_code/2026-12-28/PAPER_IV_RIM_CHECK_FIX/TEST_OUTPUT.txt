@@ -1,0 +1,52 @@
+$ python3 -B cell17.py "$BUNDLE" "$OUT"
+ticket  : ['17', 16, [[57640, -8], [60131, -9]], [[[42149, -17], [54828, -17], [-65536, -17]], [[34441, -17], [38547, -16], [-56987, -18]]]]
+repeated: [[[57640, -8], [[42149, -17], [54828, -17], [-65536, -17]]], [[60131, -9], [[34441, -17], [38547, -16], [-56987, -18]]]]
+Re g lower end before rounding: -0.49999563769090868168 | above -1/2 by 4.36231e-6 | one step of the record: 2^-17 = 7.62939453125e-06
+on the whole rectangle, 4608 pieces: Re g >= 0.0405150; smallest value at the piece centres 0.127530
+
+$ python3 -B tests_fixed.py "$BUNDLE" "$OUT" edges tree damage real
+edges
+   40,000 lower ends above -1/2: none recorded below it, 25394 recorded as exactly -1/2 (the frozen test refuses these)
+   refused : frozen checker, registered record | certificate 17
+   accepted: corrected checker, registered record
+   refused : Re g one step lower, -65537/2^17 | certificate 17
+   refused : Re g = -1/2 - 2^-300 | certificate 17
+   accepted: Re g one step higher
+   accepted: A = 2^-300
+   refused : A = 0 | certificate 17
+   refused : B = -2^-300 | certificate 17
+   order: same choice as both routes at the largest admissible M and one step (2^-400) above, all six orders
+   accepted: err = 2^-16
+   refused : err = 2^-16 + 2^-64 | remainder
+   accepted: err = least integer above the remainder
+   refused : err one unit less | remainder
+   accepted: distance from the centre = 2^-14
+   refused : distance from the centre = 2^-14 + 2^-64 | radius
+edges PASS
+tree
+   accepted: constant one unit (2^-64) below -1/128: PASS
+   accepted: constant exactly -1/128: no leaf passes
+   refused : the same, called PASS | pass line at 
+   sharp leaf 1e-01 below the line: run PASS, checker PASS
+   sharp leaf 3e-02 below the line: run PASS, checker PASS
+   sharp leaf 1e-02 below the line: run PASS, checker stops, although the leaf is right
+   sharp leaf 1e-03 below the line: run PASS, checker stops, although the leaf is right
+   sharp leaf 1e-06 below the line: run PASS, checker stops, although the leaf is right
+tree PASS
+damage
+   CHECK PASS points 252 open 0 tree {'PASS': 1}
+   rejected: missing cell | ValueError: covering at 07
+   rejected: cell twice | ValueError: covering at 08
+   rejected: remainder too small | ValueError: remainder
+   rejected: sum changed | ValueError: sum
+   rejected: order not allowed by M | ValueError: bound and order 07
+   rejected: main value shifted | ValueError: routes at ('node', 4, 3, 5)
+   rejected: ticket of another bundle | ValueError: ticket header ('main', 3, 5)
+   rejected: two points exchanged | ValueError: point ('node', 4, 3, 5)
+   rejected: one coefficient changed | ValueError: coefficients
+   rejected: tree without its last leaf | ValueError: tree at
+   rejected: outside point renamed | ValueError: outside point ('axis', '5/16', 1, -1)
+damage PASS
+real
+   refused : registered run with Re g = -65537/2^17 and all hashes renewed | ValueError: certificate 17
+real PASS

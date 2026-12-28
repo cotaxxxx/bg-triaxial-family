@@ -1,0 +1,15 @@
+CPython 3.11.18 python-flint 0.9.0
+$ sha256sum
+f341b9dc3e69212ef57b986c782ab4aa7baa2897533e068c08d721e425a85496  FROZEN.sha256
+all 17 frozen files OK
+e54a50487aadaa68b855e0e767c2a2f862009c02d77702bcf68d876a64cee851  INDEX.json
+9416fae0474e5c9df777fc1cf254de20268b4ca69cbb77928d0bf1bc5846b290  part000.zip
+76711ffea2576d389eb3277ebbdffe3f8faa2a7946e6931ef9bfd610a7a0861d  check_fixed.py
+
+$ python3 -B check_fixed.py "$BUNDLE" --zip "$ZIPDIR"
+CHECK PASS points 8524 open 0 tree {'SPLIT': 2, 'PASS': 3}
+exit code 0
+
+For comparison, the frozen checker: $ python3 -B check.py --zip "$ZIPDIR"
+ValueError: certificate 17
+exit code 1

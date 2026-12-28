@@ -1,0 +1,24 @@
+$ python3 -B survey.py "$BUNDLE" "$OUT"
+counts {'points': 17048, 'leaves': 1463125, 'certificates': 2926250, 'at_half': [[['comp', 'node', 16, 7, 10, '17', 0], [-65536, -17], True]], 'within_4_steps': 8, 'prec256': 0, 'k_is_1': 2018382}
+smallest A: 8.28862539e-07 at ['main', 'node', 27, 11, 1, '00', 1]
+smallest B: 2.93186167e-06 at ['main', 'node', 31, 5, 0, '2711', 0]
+smallest M: 0.10326767 at ['main', 'node', 7, 0, 0, '070100']
+smallest Re g without the equal ones: -0.499992371 at ['comp', 'node', 6, 7, 8, '47', 0]
+smallest err minus the checker's remainder (units 2^-64): 38.1270295 at ['main', 'node', 14, 10, 13]
+smallest exponent of A, B, g: -43 at ['comp', 'node', 12, 1, 13, '480', 1]
+smallest exponent of M: -19 at ['main', 'node', 0, 0, 0, '070100']
+smallest the same at the next lower order: 1.00000036 at ['main', 'node', 5, 1, 0, '26']
+smallest width of a cell value (units 2^-64): 1 at ['comp', 'node', 1, 0, 1, '080100']
+largest 4 PI2 (M+M) 4^-m / 2^-16 at the chosen order: 0.99999095 at ['main', 'node', 3, 3, 1, '2811']
+largest M: 6.23951374e+12 at ['main', 'node', 27, 11, 1, '00']
+largest distance from the centre / 2^-14: 0.0795905391 at ['comp', 'node', 23, 7, 8]
+largest err / 2^-16: 0.318362153 at ['comp', 'node', 23, 7, 8]
+largest leaves of a point / 65535: 0.00250247959 at ['comp', 'node', 2, 0, 0]
+smallest overlap of the two routes / shorter interval: 1.000 at ['axis', '1', 1, -1]
+coefficients: loss 2150  loss - gap [0.84262 +/- 3.40e-6]  radius of gap [1.46e-73 +/- 8.34e-77]
+tree ''  SPLIT recorded upper end -0.004720, checker's own -0.004720, line -0.007812
+tree '0' SPLIT recorded upper end -0.004720, checker's own -0.052059, line -0.007812
+tree '00' PASS  recorded upper end -0.009501, checker's own -0.082072, line -0.007812
+tree '01' PASS  recorded upper end -0.039089, checker's own -0.214188, line -0.007812
+tree '1' PASS  recorded upper end -0.024445, checker's own -0.060043, line -0.007812
+outside points: smallest overlap with the interval widened by eps = 0.007367: 0.007368 at ('mid', '1', 1, 0); largest |polynomial - centre| 4.23e-11
