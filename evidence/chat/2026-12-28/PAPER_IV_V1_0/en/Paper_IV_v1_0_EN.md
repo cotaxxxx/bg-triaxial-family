@@ -8,13 +8,13 @@ date: "Version 1.0 · 28 December 2026 · doi to be assigned"
 
 From a point inside a convex body, look around at the surface and square the angle between the line of sight and the surface normal. The mean of this square, weighted by the volume of the thin cones that spread from the point to the surface, is called the angle energy. Paper III of this series determined where the stationary points of this quantity lie, and how many there are, for ellipsoids whose three axes may have different lengths. All of them lie on the disk cut out by the plane through the centre perpendicular to the longest axis. The present paper asks what comes next. Starting from a point of the disk and always moving in the direction in which the angle energy decreases fastest, where does one arrive?
 
-We write the three semi-axes in increasing order as y ≤ 1 ≤ z and treat only the shapes in the rectangle D = [5/16, 1] × [1, 6]. When the three lengths are all different, almost every point of the disk has one of only two fates: it approaches the centre, or it reaches the rim and leaves. The only exceptions are the stationary points themselves and a few curves that approach saddles. The form of the set that goes to the centre changes across the four curves of Paper II; it is the whole disk, a band, the inside of a closed ring, a segment on the middle axis, or the centre alone. A ring occurs only for the shapes with five stationary points, that is, when both the short axis and the middle axis carry a pair of stationary points other than the centre. Then four flow lines that join maxima and saddles alternately form the ring, and only its inside goes to the centre. When the pair on the middle axis is absent, the ring does not close and the dividing lines extend to the rim. A point off the disk either reaches the surface or approaches the disk without limit and converges to a single point.
+We write the three semi-axes in increasing order as y ≤ 1 ≤ z and treat only the shapes in the rectangle D = [5/16, 1] × [1, 6]. When the three lengths are all different, almost every point of the disk has one of only two fates: it approaches the centre, or it reaches the rim and leaves. The only exceptions are the stationary points themselves and a few curves that approach saddles. The form of the set that goes to the centre changes across the four curves of Paper II; it is the whole disk, a band, the inside of a closed ring, a segment on the middle axis, or the centre alone. A ring occurs only for the shapes with five stationary points, that is, when both the short axis and the middle axis carry a pair of stationary points other than the centre. Then four flow lines that join maxima and saddles alternately form the ring, and only its inside goes to the centre. When the short axis carries its pair but the middle axis does not, the ring does not close, and the dividing line consists of two curves that extend to the rim. A point off the disk either reaches the surface or approaches the disk without limit and converges to a single point.
 
 The proof rests on two things. One is a monotone quantity that orders the flow between the axes; it comes from a positivity result of Paper III. The other is a lemma stating that the pattern of inflow and outflow along the rim is decided by two signs at the ends of the axes. The lemma is proved with computer assistance, by interval computations at 8,512 points and interpolation.
 
 ## 1 Introduction
 
-**So far.** Paper I [1] classified the stationary points on spheroids. Paper II [2] moved on to triaxial ellipsoids and showed that the shapes at which stationary points enter or leave form four curves. Paper III [3] determined the number, the position and the type of the stationary points in each of the regions separated by these curves. For y < 1 the number is 1, 3 or 5; for y = 1 there is in addition the case in which the stationary points form a circle.
+**So far.** Paper I [1] classified the stationary points on spheroids. Paper II [2] moved on to triaxial ellipsoids and showed that the shapes at which stationary points enter or leave form four curves. Paper III [3] determined the number, the position and the type of the stationary points in each of the regions separated by these curves. For y < 1 the number is 1, 3 or 5; for y = 1 there is in addition the case in which the stationary points are the centre and a whole circle.
 
 In terms of landscape, the stationary points are valley floors, passes and summits. Their positions and kinds are known. But the list of stationary points alone does not tell into which valley the rain runs from a given place.
 
@@ -29,7 +29,7 @@ In terms of landscape, the stationary points are valley floors, passes and summi
 - (d2) Only **the whole middle axis** goes to the centre.
 - (e) **The centre alone** remains; everything else leaves.
 
-For y = 1 there is in addition a type in which the stationary points form a circle (Theorem 2).
+For y = 1 there is in addition a type in which the stationary points are the centre and a whole circle (Theorem 2).
 
 ![](p4en_fig1_flows.pdf){width=100%}
 
@@ -81,7 +81,7 @@ Five consequences follow, all of which are used later. The first two serve in th
 - By reflection symmetry, on an axis the component of the gradient perpendicular to that axis is zero. Hence $|\partial E/\partial q_i|$ is bounded by a constant times $|q_i|$, and a solution off the axes does not reach an axis in finite time; nor does it reach the end of an axis on the rim.
 - A solution ends in finite time only by reaching the surface.
 - If a solution continues for ever, its speed tends to zero. There are two reasons. The energy E is bounded and decreases along the flow at the rate of the square of the speed, so the integral of the squared speed over time is finite. And the gradient is bounded and Lipschitz continuous, so the velocity is uniformly continuous in time. If the speed did not tend to zero, there would be infinitely many disjoint time intervals of equal length on which it exceeds a fixed positive value, and the integral would diverge.
-- Hence the gradient is zero at every point that a single everlasting solution approaches arbitrarily closely (an accumulation point). The set of accumulation points of **one solution** is non-empty and connected, because the closures of the orbit after a given time are connected and shrink as time increases. So if only finitely many zeros can be accumulation points, the solution converges to one of them.
+- Follow one everlasting solution along times that tend to infinity. If its positions converge to a point, we call this point an accumulation point of the solution. The gradient is zero there. The set of accumulation points of **one solution** is non-empty and connected, because it is the intersection of the closures of the orbit after each given time, which are compact, connected and nested. So if only finitely many zeros can be accumulation points, the solution converges to one of them.
 
 The same holds when a solution is followed backwards.
 
@@ -106,7 +106,7 @@ We collect what is used from Paper III.
 - **Proposition A**: on each of the short and middle axes there is at most one pair of stationary points besides the centre, with the signs of the table above.
 - **Proposition P**: for y < 1 the disk contains no stationary point off the axes.
 - **Proposition I**: there is no interior stationary point off the disk.
-- **Corollary 4**: the types of the stationary points. Within the disk, the pair on the short axis consists of saddles and the pair on the middle axis of maxima.
+- **Corollary 4**: the types of the stationary points. For y < 1, within the disk, the pair on the short axis, when present, consists of saddles, and the pair on the middle axis, when present, of maxima.
 
 For y < 1 we write $S_\pm$ for the pair of saddles on the short axis and $M_\pm$ for the pair of maxima on the middle axis. In what follows, "saddle" and "maximum" refer to these two pairs only. The centre is called the centre even for shapes in which it is a saddle or a maximum.
 
@@ -138,7 +138,7 @@ In every case, **all points** other than those of $\mathcal B$, those on the sta
 
 Here $b_p$ ≈ 2.065 and $c_p$ ≈ 4.724 are the values of z at which, for y = 1, $T_x$ (= $T_y$) and $A_x$ (= $A_y$) respectively are zero.
 
-**The map of Paper II becomes a map of flows.** The four curves were found as the thresholds at which stationary points enter or leave through the centre or the ends of the axes. Theorem 1 shows that the same curves separate the types of flow (Figure 2). On each curve one quantity changes sign. For example, when $Z_1$ is crossed from right to left, $A_y$ becomes negative, the saddles on the short axis disappear, and the band is replaced by a line on the middle axis. This is why (b) and (d2) are neighbours.
+**The map of Paper II becomes a map of flows.** The four curves were found as the thresholds at which stationary points enter or leave through the centre or the ends of the axes. Theorem 1 shows that the same curves separate the types of flow (Figure 2). On each curve one quantity changes sign. For example, when $Z_1$ is crossed from right to left, $A_y$ becomes negative, the saddles on the short axis disappear, and the set that goes to the centre is reduced from an area to a line on the middle axis. Below the crossing X this leads from the band (b) to (d2); above X it leads from the inside of the ring (c) to (d1). At X itself, $A_y$ and $T_x$ vanish together.
 
 ![](p4en_fig2_map.pdf){width=66%}
 
@@ -247,7 +247,7 @@ For y < 1 the gradient has only finitely many zeros, the rim included, so by Sec
 
 ### Following a saddle's branches backwards
 
-Saddles exist when $T_y$ < 0 < $A_y$. Then the centre is a strict local minimum within the disk. By Corollary 4 of Paper III, a saddle attracts along the middle axis and repels along the short axis. By the stable manifold theorem, the points that approach a saddle are exactly those on two stable branches, which come in from the direction of the middle axis. By reflection symmetry one of them lies in the first quadrant.
+Saddles exist when $T_y$ < 0 < $A_y$. Then the centre is a strict local minimum within the disk. By Corollary 4 of Paper III, the attracting direction at a saddle is parallel to the middle axis and the repelling direction is parallel to the short axis. By the stable manifold theorem there are two stable branches, which enter the saddle parallel to the middle axis from its two sides, and the points that converge to the saddle are the saddle itself and the points on these branches. By reflection symmetry one of them lies in the first quadrant.
 
 Follow this branch backwards. The centre is a local minimum and cannot be reached backwards. A return to the same saddle would contradict the decrease of E. For the rest, we separate the case in which the branch continues for ever from the case in which it ends in finite time.
 
@@ -318,7 +318,7 @@ So only points of the middle axis go to the centre, and the table of Section 2 g
 
 ### The boundary is exactly the divide
 
-It remains to check that the lines found above make up the whole boundary of $\mathcal B$. In (b) and (c), on either side of each point of a branch and of each saddle there are, arbitrarily near, points that go to the centre and points that leave through the rim. The maxima in (c) are the ends of the branches. The set of points that go to the centre is open. The set of points that leave through the rim is open as well: where the rim is reached the flow is outward, so points that start nearby also arrive nearby. Hence there are no boundary points other than the branches, the saddles and the maxima.
+It remains to check that the lines found above make up the whole boundary of $\mathcal B$. In (b) and (c), every neighbourhood of a point on a branch, or of a saddle, contains both points that go to the centre and points that leave through the rim. The maxima in (c) are the ends of the branches. The set of points that go to the centre is open. The set of points that leave through the rim is open as well: where the rim is reached the flow is outward, so points that start nearby also arrive nearby. Hence there are no boundary points other than the branches, the saddles and the maxima.
 
 In (a), (b) and (c), $\mathcal B$ is open, and each of its points is connected to the centre by a flow line. So $\mathcal B$ coincides with the connected component containing the centre of the disk with Σ removed. In (d) and (e), $\mathcal B$ has no interior, so its boundary is its closure within the disk. This proves Theorem 1. ∎
 
@@ -359,14 +359,14 @@ This proposition does not use Lemma R.
 |:------------------------------------------------------|:-------------------|
 | points used for interpolation | 8,512 |
 | additional check points off the table | 12 |
-| points at which the intervals of the two formulas did not meet | 0 |
+| points at which the two intervals did not meet | 0 |
 | undecided points | 0 |
 | boxes (of which terminal) | 5 (3) |
 | largest upper end of the polynomial on a terminal box | about −0.0095 |
 | threshold for acceptance | −1/128 ≈ −0.0078 |
 | computing time (CPU time) | about 1.3 hours |
 
-At every point K was enclosed by two different formulas, and the two intervals were checked to meet. Since the factors of angle and shape had been divided out beforehand, K stays away from zero on all of D. With the present bound for the polynomial, two subdivisions covered the whole range.
+At every point K was enclosed along two separate computational paths, and the two intervals were checked to meet. Since the factors of angle and shape had been divided out beforehand, K stays away from zero on all of D. With the present bound for the polynomial, two subdivisions covered the whole range.
 
 **Procedure.** The plan and the code were fixed by commits and run once, after audit and approval. Before that, a small trial at 36 points was used to check the running time and the behaviour of the code. Its result is not used in the proof.
 
@@ -386,7 +386,7 @@ The closest work is that on gradient fields of convex bodies whose shape is vari
 
 **Boundaries of basins.** Chiang, Hirsch and Wu [9] state that, under certain conditions, the boundary of the set attracted to a stable stationary point consists of the points that approach stationary points or periodic orbits on that boundary. The ring of Theorem 1 has this form. We do not use this general theory in the proof; we argue directly from the monotonicity of μ and the rim lemma. The degenerate shapes on the curves are covered by the same argument.
 
-**Computer proofs of phase portraits.** Guckenheimer [10] gave a method for proving by computer the global structure of structurally stable planar vector fields, by attaching error estimates to numerically computed trajectories. We do not follow trajectories by computer; we prove the sign of a quantity over a whole rectangle of shapes.
+**Computer proofs of phase portraits.** Guckenheimer [10] gave a method for proving by computer the global structure of structurally stable planar vector fields, by attaching error estimates to numerically computed trajectories. Our proof does not rely on trajectories followed by computer; it proves the sign of a quantity over a whole rectangle of shapes. The trajectories mentioned in Section 8 serve only as a check.
 
 ## 10 Scope and open problems
 
@@ -476,7 +476,7 @@ The quantity written λ in the assembly document is μ in this paper. The letter
 
 凸体の内部の点から表面を見回し、視線と表面の法線とのずれの角を二乗し、点を頂点として表面へ広がる細い錐の体積を重みにして平均した量を、角度エネルギーと呼ぶ。この連作の論文 III は、三本の軸の長さが違ってもよい楕円体について、この量の停留点がどこに何個あるかを決めた。停留点はすべて、最長軸に垂直で中心を通る切り口の円板の上にある。本論文は、そこから先を問う。円板の一点から、角度エネルギーがいちばん速く減る向きへ進み続けると、どこへ着くか。
 
-三本の半軸を、短い順に y ≤ 1 ≤ z と書き、形は長方形 D = [5/16, 1] × [1, 6] の中だけを扱う。三本の長さがすべて違うとき、円板の点の行き先は、ほとんどの場合、二つしかない。中心へ近づくか、縁に達して外へ出るかである。例外は、停留点そのものと、鞍点へ近づく数本の曲線だけである。中心へ集まる範囲の形は、論文 II の四本の曲線を境目にして変わり、円板の全体、帯、閉じた輪の内側、中間軸の上の線分、中心の一点のどれかになる。輪ができるのは、停留点が 5 個ある形、つまり短軸と中間軸の両方に、中心以外の停留点の対がある形に限る。このとき、山と鞍点を交互に結ぶ四本の流線が輪をなし、その内側だけが中心へ集まる。中間軸の対がなくなると、輪は閉じず、分かれ目の線は縁まで延びる。円板の外の点は、表面に達するか、円板へ限りなく近づいて一点に収束する。
+三本の半軸を、短い順に y ≤ 1 ≤ z と書き、形は長方形 D = [5/16, 1] × [1, 6] の中だけを扱う。三本の長さがすべて違うとき、円板の点の行き先は、ほとんどの場合、二つしかない。中心へ近づくか、縁に達して外へ出るかである。例外は、停留点そのものと、鞍点へ近づく数本の曲線だけである。中心へ集まる範囲の形は、論文 II の四本の曲線を境目にして変わり、円板の全体、帯、閉じた輪の内側、中間軸の上の線分、中心の一点のどれかになる。輪ができるのは、停留点が 5 個ある形、つまり短軸と中間軸の両方に、中心以外の停留点の対がある形に限る。このとき、山と鞍点を交互に結ぶ四本の流線が輪をなし、その内側だけが中心へ集まる。短軸の対があって中間軸の対がないときは、輪は閉じず、分かれ目は、縁まで延びる二本の線になる。円板の外の点は、表面に達するか、円板へ限りなく近づいて一点に収束する。
 
 証明の要は二つある。一つは、軸の間を進む流れの順序を決める単調な量で、論文 III で示した正値性から出る。もう一つは、縁での流れの出入りの型が、二つの軸の端の符号だけで決まるという補題で、8,512 点での区間計算と補間による計算機援用証明で示す。
 
