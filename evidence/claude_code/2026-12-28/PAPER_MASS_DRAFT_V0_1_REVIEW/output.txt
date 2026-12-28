@@ -1,0 +1,44 @@
+1  A_phi of the table against the log-slope of P, and monotonicity
+   theta^2   max diff 9.2e-41  nonincreasing on a grid: True  A at v=1e6: 6.36622e-7
+   theta^3   max diff 1.8e-40  nonincreasing on a grid: True  A at v=1e6: 1.27324e-6
+   theta^4   max diff 9.2e-41  nonincreasing on a grid: True  A at v=1e6: 1.90986e-6
+   1-cos     max diff 1.4e-40  nonincreasing on a grid: True  A at v=1e6: 3.0e-12
+   sin^2     max diff 9.2e-41  nonincreasing on a grid: True  A at v=1e6: -1.0
+   -log cos  max diff 4.6e-41  nonincreasing on a grid: True  A at v=1e6: 1.0
+   tan^0.1   max diff 4.6e-41  nonincreasing on a grid: True  A at v=1e6: 0.1
+   tan^0.2   max diff 4.6e-41  nonincreasing on a grid: True  A at v=1e6: 0.2
+   tan^0.3   max diff 4.6e-41  nonincreasing on a grid: True  A at v=1e6: 0.3
+2  axis ratio of the other shape
+   theta^2   0.0079180961156
+   theta^3   0.00529808077207
+   theta^4   0.00395413514507
+   1-cos     0.0108190845223
+   sin^2     0.0632240938569
+   -log cos  S at 1e-6: 0.66666928
+   tan^0.1   0.00797649823218
+   tan^0.2   0.00276438273458
+   tan^0.3   0.000121190308387
+3  J0*S for theta^2 at the two ends (independent quadrature)
+   7918096115 -5.0728134108064620931e-17
+   7918096116 3.3881280907668803189e-17
+4  centre Hessian of E for theta^2 at lambda*, bounds of Paper I 5.1/5.2
+   axial -0.0469658 <= -6 lam/55 = -0.0008638    in-plane 0.104664 >= lam/24 = 0.0003299
+5  sight lines from the centre at lambda*: share with theta > angle
+   45 by cone volume 0.992  by direction (solid angle) 0.707
+   60 by cone volume 0.9862  by direction (solid angle) 0.4998
+   80 by cone volume 0.954  by direction (solid angle) 0.1729
+6  corollary 5: lambda_c against [(1-3c)/(5cK)]^(1/c), K=pi/(2 sin(pi c/2)) / (2^-c B(c,1/2))
+   c = 0.2  lambda_c 0.00276438  leading term 0.0146034
+   c = 0.3  lambda_c 0.00012119  leading term 0.000150155
+   c = 0.32  lambda_c 1.11255e-5  leading term 1.2017e-5
+   c = 0.33  lambda_c 2.25643e-7  leading term 2.29812e-7
+   c = 0.333  lambda_c 2.5419e-10  leading term 2.54421e-10
+   S at c=1/3 for lambda=1e-2,1e-3,1e-6,1e-9: ['0.2489', '0.1036', '0.009499', '0.0009417']
+left ['path', 'lambda', 'trunc', 'evaluations', 'total'] [1583619223, 200000000000]
+  exact lower -5.072813412098931800240824557444236072985E-17 
+  exact upper -5.072813409513992386012613073471083910266E-17
+  printed lower <= exact lower: True   printed upper >= exact upper: False
+right ['path', 'lambda', 'trunc', 'evaluations', 'total'] [1979524029, 250000000000]
+  exact lower 3.388128089474410611824479259992634707704E-17 
+  exact upper 3.388128092059350026052690743965786870423E-17
+  printed lower <= exact lower: True   printed upper >= exact upper: False
