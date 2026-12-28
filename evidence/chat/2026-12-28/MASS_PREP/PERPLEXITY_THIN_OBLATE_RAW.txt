@@ -1,0 +1,128 @@
+## 結論
+
+今回の検索範囲では、ご質問の中心的な問い、すなわち「一様でない密度で錐の重さを測ったとき、中心が停留点のまま動かない回転楕円体が球のほかにも存在する」ことや、「その形が球ともう一つだけである」ことを証明した文献は見つかりませんでした。特に \(\lambda\approx0.0079\) の扁平形状、および \(\lambda(5-\ln(1/\lambda))\) が特別な縦横比を決める例に一致する文献は確認できませんでした。
+
+以下は、A〜Dのそれぞれに近い文献です。ただし、いずれもご提示の設定そのものではありません。
+
+## A. 非一様密度と錐の重さ
+
+直接対応する文献は見つかりませんでした。
+
+数学における cone-volume measure の研究は多数ありますが、それらは一様なルベール測度に対する錐体積測度を扱うものが中心です。たとえば、凸体の重心が原点にあるときの部分空間集中不等式を扱う研究では、cone-volume measure が
+
+\[
+dV_K=\frac{1}{n}h_K\,dS_K
+\]
+
+と定義されています 。これは表面上の重み付き測度ですが、密度を \(1+\varepsilon a\cdot x\) のように一次で傾けたときの「中心」の移動を扱うものではありません。 [arxiv](https://arxiv.org/html/1407.7272v1)
+
+また、重み付き cone measure を定義する研究はありますが、境界上の別の重み関数を導入するもので、内部密度の一次勾配に対する応答を扱うものではありません 。したがって、Aについては「似ているが同一ではない」文献を無理に挙げるより、該当なしとするのが適切です。 [arxiv](https://arxiv.org/html/2204.07611)
+
+## B. 球以外に異方的応答がゼロになる縦横比
+
+### Procrustes point（磁性ゲル）
+
+- 題名: Magnetic deformation of ferrogel bodies: Procrustes effect
+- 著者: Konstantin Morozov, Mark Shliomis, Hiroshi Yamaguchi
+- 年: 2009
+- DOI: [10.1103/PhysRevE.79.040801](https://doi.org/10.1103/PhysRevE.79.040801)
+- 区分: B
+- 同じ点: 回転楕円体の縦横比を変えると、異方的な応答がゼロになる非自明な形状が現れる。
+- 違う点: 球が零点ではなく、prolate（長球）の \(a/b\approx1.3\) が零点である。ご質問の「球ともう一つ」という二零点構造ではない。
+- 原典の位置: 要旨に、磁気弾性による伸長と反磁場による収縮が \(a/b\approx1.3\) で釣り合い、それより細長いと収縮、太いと伸長すると明記されている 。 [pubmed.ncbi.nlm.nih](https://pubmed.ncbi.nlm.nih.gov/19518165/)
+- 読んだ範囲: 要旨のみ。DOIとPubMedの書誌は確認済み。
+
+この「Procrustes point」は、異方的な磁気変形がゼロになる縦横比として、Bの最も明確な実例です。ただし、球は零点ではないため、ご質問の形の族とは零点の個数が異なります。
+
+### 励起子微細構造の有限変形零点
+
+- 題名: Exciton fine structure in nanocrystals: effect of cuboidal and spheroidal shapes
+- 著者: M. A. Semina, O. O. Druzhinina, A. A. Golovatenko, A. V. Rodina
+- 年: 2026
+- URL: [arXiv:2608.24663](https://arxiv.org/abs/2608.24663)
+- 区分: B
+- 同じ点: 回転楕円体の異方性を表す縦横比 \(q=c/b\) の関数が、球近傍のほかに有限変形でも符号を変える、つまり別の零点をもつ例である。
+- 違う点: 零点の存在と位置は物質パラメータに依存し、普遍的な「球ともう一つ」の定理ではない。また、対象は励起子の重い正孔・軽い正孔分裂であり、錐の重さや中心の停留性ではない。
+- 原典の位置: 本文の Fig. 2(c),(d) 周辺。球近似の一次摂動では \(v(\beta)\) が \(\beta\approx0.14\) で符号を変え、有限変形では分裂が \(q\) の非単調関数となり、有限の変形で符号を変えると述べられている 。 [arxiv](https://arxiv.org/html/2608.24663)
+- 読んだ範囲: HTML本文の該当箇所。Fig. 2の記述と、\(q=1\) 近傍および有限変形の零点に関する段落を確認。
+
+この例は「球に近い形状での符号反転」と「有限変形での別の零点」が同じ族に現れる点でBに近いですが、二つの零点が厳密に一つずつ存在することの証明ではありません。
+
+### 成層流体中の沈降回転楕円体
+
+- 題名: The rotation of a sedimenting spheroidal particle in a linearly stratified fluid
+- 著者: Arun Kumar Varanasi, Navaneeth K. Marath, Ganesh Subramanian
+- 年: 2022
+- DOI: [10.1017/jfm.2021.1016](https://doi.org/10.1017/jfm.2021.1016)
+- 区分: B（周辺）
+- 同じ点: 扁平回転楕円体の異方的な応答が、臨界縦横比で符号を変える。
+- 違う点: 対象は成層流体中での沈降トルクと配向であり、球が零点ではない。また、同じ論文でも版によって臨界値の記述が異なるため、数値の扱いには注意が必要である。
+- 原典の位置: 要旨。出版版では扁平回転楕円体の臨界縦横比 \(\kappa_c\approx0.41\) で符号が変わるとされている 。arXiv版では \(\kappa_c\approx0.17\) と書かれており、版差がある 。 [cambridge](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/rotation-of-a-sedimenting-spheroidal-particle-in-a-linearly-stratified-fluid/653B1333EBE66C494A8D7CAF7C25E680)
+- 読んだ範囲: 要旨のみ。出版版とarXiv版の要旨を比較した。
+
+## C. 縦横比の関数の零点が一つであることの証明
+
+- 題名: Finding geometric criteria for negative eigenvalues of the Neumann–Poincaré operator
+- 著者: Magnus Goffeng, Johan Helsing, Mikael Sundqvist
+- 年: 2026
+- URL: [arXiv:2611.09739](https://arxiv.org/abs/2611.09739)
+- 区分: C
+- 同じ点: 扁平回転楕円体の縦横比 \(R=a/b>1\) を変数とする関数について、零点がただ一つであることを厳密に示している。
+- 違う点: 対象は Neumann–Poincaré 作用素の軸方向双極子固有値であり、錐の重さや密度勾配ではない。また、球 \(R=1\) は零点ではなく、\(R>1\) の扁平側に唯一の零点がある。\(\lambda\ln(1/\lambda)\) 型の漸近も扱っていない。
+- 原典の位置: 第1.3節「The axial dipole threshold for oblate spheroids」、式 (1.8)。固有値
+
+\[
+\lambda_{0,1}(R)=1-2L_3(R)
+\]
+
+の零点を考え、\(L_3(R)\) が \(R\downarrow1\) で \(1/3\)、\(R\to\infty\) で \(1\) まで単調増加することを使って、唯一の零点を
+
+\[
+L_3(R_*)=\frac12,\qquad R_*=1.815270959479\ldots
+\]
+
+と決定している 。 [arxiv](https://arxiv.org/html/2611.09739v1)
+- 読んだ範囲: HTML全文の第1.3節と式 (1.8) を確認。
+
+これは「縦横比の関数の零点がちょうど一つ」であることを、薄い極限 \(R\to\infty\) まで含めて解析的に証明した例です。計算機援用証明ではなく、特殊関数の単調性による厳密証明です。ただし「球ともう一つ」の二零点型ではなく、球は零点ではありません。
+
+「ちょうど二つの零点」を薄い極限・長い極限まで証明した文献は、今回の検索では見つかりませんでした。
+
+## D. 薄い扁平極限で \(\lambda\ln(1/\lambda)\) が主役になる例
+
+直接対応する文献は見つかりませんでした。
+
+薄い扁平回転楕円体の漸近で対数項が現れる例としては、細長物体理論の \(\epsilon\log\epsilon\) 補正や、狭い出口問題の \(\epsilon\log\epsilon\) 項があります 。しかし、これらは [arxiv](https://arxiv.org/html/1906.00253v1)
+
+\[
+\lambda\bigl(5-\ln(1/\lambda)\bigr)
+\]
+
+のような形で特別な縦横比を決定するものではなく、また中心の停留性や錐平均 \(\theta^2\) とは関係しません。Dに該当する文献は「見つからない」と判断します。
+
+## 試した検索語
+
+- `"cone measure" convex body centroid`
+- `"weighted cone measure" density convex body`
+- `"solid angle" centroid convex body density`
+- `"linear density gradient" ellipsoid center shift`
+- `"nonuniform density" convex body center "cone measure"`
+- `"oblate spheroid" "critical aspect ratio" "changes sign" anisotropy`
+- `"magic angle" spheroid anisotropy zero`
+- `"shape anisotropy" vanishes spheroid aspect ratio`
+- `"computer-assisted proof" spheroid aspect ratio`
+- `"exactly one" root "aspect ratio" spheroid`
+- `"unique" "critical aspect ratio" spheroid zero`
+- `"two zero crossings" aspect ratio spheroid`
+- `"two roots" aspect ratio spheroid anisotropy`
+- `"thin oblate spheroid" logarithmic term`
+- `"oblate spheroid" "log(1/epsilon)"`
+- `"lambda log lambda" spheroid`
+
+## 全体の位置づけ
+
+今回見つかった文献の中で、CのGoffeng–Helsing–Sundqvistが最も「縦横比の零点の一意性を厳密に示す」という要求に近いものです 。しかし、これは球を零点に含む二零点構造ではなく、また錐の重さや密度の一次片寄りを扱っていません。 [arxiv](https://arxiv.org/html/2611.09739v1)
+
+BではMorozov–Shliomis–YamaguchiのProcrustes pointが、球以外の非自明な縦横比で異方的応答がゼロになる明確な例です 。ただし、球自身は零点ではないため、「球ともう一つ」という構造とは異なります。Seminaらの励起子の例は、球近傍の符号反転に加えて有限変形でもう一度ゼロを横切る可能性を示しますが、物質依存であり、普遍的な二零点定理ではありません 。 [pubmed.ncbi.nlm.nih](https://pubmed.ncbi.nlm.nih.gov/19518165/)
+
+ご質問の \(\lambda\approx0.0079\) や \(\lambda(5-\ln(1/\lambda))\) に一致する先行研究は、今回の検索では確認できませんでした。
