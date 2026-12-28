@@ -2,7 +2,7 @@
 title: "The Sphere and Just One More"
 subtitle: "Spheroids Whose Centre Stays Stationary When the Density Is Tilted"
 author: "Katsushi Furuta (DAYBREAK) · ORCID 0009-0005-3129-8043"
-date: "Version 1.0 · 29 December 2026 · doi to be assigned"
+date: "Version 1.0 · 29 December 2026 · doi:10.5281/zenodo.25729859"
 ---
 
 ## Abstract

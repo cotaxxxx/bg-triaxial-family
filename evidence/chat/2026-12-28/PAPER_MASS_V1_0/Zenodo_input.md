@@ -7,7 +7,7 @@
 **Version**：1.0
 **Language**：English、Japanese
 **License**：文書 CC BY 4.0、コード MIT（論文 III・IV と同じ）
-**DOI**：DOIPLACEHOLDER
+**DOI**：10.5281/zenodo.25729859
 
 **Description**
 
