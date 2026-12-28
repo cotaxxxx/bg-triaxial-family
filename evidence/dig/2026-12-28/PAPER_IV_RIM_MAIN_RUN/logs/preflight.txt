@@ -1,0 +1,28 @@
+2026-12-28 12:44:24 JST
+Cloning into '/home/daybreak/paper_iv_rim_main_1smkqq/repo'...
+HEAD is now at 7bfc506 Freeze Paper IV rim main run bundle: two separate kernels on all 8,512 nodes, transform, sign tree, independent checker (unexecuted)
+APPROVE PAPER_IV_RIM_MAIN ONCE
+BUNDLE 7bfc5063732d5c3a060b92c55bec0455abc7ccc2
+FROZEN f341b9dc3e69212ef57b986c782ab4aa7baa2897533e068c08d721e425a85496
+DESIGN_SHA256 bc78feeed48b6dce5f91d3f3724ebf7ace51f5e4ece11e34efa4c146894f5510
+CPU_SECONDS 36000
+DESIGN OK
+FROZEN.sha256: OK
+METHOD.md: OK
+README.md: OK
+TEST.md: OK
+TEST.txt: OK
+check.py: OK
+compare.py: OK
+config.py: OK
+entry.py: OK
+fixture.py: OK
+gate.py: OK
+poly.py: OK
+primary.py: OK
+register.py: OK
+replay.py: OK
+run.py: OK
+tests.py: OK
+tickets.py: OK
+READY /home/daybreak/paper_iv_rim_main_1smkqq

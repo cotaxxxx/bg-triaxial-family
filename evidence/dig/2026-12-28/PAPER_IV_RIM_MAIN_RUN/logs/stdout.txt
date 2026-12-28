@@ -1,0 +1,1 @@
+{"above":[],"boxes":5,"classification":"DIAGNOSTIC_ONLY","depth":2,"highest_leaf":-0.009501,"leaves":{"PASS":3,"SPLIT":2},"main_range":[-0.523942,-0.170572],"open":[],"points":8524,"status":"PASS"}

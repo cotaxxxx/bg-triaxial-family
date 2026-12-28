@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/daybreak/paper_iv_rim_main_1smkqq/repo/evidence/claude_code/2026-12-28/PAPER_IV_RIM_MAIN_RUN/check.py", line 295, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/daybreak/paper_iv_rim_main_1smkqq/repo/evidence/claude_code/2026-12-28/PAPER_IV_RIM_MAIN_RUN/check.py", line 288, in main
+    return verify(a.full.resolve())
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daybreak/paper_iv_rim_main_1smkqq/repo/evidence/claude_code/2026-12-28/PAPER_IV_RIM_MAIN_RUN/check.py", line 249, in verify
+    got = pair(x[i], y[i], ("node", i, j, k))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daybreak/paper_iv_rim_main_1smkqq/repo/evidence/claude_code/2026-12-28/PAPER_IV_RIM_MAIN_RUN/check.py", line 235, in pair
+    x, y = point(x, p, 8), point(y, p, 9)
+                           ^^^^^^^^^^^^^^
+  File "/home/daybreak/paper_iv_rim_main_1smkqq/repo/evidence/claude_code/2026-12-28/PAPER_IV_RIM_MAIN_RUN/check.py", line 81, in point
+    need(A[0] > 0 and B[0] > 0 and scaled(g) > low, "certificate " + name)
+  File "/home/daybreak/paper_iv_rim_main_1smkqq/repo/evidence/claude_code/2026-12-28/PAPER_IV_RIM_MAIN_RUN/config.py", line 31, in need
+    raise ValueError(msg)
+ValueError: certificate 17
