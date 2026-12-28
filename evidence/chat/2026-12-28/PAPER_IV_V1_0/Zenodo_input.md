@@ -7,7 +7,7 @@ DOI：DOIPLACEHOLDER
 **Title**
 What Stays and What Leaves: How Angle Energy Determines the Fate of Points in Triaxial Ellipsoids
 
-**Publication date**：2026-12-28
+**Publication date**：2026-12-29
 
 **Creator**：Furuta, Katsushi ／ Affiliation：DAYBREAK ／ ORCID：0009-0005-3129-8043
 
