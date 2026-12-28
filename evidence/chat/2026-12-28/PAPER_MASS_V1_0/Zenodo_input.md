@@ -6,6 +6,7 @@
 **Creators**：Furuta, Katsushi ｜ ORCID 0009-0005-3129-8043 ｜ Affiliation DAYBREAK
 **Version**：1.0
 **Language**：English
+**License**：文書 CC BY 4.0、コード MIT（論文 III・IV と同じ）
 **DOI**：DOIPLACEHOLDER
 
 **Description**
