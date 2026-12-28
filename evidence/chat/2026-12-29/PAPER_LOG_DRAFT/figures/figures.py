@@ -65,7 +65,7 @@ for k, c, ls in (("C1", BL, "-"), ("S1", BL, "--"), ("C2", OR, "-"), ("S2", OR, 
 for X, Y, s, c in ((1.42, .86, "1", "k"), (2.15, .62, "3", BL), (3.85, .93, "5", PU), (4.9, .6, "3", OR), (1.9, .17, "1", "k"), (7.6, .75, "1", "k")): ax.text(X, Y, s, color=c, fontsize=12, ha="center", va="center")
 ax.set_xlim(1, 8.5); ax.set_ylim(0, 1); ax.set_xlabel("最長軸 ÷ 中間軸（y）"); ax.set_ylabel("最短軸 ÷ 中間軸（x）")
 fig.legend([Line2D([], [], color=BL, lw=1.9), Line2D([], [], color=BL, lw=1.9, ls="--"), Line2D([], [], color=OR, lw=1.9), Line2D([], [], color=OR, lw=1.9, ls="--")],
-           ["C₁ = 0：短軸の対が中心に集まる", "S₁ = 0：短軸の対が表面に達する", "C₂ = 0：中間軸の対が中心に集まる", "S₂ = 0：中間軸の対が表面に達する"], loc="upper center", bbox_to_anchor=(.52, .0), ncols=2)
+           ["C₁ = 0：最短軸の対が中心に集まる", "S₁ = 0：最短軸の対が表面に達する", "C₂ = 0：中間軸の対が中心に集まる", "S₂ = 0：中間軸の対が表面に達する"], loc="upper center", bbox_to_anchor=(.52, .0), ncols=2)
 fig.savefig("paper6_fig3_map.pdf"); plt.close(fig)
 
 # 4  spheroids
