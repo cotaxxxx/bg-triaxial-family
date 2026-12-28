@@ -13,6 +13,7 @@ get 287d2cf 287d2cf_check_general_cost $CC/MASS_GENERAL_COST_CHECK
 get 678f5f8 678f5f8_comments_design_role $AS/PAPER_MASS_DRAFT_REVIEW
 get 143e469 143e469_comments_implementing_role $CC/PAPER_MASS_DRAFT_V0_1_REVIEW
 get 69c7e9c 69c7e9c_audits_rulings_drafts $CH/MASS_PREP $CH/PAPER_MASS_DRAFT
+cp /home/claude/tri-ev/$CH/PAPER_MASS_V1_0/REVIEW_EN_AND_FIXES.md $A/paper/
 cp $P/figures/figures.py $A/figures/
 cp $P/en/Spheroid_tilt_v1_0_EN.{pdf,md,tex} $P/en/header.tex $P/en/p5en_fig*.pdf $A/paper/
 cp $P/Spheroid_tilt_v1_0_JA.{pdf,md} $P/head.tex $P/paper5_fig*.pdf $A/paper/ja/
@@ -25,7 +26,7 @@ Every directory whose name begins with seven hexadecimal digits holds files exac
 
 | Directory | Content |
 |---|---|
-| \`paper/\` | the paper (English); \`paper/ja/\` holds the approved Japanese text |
+| \`paper/\` | the paper (English); \`paper/ja/\` holds the approved Japanese text; `REVIEW_EN_AND_FIXES.md` records the last review |
 | \`figures/\` | script for the figures (floating point, illustrations only): \`python3 figures.py\` |
 | \`04a993e_design_two_shapes/\` | proof that there are exactly two shapes; design of the interval computation |
 | \`fd16269_check_and_bundle/\` | independent check of that proof; bundle of the computation: code, checker, tests, frozen hashes |

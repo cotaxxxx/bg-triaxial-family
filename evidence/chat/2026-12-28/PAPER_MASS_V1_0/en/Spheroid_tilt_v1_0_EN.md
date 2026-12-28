@@ -286,7 +286,7 @@ We apply Theorem 1 to examples. All of them satisfy (A) and (M). Where $\varphi'
 
 The axis ratios are approximate values computed in double precision; except for θ² they are not certified.
 
-The function −log cos θ was used by Bertrand [4] as the cost between a direction and a normal, when he solved the problem of finding a convex body with prescribed curvature by optimal mass transport. For small θ it is nearly θ²/2, and it becomes infinite at the right angle. Near the sphere the two differ only by the constant factor 1/2, but for thin shapes the answers part. **Measured by −log cos θ, the sphere is the only spheroid whose centre does not move.**
+The function −log cos θ was used by Bertrand [4] as the cost between a direction and a normal, when he solved the problem of finding a convex body with prescribed curvature by optimal mass transport. For small θ it is nearly θ²/2, and it becomes infinite at the right angle. Near the sphere the two differ, to leading order, only by the constant factor 1/2, but for thin shapes the answers part. **Measured by −log cos θ, the sphere is the only spheroid whose centre does not move.**
 
 ![](p5en_fig3_threshold.pdf){width=92%}
 
@@ -413,7 +413,7 @@ This work was carried out by one author and several AI systems with divided role
 - **Auditing** (Claude, Claude Opus 5.6, Anthropic): audit of derivations, code and results, numerical experiments, drafting of this manuscript.
 - **Literature** (Perplexity): search for earlier work.
 
-The auditing role also wrote the manuscript, so the audit is not independent of it. Drafts were read, besides the design and implementing roles, by Gemini (Google), Muse (Meta) and Copilot (Microsoft), which took no part in the computation or the writing, and their comments were taken into account. This is not external peer review. The paper has not yet been peer reviewed.
+The auditing role also wrote the manuscript, so the audit is not independent of it. Drafts were read, besides the design and implementing roles, by Gemini (Google), Muse (Meta) and Copilot (Microsoft), which took no part in the interval computation of this paper or in the writing, and their comments were taken into account. The computation and the example that Copilot contributed as a reader are described in Sections 6 and 7. This is not external peer review. The paper has not yet been peer reviewed.
 
 No AI system is an author. The author checked the complete Japanese manuscript and approved its publication on 28 December 2026. The auditing role translated this English version from the approved Japanese version.
 
