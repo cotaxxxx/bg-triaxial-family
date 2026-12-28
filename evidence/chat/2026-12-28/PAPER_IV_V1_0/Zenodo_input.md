@@ -5,7 +5,7 @@ DOI：DOIPLACEHOLDER
 **Resource type**：Publication / Preprint
 
 **Title**
-What Stays and What Leaves: Dividing the Flow of an Angle Energy on Triaxial Ellipsoids
+What Stays and What Leaves: Where Points Go under an Angle Energy on Triaxial Ellipsoids
 
 **Publication date**：2026-12-28
 
@@ -35,7 +35,7 @@ Files: the paper (PDF), a reproduction archive (bundles, assembly document, audi
 
 **Description（日本語。英語の下に続けて貼る）**
 
-とどまるもの、出ていくもの ― 三軸楕円体の角度エネルギーの流れを分ける
+とどまるもの、出ていくもの ― 三軸楕円体の角度エネルギーが決める、点の行き先
 
 凸体の内部の点から表面を見回し、視線と表面の法線とのずれの角を二乗し、点を頂点として表面へ広がる細い錐の体積を重みにして平均した量を、角度エネルギーと呼ぶ。この連作の論文 III は、三本の軸の長さが違ってもよい楕円体について、この量の停留点がどこに何個あるかを決めた。停留点はすべて、最長軸に垂直で中心を通る切り口の円板の上にある。本論文は、そこから先を問う。円板の一点から、角度エネルギーがいちばん速く減る向きへ進み続けると、どこへ着くか。
 
