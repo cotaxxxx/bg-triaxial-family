@@ -1,0 +1,5 @@
+left end: P in [-5.072813412099e-17, -5.072813409514e-17], half-width 2^-86.0, B half-width 2^-125.4
+right end: P in [3.388128089474e-17, 3.388128092059e-17], half-width 2^-86.0, B half-width 2^-125.4
+mode production
+cpu {"table": 0.017, "A_left": 0.016, "B_left": 0.227, "A_right": 0.013, "B_right": 0.229, "check": 0.394}
+RUN PASS

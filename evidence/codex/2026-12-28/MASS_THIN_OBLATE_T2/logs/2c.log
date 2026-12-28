@@ -1,0 +1,64 @@
+1  honest records
+ok    shapes 1/200 (left) and 1/100 (right)   -> PASS
+        left end: P in [-7.975004631129e-08, -7.975004631129e-08], half-width 2^-86.0, B half-width 2^-125.4
+        right end: P in [3.095519789176e-07, 3.095519789176e-07], half-width 2^-86.0, B half-width 2^-125.4
+ok    centres of A and B at 1/200   -> difference 6.7e-55
+ok    centres of A and B at 1/100   -> difference 4.2e-54
+ok    A and B overlap at 1/3
+ok    series branch contains arctan(w)/w on [0,49/100]
+ok    series branch contains arctan(w)/w on [0,1/1000000]
+ok    remainder bound M at the test shapes   -> 13.98, 7.20
+ok    hypotheses of the remainder at the production shapes (no integral evaluated)   -> 8.08
+2  damaged programs
+ok    sign of the integrand reversed in A   -> INVALID: the two paths are disjoint at the left end
+ok    sign of delta reversed in A   -> INVALID: the two paths are disjoint at the left end
+ok    pair averaged with equal weights in A   -> INVALID: the two paths are disjoint at the left end
+ok    sign reversed in both paths alike   -> REFUTED: a certified sign is opposite to the one required
+ok    endpoints exchanged in the records   -> INVALID: A: shape
+ok    endpoints exchanged in the request   -> INVALID: shapes: order
+ok    remainder left out of the sum in A   -> INVALID: A: total is not sum plus remainder
+ok    remainder too small in A   -> INVALID: A: total is not sum plus remainder
+ok    remainder left out in B   -> INVALID: B: remainder
+ok    series cut at 8 terms in B   -> INVALID: B: width
+ok    two nodes exchanged   -> INVALID: weights: do not belong to the nodes
+ok    two weights exchanged   -> INVALID: weights: do not belong to the nodes
+ok      the same, with the honest table written down   -> INVALID: the two paths are disjoint at the left end
+ok    one node used twice, one missing   -> INVALID: nodes: brackets not disjoint and increasing
+ok      the same, with the honest table written down   -> INVALID: the two paths are disjoint at the left end
+ok    one node moved by 2^-60   -> INVALID: nodes: no sign change
+ok    47 nodes instead of 48   -> INVALID: table size
+ok      the same, with the honest table written down   -> INVALID: A: panels
+3  damaged records
+ok    one panel deleted   -> INVALID: A: panels
+ok    one panel replaced by its neighbour   -> INVALID: A: total is not sum plus remainder
+ok    recorded remainder set to zero   -> INVALID: remainder: not the 2^-86 of the design
+ok    total shifted   -> INVALID: A: total is not sum plus remainder
+ok    one box of B deleted   -> INVALID: B: coverage
+ok    tail of one box of B set to zero   -> INVALID: B: remainder
+ok    path B missing   -> INVALID: missing B
+ok    path A recorded twice instead of B   -> INVALID: malformed record: KeyError('bits')
+ok    wide but honest interval is UNDECIDED, not PASS   -> UNDECIDED: half-width line missed
+ok    sign line missed is UNDECIDED, not PASS   -> UNDECIDED: sign line missed
+4  lock and approval
+ok    production shape locked in primary   -> production window is locked: Judge approval required
+ok    production shape locked in primary   -> production window is locked: Judge approval required
+ok    production shape locked in second   -> production window is locked: Judge approval required
+ok    production shape locked in second   -> production window is locked: Judge approval required
+ok    complete approval text accepted
+ok    approval without line 1   -> ValueError approval line APPROVE
+ok    approval without line 2   -> ValueError approval line BUNDLE
+ok    approval without line 3   -> ValueError approval line FROZEN
+ok    approval without line 4   -> ValueError approval line DESIGN_SHA256
+ok    approval without line 5   -> ValueError approval line CPU_SECONDS
+ok    approval with a line twice   -> ValueError approval line APPROVE
+ok    approval of another bundle   -> ValueError approval line BUNDLE
+ok    frozen folder accepted
+ok    changed file in the frozen folder   -> ValueError frozen files
+ok    extra file in the frozen folder   -> ValueError frozen files
+ok    second use of the once-only marker   -> FileExistsError [Errno 17] File exists
+ok    run.py refuses a missing approval   -> ValueError: --bundle: 40 hex digits
+ok    run.py refuses a false approval   -> ValueError: HEAD or parent
+ok    run.py --test, then check.py on its folder
+        files: A_left.json(17376) A_right.json(17364) B_left.json(27101) B_right.json(23878) SHA256SUMS(466) table.json(16054) RUN.json
+ok    check.py refuses a changed output file
+ALL OK
