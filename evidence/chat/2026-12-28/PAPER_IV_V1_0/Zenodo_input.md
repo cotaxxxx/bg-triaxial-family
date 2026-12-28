@@ -1,6 +1,6 @@
 # Zenodo 入力文（第4論文）
 
-DOI：DOIPLACEHOLDER
+DOI：10.5281/zenodo.25728481
 
 **Resource type**：Publication / Preprint
 
