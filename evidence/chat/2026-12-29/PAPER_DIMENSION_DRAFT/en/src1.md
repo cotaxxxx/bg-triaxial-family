@@ -2,7 +2,7 @@
 title: "One More Dimension, Two More Points"
 subtitle: "The Angle Measured by a Logarithm, and the Stationary Points of Ellipsoids in Every Dimension"
 author: "Katsushi Furuta (DAYBREAK) · ORCID 0009-0005-3129-8043"
-date: "VERSIONPLACEHOLDER · 29 December 2026 · DOIPLACEHOLDER"
+date: "VERSIONPLACEHOLDER · 30 December 2026 · DOIPLACEHOLDER"
 ---
 
 ## Abstract
