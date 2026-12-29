@@ -1,0 +1,5 @@
+d=3 TS=2.4142 TC=5.7760 monotone 60/60 endsigns 60/60 membership 300/300 (in M_d: 135) paths 25/25
+d=4 TS=4.4215 TC=9.1407 monotone 60/60 endsigns 60/60 membership 300/300 (in M_d: 65) paths 25/25
+d=5 TS=6.8502 TC=13.0003 monotone 60/60 endsigns 60/60 membership 300/300 (in M_d: 18) paths 25/25
+d=6 TS=9.6269 TC=17.2961 monotone 60/60 endsigns 60/60 membership 300/300 (in M_d: 17) paths 25/25
+d=8 TS=16.0678 TC=27.0412 monotone 60/60 endsigns 60/60 membership 300/300 (in M_d: 4) paths 25/25
