@@ -9,6 +9,7 @@ get 1aab7776 1aab777_answer_before_opening $CC/LOG_COST_DIMENSION_CHECK
 get 368cac5c 368cac5_check_design $CC/LOG_COST_DIMENSION_CHECK
 get ef7cd080 ef7cd08_review_v0_2_checking_role $CC/DIMENSION_DRAFT_REVIEW
 get a7337933 a733793_review_section7_checking_role $CC/PAPER_DIMENSION_SECTION7_V0_4
+get b43a4aaa b43a4aa_check_theorem6_and_english_checking_role $CC/PAPER_DIMENSION_EN_REVIEW
 [ -n "$2" ] && [ "$2" != - ] && get $2 ${2:0:7}_review_english_checking_role $CC/PAPER_DIMENSION_EN_REVIEW
 [ -n "$3" ] && [ "$3" != - ] && get $3 ${3:0:7}_review_english_design_role $AS/PAPER_DIMENSION_EN_REVIEW
 H=$(git rev-parse HEAD); get $H ${H:0:7}_audits_rulings_drafts $CH/DIMENSION_PREP $CH/PAPER_DIMENSION_DRAFT $CH/SHAPE_FLOW_PREP/MAX_COUNT_REGION_PROOF_CODEX_AS_RECEIVED.md
@@ -31,7 +32,7 @@ Every directory whose name begins with seven hexadecimal digits holds files exac
 | \`628af80_design/\` | the first complete proof (design role) |
 | \`1aab777_answer_before_opening/\` | answer of the checking role, recorded before opening the design; formula (3) of the paper is here |
 | \`368cac5_check_design/\` | independent check of the design |
-| \`ef7cd08_...\`, \`a733793_...\` | reviews of the drafts by the checking role |
+| \`ef7cd08_...\`, \`a733793_...\`, \`b43a4aa_...\` | reviews of the drafts by the checking role |
 | \`*_review_english_*/\` | reviews of the English version |
 | \`${H:0:7}_audits_rulings_drafts/\` | first trial, audits, rulings, requests, drafts, the design role's reviews with the proofs of Theorems 5 and 6, comments of outside readers |
 

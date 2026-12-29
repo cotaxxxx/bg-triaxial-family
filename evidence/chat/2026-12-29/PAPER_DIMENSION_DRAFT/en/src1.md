@@ -45,7 +45,7 @@ The earlier paper studied the distance term in three dimensions in polar coordin
 
 **One island.** If shapes are described by the ratios of their semi-axes, the set of all shapes becomes a map on which each point stands for one ellipsoid. Colour the shapes that have the largest number of stationary points. Does the colour appear on several separate islands? If it did, one could not pass from one island to another without changing the number on the way. The answer is that in every dimension there is one island (Theorem 6). With each new dimension the number of stationary points grows by two, but the shapes with the largest number always hang together. For smaller numbers, in three and more dimensions, the shapes always fall into two or more separate parts (Proposition 2, Figure 4).
 
-**Plan.** Section 2 defines the quantity and splits it in two. Section 3 brings the distance term into a single formula. Section 4 confines the stationary points to the axes and counts them. Section 5 shows that all the numbers do occur. Section 6 treats semi-axes of equal length. Section 7 studies which shapes have 2d − 1 points, and how these shapes hang together. Section 8 discusses earlier work, and Section 9 the scope and the open problems.
+**Plan.** Section 2 defines the quantity and splits it in two. Section 3 brings the distance term into a single formula. Section 4 confines the stationary points to the axes and counts them. Section 5 shows that all the numbers do occur. Section 6 treats semi-axes of equal length. Section 7 studies which shapes have 2d − 1 points, and shows that they form a connected set. Section 8 discusses earlier work, and Section 9 the scope and the open problems.
 
 What is proved are the theorems, propositions and lemmas. The figures, and the values called approximate, come from floating-point computation.
 
@@ -131,7 +131,7 @@ Since 2(β + 1) = d, this is (6).
 
 @@15
 
-Here $\mathbb E_N$ is the mean over the direction N. The two means may be interchanged because $\mathbb E\bigl|\log|N\cdot L(q-Z)|\bigr|\le\mathbb E\bigl|\log|L(q-Z)|\bigr|+\mathbb E\bigl|\log|N\cdot e_1|\bigr|<\infty$. Since J′ is bounded, we may differentiate inside the mean, and (6) gives
+The constant here does not depend on q, and $\mathbb E_N$ is the mean over the direction N. The two means may be interchanged because $\mathbb E\bigl|\log|N\cdot L(q-Z)|\bigr|\le\mathbb E\bigl|\log|L(q-Z)|\bigr|+\mathbb E\bigl|\log|N\cdot e_1|\bigr|<\infty$. Since J′ is bounded, we may differentiate inside the mean, and (6) gives
 
 @@16
 

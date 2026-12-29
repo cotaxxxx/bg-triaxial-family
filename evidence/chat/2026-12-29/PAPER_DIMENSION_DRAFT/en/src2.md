@@ -44,7 +44,7 @@ Subtract 1/(d − 1). Since $G_d$ decreases strictly, $G_d(s)>S_d\ge0$ for s < 1
 **Theorem 2.** For an ellipsoid in d dimensions (d ≥ 2) whose semi-axes all have different lengths, the following hold.
 
 1. The stationary points are the centre and one pair on each axis with $C_i>0>S_i$, and there are no others. The longest axis carries none besides the centre. So their number is odd and at most 2d − 1.
-2. The numbers of the axes with pairs form an unbroken run within 1, …, d − 1.
+2. The labels of the axes with pairs form an unbroken run within 1, …, d − 1.
 3. The pair on the i-th axis consists of nondegenerate saddles of index i. If two axes both carry pairs, the pair on the longer axis is farther from the centre.
 4. The Hessian matrix at the centre is diag($C_1,\dots,C_d$). If $C_1>0$, the centre is a nondegenerate minimum. Otherwise it is a saddle (a degenerate saddle if some $C_j$ is 0). The index of the centre is the number of negative $C_j$. At most one $C_j$ is 0.
 5. There is no maximum anywhere.
@@ -65,7 +65,7 @@ By (10) this is negative if $l_j<l_i$ and positive if $l_j>l_i$. The mixed secon
 
 @@28
 
-so the value goes down to fourth order there, and it goes up on the longest axis. So the centre is a saddle when $C_1=0$ as well.
+so the value decreases at fourth order there, and it increases on the longest axis. So the centre is a saddle when $C_1=0$ as well.
 
 5: Both at the centre and at the pairs, the value increases in the direction of the longest axis. ∎
 
@@ -97,9 +97,9 @@ so the value goes down to fourth order there, and it goes up on the longest axis
 
 (iv) The long group is the longest. The ellipsoid is not a ball, so the inequality in part 3 of Lemma 2 is strict, and S > 0.
 
-Now all signs are in place, without equality. There are finitely many of them, and each depends continuously on the semi-axes; so they do not change when the lengths within the three groups are shifted slightly so as to become all different. With $i_1=1$ and $i_2=m$ the number is 2m + 1, which for m = d − 1 is 2d − 1. ∎
+Now all the required strict inequalities hold. There are finitely many of them, and each depends continuously on the semi-axes; so they do not change when the lengths within the three groups are shifted slightly so as to become all different. With $i_1=1$ and $i_2=m$ the number is 2m + 1, which for m = d − 1 is 2d − 1. ∎
 
-All the conditions used are inequalities without equality. So each number occurs not just by accident for a single shape; it persists when the shape is changed slightly.
+All the conditions used are strict inequalities. So each number occurs not just by accident for a single shape; it persists when the shape is changed slightly.
 
 ## 6 Semi-axes of equal length
 
@@ -113,11 +113,11 @@ Let the different lengths be $a_1<\cdots<a_M$, let $W_j$ be the space spanned by
 
 *Proof.* By (10) the nonzero coordinates of a stationary point belong to a single group. F does not change under rotations within $W_j$, so it suffices to look at one axis, where Lemma 2 applies. For the types, rotate the point within $W_j$ to $\sqrt{s_{(j)}}\,e_i$, where $l_i=a_j$, and compute as in part 3 of Theorem 2. For every other axis $e_m$ in $W_j$ we have $c_m(q)-c_i(q)=0$, and these axes span the tangent space. The eigenvalue along the i-th axis is negative, and the signs for the other groups follow from (10). ∎
 
-The type of the centre is as in part 4 of Theorem 2, and for the same reason, by parts 2 and 3 of Lemma 2. If there is a group with $C_{(j)}=0$, the value of F goes down to fourth order in every direction of that group. (A group with $C_{(j)}<0$ counts $\nu_j$ times; at most one group has $C_{(j)}=0$.)
+The type of the centre is as in part 4 of Theorem 2, and for the same reason, by parts 2 and 3 of Lemma 2. If there is a group with $C_{(j)}=0$, F decreases at fourth order in every direction of that group. (A group with $C_{(j)}<0$ counts $\nu_j$ times; at most one group has $C_{(j)}=0$.)
 
 Whatever the multiplicities, the groups with stationary points other than the centre form an unbroken run when numbered from the shortest. Every run within 1, …, M − 1, which leaves out the longest group, does occur, and so does the empty case. The proof is that of part 2 of Theorem 2 and of Theorem 3, with the numbers of axes read as numbers of groups; the lengths within a group are kept equal, and the lengths are shifted group by group. For the shape (1, …, 1, T), for example, a whole sphere of dimension d − 2 is stationary when T lies in a certain range. For the ball there is only the centre, which is then a nondegenerate global minimum.
 
-Spheres of dimension two or more appear first in four dimensions. For spheroids in three dimensions, the corresponding set was a circle in the equatorial plane, strictly inside the body. In four dimensions, a set of stationary points in the form of the surface of a ball floats inside the ellipsoid.
+Spheres of dimension two or more appear first in four dimensions. For prolate spheroids in three dimensions, the corresponding set, when present, was a circle in the equatorial plane, strictly inside the body. In four dimensions, a set of stationary points in the form of the surface of a ball floats inside the ellipsoid.
 
 ## 7 Where the thresholds lie
 
@@ -166,27 +166,27 @@ Together with Proposition 1, this shows what a shape with 2d − 1 points looks 
 
 Suppose two shapes both have 2d − 1 stationary points. Can one be deformed little by little into the other while this number is kept? It always can.
 
-**Theorem 6.** Order the semi-axes by length and normalise the size by $l_d=1$. The set $\mathcal M_d$ of all shapes with different semi-axes that have 2d − 1 stationary points is homeomorphic to $\mathbb R^{d-1}$. In particular it is connected, and any two shapes in it can be deformed continuously into each other while the number 2d − 1 is kept. The same holds if the volume is normalised instead of the size.
+**Theorem 6.** Order the semi-axes from the shortest to the longest and normalise the longest by $l_d=1$. The set $\mathcal M_d$ of all shapes whose semi-axes all have different lengths and which have 2d − 1 stationary points is homeomorphic to $\mathbb R^{d-1}$. In particular it is connected, and any two shapes in it can be deformed continuously into each other while the number 2d − 1 is kept. The same holds if the volume is fixed instead of the longest semi-axis.
 
-*Proof.* The condition is that $C_i>0>S_i$ on every axis except the longest. By part 2 of Lemma 2, the smallest $C_i$ in this range is $C_1$ and the largest $S_i$ is $S_{d-1}$, so the condition is the same as
+*Proof.* The condition is that $C_i>0>S_i$ on every axis except the longest. By part 2 of Lemma 2, among these axes the smallest $C_i$ is $C_1$ and the largest $S_i$ is $S_{d-1}$, so the condition is the same as
 
 @@35
 
-By Proposition 1, $1/T_C<l_1\le l_{d-1}<1/T_S$ on $\mathcal M_d$. For d = 2, $\mathcal M_2$ is the interval (1/3, 1). From now on let d ≥ 3; then $T_S>1$.
+By Proposition 1, $1/T_C<l_1\le l_{d-1}<1/T_S$ on $\mathcal M_d$. For d = 2, $\mathcal M_2$ is the interval (1/3, 1). From now on let d ≥ 3; then $T_S>1$, since $S=\frac{d-2}{2(d-1)}>0$ at T = 1.
 
 *Coordinates.* Choose the length a of the shortest semi-axis with $1/T_C<a<1/T_S$, fix the relative positions $0=\eta_1<\eta_2<\cdots<\eta_{d-1}=1$ of the d − 1 short ones, and put
 
 @@36
 
-Here h is the difference in length between axis d − 1 and the shortest axis. When h increases, the ratios $l_j/l_1$ (1 < j < d) seen from the shortest axis increase, and $l_d/l_1$ does not change; so by part 4 of Lemma 2, $C_1$ decreases strictly. Seen from axis d − 1, the ratios of all the other axes to it decrease, so $S_{d-1}$ increases strictly. Hence the smaller of $C_1$ and $-S_{d-1}$, which we call E, decreases strictly with h.
+Here h is the difference in length between axis d − 1 and the shortest axis. Note that (11) depends only on the ratios $l_j/l_i$. When h increases, the ratios $l_j/l_1$ (1 < j < d) seen from the shortest axis increase, and $l_d/l_1$ does not change; so by part 4 of Lemma 2, $C_1$ decreases strictly. Seen from axis d − 1, the ratios of all the other axes to it decrease, so $S_{d-1}$ increases strictly. Hence the smaller of $C_1$ and $-S_{d-1}$, which we call E, decreases strictly with h.
 
-*A single threshold.* The shape with h = 0 is, after scaling, (1, …, 1, 1/a), and since $T_S<1/a<T_C$ we have E > 0 there. At $h=1/T_S-a$ we have $l_{d-1}=1/T_S$. If $l_1,\dots,l_{d-2}$ had this length too, $S_{d-1}$ would be 0; they are in fact shorter, so $S_{d-1}>0$ and E < 0. So there is exactly one h with E = 0, which we write $H(a,\eta)$. Condition (14) holds with all semi-axes different exactly for $0<h<H(a,\eta)$ (at h = 0 the semi-axes are not all different). Since E is continuous and strictly decreasing in h, H is continuous as well.
+*A single threshold.* The shape with h = 0 is, after scaling, (1, …, 1, 1/a), and since $T_S<1/a<T_C$ we have E > 0 there. At $h=1/T_S-a$ we have $l_{d-1}=1/T_S$. If $l_1,\dots,l_{d-2}$ had this length too, $S_{d-1}$ would be 0; they are in fact shorter, so $S_{d-1}>0$ and E < 0. So there is exactly one h with E = 0, which we write $H(a,\eta)$. Condition (14) holds with all semi-axes different exactly for $0<h<H(a,\eta)$ (at h = 0 the semi-axes are not all different). Since the $C_i$ and $S_i$ of (12) are continuous in the semi-axes, E is jointly continuous in (a, η, h); as it is also strictly decreasing in h, H is continuous.
 
-*Homeomorphism.* Let Δ be the range of η. With t = h/H(a, η), the triples (a, η, t) correspond one to one to the shapes in $\mathcal M_d$, continuously in both directions. Hence
+*Homeomorphism.* Let Δ be the range of η. With t = h/H(a, η), the triples (a, η, t) correspond one to one to the shapes in $\mathcal M_d$, continuously in both directions; the inverse is given by $a=l_1$, $h=l_{d-1}-l_1$, $\eta_i=(l_i-l_1)/h$ and $t=h/H(a,\eta)$. Hence
 
 @@37
 
-Here Δ is described by the d − 2 positive differences $\eta_{i+1}-\eta_i$, whose sum is 1, so it is homeomorphic to $\mathbb R^{d-3}$ (a single point for d = 3). The range of (a, η, t) is convex, so the segment between two shapes gives the path of deformation. Scaling the whole ellipsoid does not change the number of stationary points, so the volume can be kept constant along the path. ∎
+Here Δ is described by the d − 2 positive differences $\eta_{i+1}-\eta_i$, whose sum is 1, so it is homeomorphic to $\mathbb R^{d-3}$ (a single point for d = 3). The range of (a, η, t) is convex, so the segment joining the parameters (a, η, t) of two shapes gives a path of deformation. Finally, the rescaling $l\mapsto l/(l_1\cdots l_d)^{1/d}$ is a homeomorphism from the shapes with $l_d=1$ onto the shapes with normalised volume, and it does not change the number of stationary points. So the same holds when the volume is normalised. ∎
 
 ![](p7en_fig4_island.pdf){width=62%}
 
@@ -194,7 +194,7 @@ Here Δ is described by the d − 2 positive differences $\eta_{i+1}-\eta_i$, wh
 
 Only the largest number gives a single connected region.
 
-**Proposition 2.** Let d ≥ 3 and 0 ≤ m ≤ d − 1. The set of all shapes with different semi-axes that have 2m + 1 stationary points falls into at least d − m parts that are separated from each other.
+**Proposition 2.** Let d ≥ 3 and 0 ≤ m ≤ d − 1. The set of all shapes whose semi-axes all have different lengths and which have 2m + 1 stationary points falls into at least d − m parts that are separated from each other.
 
 *Proof.* The m axes with pairs form an unbroken run; let k (0 ≤ k ≤ d − 1 − m) be the number of shorter axes before it. For m = 0 let k be the number of i < d with $C_i\le0$. In both cases, since $C_i$ and $S_i$ increase with i and $S_i<C_i$, we have
 
@@ -241,7 +241,7 @@ This research was carried out by one author and several AI systems with separate
 
 The three roles arrived at the same 2d − 1 by different routes. The proof of the design role used three separate formulas for the directions, for the axes, and for the order of the axes. Formula (3) of the checking role did all three at once, and the text is built on it. The audit role also wrote the manuscript, so the audit is not independent of the manuscript. Version 0.2 of the Japanese draft was read separately by the checking role and the design role. Since formula (3) is the checking role's own, the design role verified its proof line by line.
 
-Propositions 1 and 2 and Theorems 5 and 6 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. Theorem 6 was found and proved by the design role when reading the English version, and verified by the audit role. Proposition 2 was noticed by the audit role when drawing Figure 4, and proved by it. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. ENGLISHNOTE
+Propositions 1 and 2 and Theorems 5 and 6 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. Theorem 6 was found and proved by the design role when reading the English version, and verified by the audit role and, line by line, by the checking role. Proposition 2 was noticed by the audit role when drawing Figure 4, and proved by it. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) was made separately by Gemini and by the checking role. The paper has not been externally refereed. ENGLISHNOTE
 
 AI systems are not authors.
 
@@ -258,6 +258,7 @@ Repository: <https://github.com/cotaxxxx/bg-triaxial-family>
 | review of draft v0.2 by the design role, with the proof of Theorem 5 | `a3b73b8b3a1e3f807ee887f002d848b87122d13f` |
 | review of Section 7 of draft v0.4 by the checking role | `a7337933590bf48bdcb55a953069d19164366329` |
 | review of the English version by the design role, with the proof of Theorem 6 | `be7910b5dcf443d945a83b61573063297d754942` |
+| check of Theorem 6 and the English version by the checking role | `b43a4aaab8ff2ce33803b5207344eb5c79aac498` |
 
 No computer calculation is used in the proofs. Only the figures and the approximate values come from floating-point computation.
 
