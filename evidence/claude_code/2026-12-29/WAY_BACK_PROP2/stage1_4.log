@@ -1,0 +1,14 @@
+shapes 4000: sign(g_2)!=sign(a_2): 0  min g_2/a_2 0.0006222960124351248
+paths 40 a_2 changed sign: 0 | negative: 22 positive: 18 claim violated: 0
+positive case: a_2(T), 1-s_2 at the maximum of X, T - time of the maximum
+  0.0607  6.68e-07  1.11e-05
+  0.1461  1.34e-03  1.08e-02
+  0.1869  3.29e-03  2.34e-02
+  0.3684  2.52e-02  1.24e-01
+  0.5504  4.22e-02  1.89e-01
+  0.6086  4.84e-02  2.10e-01
+  0.7116  5.48e-02  2.33e-01
+  0.9305  6.86e-02  2.77e-01
+  1.8178  7.55e-02  3.02e-01
+rate formula vs differences of log X, worst: 4.781737422711405e-05
+maximum closer to T than the time grid (all have a_2>0): a_2(T), 1-s_2 at the maximum, rate at 1-s_2=1e-300, decreasing from there on
