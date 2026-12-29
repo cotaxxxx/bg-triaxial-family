@@ -35,6 +35,21 @@ def scale(a):                                 # the scale z of the earlier paper
 LAM, EPS = 10, .02
 def other(a): e = np.exp(-LAM * (a - a.min())); return 1 / 3 - e / e.sum() + EPS * grad(a)
 
+def fig0():                                   # five moments of fig1's way: side view, and the section across the longest axis
+    T = 4; sol = back((1, 1.4, 60), T=T)[2]; tm = (1.0, 1.64, 2.1, 2.63, 4.0); fig, ax = plt.subplots(2, 5, figsize=(7.4, 3.3), gridspec_kw=dict(height_ratios=(.62, 1)))
+    for k, t in enumerate(tm):
+        a = sol(t); l = np.exp(a); c, s = C(a), S(a); n = 1; u, v = ax[:, k]
+        u.add_patch(matplotlib.patches.Ellipse((0, 0), 2 * l[2] / l[2], 2 * l[1] / l[2], fc="#e3e7ea", ec=GR, lw=.9)); u.set_xlim(-1.12, 1.12); u.set_ylim(-1.05, 1.05)
+        q = l[:2] / l[1]; v.add_patch(matplotlib.patches.Ellipse((0, 0), 2 * q[0], 2, fc="#e3e7ea", ec=GR, lw=.9)); v.plot(0, 0, "o", color="k", ms=4)
+        for i, col, m in ((1, GN, "o"), (0, OR, "s")):
+            if c[i] > 0 > s[i]:
+                r = np.sqrt(brentq(lambda z: A(a, z)[i] - B(z, 3), 0, 1)) * q[i]; n += 2; p = np.array([-r, r]); v.plot(*((p * 0, p) if i else (p, p * 0)), m, color=col, ms=6, ls="none"); print("fig0", t, "axis", i, "fraction", round(r / q[i], 3))
+        print("fig0", t, "semi-axes", l.round(3), "points", n); v.set_xlim(-1.12, 1.12); v.set_ylim(-1.12, 1.12); v.set_xlabel(f"{n} 個", fontsize=11, labelpad=2)
+        for x in (u, v): x.set_aspect("equal"); x.set_xticks([]); x.set_yticks([]); [z.set_visible(False) for z in x.spines.values()]
+    ax[0, 0].set_ylabel("横から見る"); ax[1, 0].set_ylabel("輪切りの中")
+    h = [plt.Line2D([], [], color=k, marker=m, ls="none", ms=6, label=n) for k, m, n in (("k", "o", "中心（いつもある）"), (GN, "o", "中間軸の対"), (OR, "s", "最短軸の対"))]
+    fig.legend(handles=h, loc="lower center", ncols=3); fig.tight_layout(rect=(0, .08, 1, 1), h_pad=.4, w_pad=.6); fig.savefig("wb_fig0_story.pdf"); fig.savefig("/tmp/fig0.png", dpi=130); plt.close(fig)
+
 def fig1():
     T = 4; t, X, sol = back((1, 1.4, 60), T=T); fig, (p, q) = plt.subplots(1, 2, figsize=(7.4, 3.1))
     for i, (c, n) in enumerate(((OR, "最短軸"), (GN, "中間軸"), (BL, "最長軸"))): p.plot(t, np.exp(X[:, i]), color=c, lw=1.8, label=n)
@@ -76,4 +91,4 @@ def fig2():
         x.set_title("–".join(map(str, n)), fontsize=8.5); x.set_xlim(.4, 6.6); x.set_ylim(-.6, 2.6); x.set_xticks(range(1, 7)); x.tick_params(axis="y", length=0)
     ax[0].set_yticks(range(3)); ax[0].set_yticklabels(["最短軸", "三番目に\n長い軸", "二番目に\n長い軸"]); ax[2].set_xlabel("出来事の順番"); print("fig2 words", seen, len(set(seen))); fig.tight_layout(w_pad=.8); fig.savefig("wb_fig2_orders.pdf"); plt.close(fig)
 
-if __name__ == "__main__": fig1(); fig2(); fig3()
+if __name__ == "__main__": fig0(); fig1(); fig2(); fig3()
