@@ -6,3 +6,5 @@
 肩書は「実験技師」、英語は Experimental Engineer、置く場所は謝辞の署名だけ。次は英語版。
 
 英語の題名（2026-12-29、カードで裁定）：The Ruler That Untangles: Measure the Angle by a Logarithm, and the Stationary Points of an Ellipsoid Can Be Counted by Hand
+
+09:27 JST：著者の指示で、謝辞の終わりに AI への一文を加えた（v0.8）。ほかは v0.7 と同じ。
