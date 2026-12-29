@@ -19,7 +19,7 @@ All proofs are by hand; none is computer-assisted. The key is that, up to a cons
 
 Earlier papers of this series answered the question for the average of the square θ² of the angle (the angle energy): Paper I [1] for spheroids, Papers II and III [2, 3] for triaxial ellipsoids. The answer of Paper III was "one, three, five". But the proof needed a large computation, and the shapes covered were limited to a fixed range.
 
-**Changing the ruler.** The present paper changes only the way of measuring. In place of θ² we use −log cos θ. For small θ it is almost the same as θ²/2; as θ approaches a right angle it grows without bound. It is the same function as the cost with which Oliker and Bertrand solved, as a problem of optimal transport, the construction of convex bodies with prescribed curvature [4, 5]. In an earlier paper [6] we saw that θ² and −log cos θ give different answers when the density is tilted.
+**Changing the ruler.** The present paper changes only the way of measuring. In place of θ² we use −log cos θ. For small θ it is almost the same as θ²/2; as θ approaches a right angle it grows without bound. It is the same function as the cost with which Oliker and Bertrand solved, by optimal transport, the problem of constructing convex bodies with prescribed curvature [4, 5]. In an earlier paper [6] we saw that θ² and −log cos θ give different answers when the density is tilted.
 
 Three things happened when the ruler was changed.
 
@@ -39,9 +39,9 @@ After averaging, and apart from a constant that does not depend on the place of 
 
 **Figure 1.** (a) The distance r from the point to a point of the surface, the distance h to the tangent plane, and the angle θ. (b) The body is divided into cones that have equal volumes when seen from the centre, and is then viewed from a displaced point. The darker a cone, the more it has thickened. Schematic cross-sections.
 
-**From experiment to proof.** This series has been carried out in the spirit of experimental mathematics: try things on a computer, form conjectures from what appears, doubt them, and prove what deserves a proof [14]. The present paper, too, began with a trial computation with the ruler changed. For spheroids four axis ratios appeared at which the pattern of stationary points changes. One of them read as about 2.5. When it was proved, it turned out to be exactly $1+\sqrt2=2.414\ldots$. At this borderline shape the gradient dies out very slowly on the way to the surface (Section 8), and the reading of the trial had been off. The experiment told us what to prove; the proof decided the answer. We therefore keep the border between experiment and proof clearly marked. What is proved are the theorems and lemmas. The figures, and the values called approximate, belong to the side of experiment.
+**From experiment to proof.** This series has been carried out in the spirit of experimental mathematics: try things on a computer, form conjectures from what appears, doubt them, and prove what deserves a proof [14]. The present paper, too, began with a trial computation with the ruler changed. For spheroids four axis ratios appeared at which the pattern of stationary points changes. One of them read as about 2.5. When it was proved, it turned out to be exactly $1+\sqrt2=2.414\ldots$. At this borderline shape the gradient dies out very slowly on the way to the surface (Section 8), and this is why the trial reading was off. The experiment told us what to prove; the proof decided the answer. We therefore keep the border between experiment and proof clearly marked. What is proved are the theorems and lemmas. The figures, and the values called approximate, belong to the side of experiment.
 
-**Plan.** Section 2 splits the quantity in two. Section 3 solves the ellipse in the plane, where everything fits into one-line formulas. Sections 4 to 6 treat triaxial ellipsoids, and Section 7 draws the map of shapes. Section 8 takes out the spheroids. Section 9 compares the result with the case of θ².
+**Plan.** Section 2 splits the quantity in two. Section 3 solves the ellipse in the plane, where everything fits into one-line formulas. Sections 4 to 6 treat triaxial ellipsoids, and Section 7 draws the map of shapes. Section 8 treats spheroids, the case of two equal axes. Section 9 compares the result with the case of θ².
 
 ## 2 The quantity, and how it splits in two
 
@@ -142,7 +142,7 @@ The circle is a borderline as well. As t approaches 1, the pair approaches the e
 
 ![](p6en_fig2_plane.pdf){width=100%}
 
-**Figure 2.** Stationary points of ellipses in the plane. When the ratio of the short axis to the long axis exceeds 1/3, a pair of passes appears on the short axis; it moves towards the edge as the ellipse approaches a circle, and for the circle it is gone from the interior. The positions follow (2).
+**Figure 2.** Stationary points of ellipses in the plane. When the ratio of the short axis to the long axis exceeds 1/3, a pair of saddles appears on the short axis; it moves towards the edge as the ellipse approaches a circle, and for the circle it is gone from the interior. The positions follow (2).
 
 ## 4 Triaxial ellipsoids: settling the direction
 
@@ -378,7 +378,7 @@ The types follow by the same computation as in Theorem 2. The Hessian at the cen
 
 ![](p6en_fig4_spheroid.pdf){width=88%}
 
-**Figure 4.** Positions of the stationary points of spheroids. Vertical: the position as a fraction of the distance from the centre to the surface. The thick line marks the range where the centre is a minimum, the dotted lines the ranges where it is a saddle. The figure comes from floating-point computation; it is approximate and is not used in the proofs.
+**Figure 4.** Positions of the stationary points of spheroids. Vertical: the position as a fraction of the distance from the centre to the surface. The thick line marks the range where the centre is a minimum, the dashed lines the ranges where it is a saddle. The horizontal scale is logarithmic. The figure comes from floating-point computation; it is approximate and is not used in the proofs.
 
 **From three axes to spheroids.** Fix y with $\lambda_3<y<\lambda_4$ and let x approach 1. By Theorem 3 both pairs are present when x is close enough to 1. $G_i$ is continuous in the axis ratios and s, and the limiting equation $G_e(s)=0$ has a single root, so the two pairs approach the same radius. At x = 1 the whole circle of that radius becomes stationary. In this way the 5 stationary points connect with "the centre and a circle" of the spheroid. If y is fixed at $\lambda_3$, then for x < 1 near 1 only the pair on the shortest axis is present, and it leaves through the surface as x → 1. If y is fixed at $\lambda_4$, only the pair on the middle axis is present, and it gathers at the centre as x → 1. In both cases no circle appears in the interior at x = 1.
 
@@ -390,7 +390,7 @@ $$
 
 Since $\sqrt{1-s+st^2}\ge t$, $A_i'(s)$ is bounded up to s = 1, and as δ = 1 − s → 0 we get $G_i(s)=\frac\delta4\log\frac1\delta+O(\delta)$.
 
-## 9 Comparison with the square
+## 9 Comparison with the squared angle
 
 We compare the case where the three semi-axes are all different. The coordinates (y, z) of shapes in Paper III correspond to (x, y) here.
 
@@ -442,7 +442,7 @@ To the author's knowledge, no earlier work counting the stationary points of thi
 
 ## Process and AI disclosure
 
-This research was carried out by one author and several AI systems with separate roles. The author posed the question, set the course of changing the way of measuring and examining the result, and decided which results to adopt; the author is responsible for the content. Design, checking and audit were assigned to AIs in separate conversations. One AI makes, the author judges, and another AI checks. The author calls this way of working the AI-I-AI Verification Cycle.
+This research was carried out by one author and several AI systems with separate roles. The author posed the question, decided to change the way of measuring and to study what follows, and decided which results to adopt; the author is responsible for the content. Design, checking and audit were assigned to AIs in separate conversations. One AI makes, the author judges, and another AI checks. The author calls this way of working the AI-I-AI Verification Cycle.
 
 - **Design** (ChatGPT Codex, GPT-6.3 Astra, OpenAI): proofs for spheroids and triaxial ellipsoids; a proof for the ellipse in the plane.
 - **Checking** (Claude Code, Claude Opus 5.6, Anthropic): independent check of the proofs. Before opening the design documents it derived the main conclusions itself and recorded them.
@@ -451,7 +451,7 @@ This research was carried out by one author and several AI systems with separate
 
 For the triaxial case the audit role wrote the outline of a separate proof before the design document existed, and kept it sealed. Design, checking and audit reached the same conclusion. The checking role, however, had already read the design document for spheroids, and so knew the choice of polar coordinates and the way the expression on the axes is divided. In the check for spheroids the definitions had been left out of the request by mistake, so the checking role saw the opening and the defining formulas of the design document before its own computation. For the ellipse in the plane the audit and design roles each wrote a proof without seeing the other's answer, and reached the same conclusion. The proof in the text is that of the audit role; formula (3) and the expression of the position of the pair in the original lengths are due to the design role. The checking role verified this proof from the text of the draft alone, without seeing the design role's proof or the separate proof written earlier by the audit role. The audit role also wrote the manuscript, so the audit is not independent of the manuscript.
 
-For version 0.3 of the Japanese draft the checking role rederived the formulas and proofs from the draft and compared the figures with the text; the design role checked the agreement with the designs and the comparison with Paper III. The parts changed in version 0.4 were checked once more by the checking role, and one error found there was corrected. The content of the earlier work and the bibliographic data were covered by neither check; the audit role examined them. The example in which the numbers differ between the two measures (Section 9) was found by the design role. The draft was also read by Gemini (Google), Muse (Meta) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The paper has not been externally refereed. This English version was translated from the approved Japanese text by the audit role and read by the design role.
+For version 0.3 of the Japanese draft the checking role rederived the formulas and proofs from the draft and compared the figures with the text; the design role checked the agreement with the designs and the comparison with Paper III. The parts changed in version 0.4 were checked once more by the checking role, and one error found there was corrected. The content of the earlier work and the bibliographic data were covered by neither check; the audit role examined them. The example in which the numbers differ between the two measures (Section 9) was found by the design role. The draft was also read by Gemini (Google), Muse (Meta) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The paper has not been externally refereed. This English version was translated from the approved Japanese text by the audit role and read by the design and checking roles.
 
 AI systems are not authors.
 
@@ -471,11 +471,11 @@ Repository: <https://github.com/cotaxxxx/bg-triaxial-family>
 | review of draft v0.3 by the checking role, including the plane case | `04e2b9e4005e8d29e5020bb3546b68e179a2889c` |
 | check of the changes in draft v0.4 | `3e1bd59bb50223c37a19f0c6de7c42b0f146c7da` |
 
-No computation is used in the proofs. Only the figures and the approximate values come from floating-point computation.
+No computer calculation is used in the proofs. Only the figures and the approximate values come from floating-point computation.
 
 ## Acknowledgements
 
-Paul Richard Halmos wrote that what one first does, when trying to prove a theorem, is trial and error, experiment and guessing [15]. Jonathan Borwein and David Bailey showed that experiment with the computer can be a sound way of doing mathematics [14]. This work owes much to the thinking of all three, and the author records here his deep respect and gratitude.
+Paul Richard Halmos wrote that what one does, when trying to prove a theorem, is trial and error, experimentation and guesswork [15]. Jonathan Borwein and David Bailey showed that experiment with the computer can be a sound way of doing mathematics [14]. This work owes much to the thinking of all three, and the author records here his deep respect and gratitude.
 
 The sign ∎ that closes the proofs in this paper is the one Halmos brought into mathematics.
 

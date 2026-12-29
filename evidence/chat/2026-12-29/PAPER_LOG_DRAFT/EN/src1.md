@@ -19,7 +19,7 @@ All proofs are by hand; none is computer-assisted. The key is that, up to a cons
 
 Earlier papers of this series answered the question for the average of the square θ² of the angle (the angle energy): Paper I [1] for spheroids, Papers II and III [2, 3] for triaxial ellipsoids. The answer of Paper III was "one, three, five". But the proof needed a large computation, and the shapes covered were limited to a fixed range.
 
-**Changing the ruler.** The present paper changes only the way of measuring. In place of θ² we use −log cos θ. For small θ it is almost the same as θ²/2; as θ approaches a right angle it grows without bound. It is the same function as the cost with which Oliker and Bertrand solved, as a problem of optimal transport, the construction of convex bodies with prescribed curvature [4, 5]. In an earlier paper [6] we saw that θ² and −log cos θ give different answers when the density is tilted.
+**Changing the ruler.** The present paper changes only the way of measuring. In place of θ² we use −log cos θ. For small θ it is almost the same as θ²/2; as θ approaches a right angle it grows without bound. It is the same function as the cost with which Oliker and Bertrand solved, by optimal transport, the problem of constructing convex bodies with prescribed curvature [4, 5]. In an earlier paper [6] we saw that θ² and −log cos θ give different answers when the density is tilted.
 
 Three things happened when the ruler was changed.
 
@@ -37,9 +37,9 @@ After averaging, and apart from a constant that does not depend on the place of 
 
 **Figure 1.** (a) The distance r from the point to a point of the surface, the distance h to the tangent plane, and the angle θ. (b) The body is divided into cones that have equal volumes when seen from the centre, and is then viewed from a displaced point. The darker a cone, the more it has thickened. Schematic cross-sections.
 
-**From experiment to proof.** This series has been carried out in the spirit of experimental mathematics: try things on a computer, form conjectures from what appears, doubt them, and prove what deserves a proof [14]. The present paper, too, began with a trial computation with the ruler changed. For spheroids four axis ratios appeared at which the pattern of stationary points changes. One of them read as about 2.5. When it was proved, it turned out to be exactly $1+\sqrt2=2.414\ldots$. At this borderline shape the gradient dies out very slowly on the way to the surface (Section 8), and the reading of the trial had been off. The experiment told us what to prove; the proof decided the answer. We therefore keep the border between experiment and proof clearly marked. What is proved are the theorems and lemmas. The figures, and the values called approximate, belong to the side of experiment.
+**From experiment to proof.** This series has been carried out in the spirit of experimental mathematics: try things on a computer, form conjectures from what appears, doubt them, and prove what deserves a proof [14]. The present paper, too, began with a trial computation with the ruler changed. For spheroids four axis ratios appeared at which the pattern of stationary points changes. One of them read as about 2.5. When it was proved, it turned out to be exactly $1+\sqrt2=2.414\ldots$. At this borderline shape the gradient dies out very slowly on the way to the surface (Section 8), and this is why the trial reading was off. The experiment told us what to prove; the proof decided the answer. We therefore keep the border between experiment and proof clearly marked. What is proved are the theorems and lemmas. The figures, and the values called approximate, belong to the side of experiment.
 
-**Plan.** Section 2 splits the quantity in two. Section 3 solves the ellipse in the plane, where everything fits into one-line formulas. Sections 4 to 6 treat triaxial ellipsoids, and Section 7 draws the map of shapes. Section 8 takes out the spheroids. Section 9 compares the result with the case of θ².
+**Plan.** Section 2 splits the quantity in two. Section 3 solves the ellipse in the plane, where everything fits into one-line formulas. Sections 4 to 6 treat triaxial ellipsoids, and Section 7 draws the map of shapes. Section 8 treats spheroids, the case of two equal axes. Section 9 compares the result with the case of θ².
 
 ## 2 The quantity, and how it splits in two
 
@@ -117,7 +117,7 @@ The circle is a borderline as well. As t approaches 1, the pair approaches the e
 
 ![](p6en_fig2_plane.pdf){width=100%}
 
-**Figure 2.** Stationary points of ellipses in the plane. When the ratio of the short axis to the long axis exceeds 1/3, a pair of passes appears on the short axis; it moves towards the edge as the ellipse approaches a circle, and for the circle it is gone from the interior. The positions follow (2).
+**Figure 2.** Stationary points of ellipses in the plane. When the ratio of the short axis to the long axis exceeds 1/3, a pair of saddles appears on the short axis; it moves towards the edge as the ellipse approaches a circle, and for the circle it is gone from the interior. The positions follow (2).
 
 ## 4 Triaxial ellipsoids: settling the direction
 

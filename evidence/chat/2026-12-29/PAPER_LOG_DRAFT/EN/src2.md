@@ -151,7 +151,7 @@ The types follow by the same computation as in Theorem 2. The Hessian at the cen
 
 ![](p6en_fig4_spheroid.pdf){width=88%}
 
-**Figure 4.** Positions of the stationary points of spheroids. Vertical: the position as a fraction of the distance from the centre to the surface. The thick line marks the range where the centre is a minimum, the dotted lines the ranges where it is a saddle. The figure comes from floating-point computation; it is approximate and is not used in the proofs.
+**Figure 4.** Positions of the stationary points of spheroids. Vertical: the position as a fraction of the distance from the centre to the surface. The thick line marks the range where the centre is a minimum, the dashed lines the ranges where it is a saddle. The horizontal scale is logarithmic. The figure comes from floating-point computation; it is approximate and is not used in the proofs.
 
 **From three axes to spheroids.** Fix y with $\lambda_3<y<\lambda_4$ and let x approach 1. By Theorem 3 both pairs are present when x is close enough to 1. $G_i$ is continuous in the axis ratios and s, and the limiting equation $G_e(s)=0$ has a single root, so the two pairs approach the same radius. At x = 1 the whole circle of that radius becomes stationary. In this way the 5 stationary points connect with "the centre and a circle" of the spheroid. If y is fixed at $\lambda_3$, then for x < 1 near 1 only the pair on the shortest axis is present, and it leaves through the surface as x → 1. If y is fixed at $\lambda_4$, only the pair on the middle axis is present, and it gathers at the centre as x → 1. In both cases no circle appears in the interior at x = 1.
 
@@ -161,7 +161,7 @@ The types follow by the same computation as in Theorem 2. The Hessian at the cen
 
 Since $\sqrt{1-s+st^2}\ge t$, $A_i'(s)$ is bounded up to s = 1, and as δ = 1 − s → 0 we get $G_i(s)=\frac\delta4\log\frac1\delta+O(\delta)$.
 
-## 9 Comparison with the square
+## 9 Comparison with the squared angle
 
 We compare the case where the three semi-axes are all different. The coordinates (y, z) of shapes in Paper III correspond to (x, y) here.
 
@@ -213,7 +213,7 @@ To the author's knowledge, no earlier work counting the stationary points of thi
 
 ## Process and AI disclosure
 
-This research was carried out by one author and several AI systems with separate roles. The author posed the question, set the course of changing the way of measuring and examining the result, and decided which results to adopt; the author is responsible for the content. Design, checking and audit were assigned to AIs in separate conversations. One AI makes, the author judges, and another AI checks. The author calls this way of working the AI-I-AI Verification Cycle.
+This research was carried out by one author and several AI systems with separate roles. The author posed the question, decided to change the way of measuring and to study what follows, and decided which results to adopt; the author is responsible for the content. Design, checking and audit were assigned to AIs in separate conversations. One AI makes, the author judges, and another AI checks. The author calls this way of working the AI-I-AI Verification Cycle.
 
 - **Design** (ChatGPT Codex, GPT-6.3 Astra, OpenAI): proofs for spheroids and triaxial ellipsoids; a proof for the ellipse in the plane.
 - **Checking** (Claude Code, Claude Opus 5.6, Anthropic): independent check of the proofs. Before opening the design documents it derived the main conclusions itself and recorded them.
@@ -242,11 +242,11 @@ Repository: <https://github.com/cotaxxxx/bg-triaxial-family>
 | review of draft v0.3 by the checking role, including the plane case | `04e2b9e4005e8d29e5020bb3546b68e179a2889c` |
 | check of the changes in draft v0.4 | `3e1bd59bb50223c37a19f0c6de7c42b0f146c7da` |
 
-No computation is used in the proofs. Only the figures and the approximate values come from floating-point computation.
+No computer calculation is used in the proofs. Only the figures and the approximate values come from floating-point computation.
 
 ## Acknowledgements
 
-Paul Richard Halmos wrote that what one first does, when trying to prove a theorem, is trial and error, experiment and guessing [15]. Jonathan Borwein and David Bailey showed that experiment with the computer can be a sound way of doing mathematics [14]. This work owes much to the thinking of all three, and the author records here his deep respect and gratitude.
+Paul Richard Halmos wrote that what one does, when trying to prove a theorem, is trial and error, experimentation and guesswork [15]. Jonathan Borwein and David Bailey showed that experiment with the computer can be a sound way of doing mathematics [14]. This work owes much to the thinking of all three, and the author records here his deep respect and gratitude.
 
 The sign ∎ that closes the proofs in this paper is the one Halmos brought into mathematics.
 
