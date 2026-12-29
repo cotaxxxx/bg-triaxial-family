@@ -9,7 +9,7 @@ from scipy.integrate import quad
 from scipy.optimize import brentq
 plt.rcParams.update({"font.family": ["Noto Sans CJK JP", "DejaVu Sans"], "font.size": 10, "axes.labelsize": 10, "axes.titlesize": 10,
     "legend.fontsize": 9, "xtick.labelsize": 8.5, "ytick.labelsize": 8.5, "axes.spines.top": False, "axes.spines.right": False,
-    "axes.unicode_minus": False, "legend.frameon": False, "savefig.bbox": "tight", "pdf.fonttype": 42})
+    "axes.unicode_minus": False, "legend.frameon": False, "savefig.bbox": "tight", "pdf.fonttype": 3})
 BL, OR, GR = "#0B4F9E", "#C44E00", "#555555"
 
 def A(i, s, l):
