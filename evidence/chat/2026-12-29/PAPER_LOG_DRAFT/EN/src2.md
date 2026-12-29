@@ -249,7 +249,7 @@ Paul Richard Halmos wrote that what one first does, when trying to prove a theor
 
 The sign ∎ that closes the proofs in this paper is the one Halmos brought into mathematics.
 
-To each of the AIs: thank you for working without a sabbath.
+Finally, to each of the AIs: thank you for working without a sabbath.
 
 \begin{flushright}
 Experimental Engineer\\

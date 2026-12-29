@@ -8,3 +8,5 @@
 英語の題名（2026-12-29、カードで裁定）：The Ruler That Untangles: Measure the Angle by a Logarithm, and the Stationary Points of an Ellipsoid Can Be Counted by Hand
 
 09:27 JST：著者の指示で、謝辞の終わりに AI への一文を加えた（v0.8）。ほかは v0.7 と同じ。
+
+09:30 JST：著者の指示で、その一文の頭に「最後に、」を入れた（v0.9）。
