@@ -7,7 +7,7 @@
 **Version**：1.0
 **Language**：English、Japanese
 **License**：文書 CC BY 4.0、コード MIT（これまでの論文と同じ）
-**DOI**：投稿画面で「Get a DOI now!」を押して出た番号
+**DOI**：10.5281/zenodo.25767533（取得済み）
 
 **Description**
 
