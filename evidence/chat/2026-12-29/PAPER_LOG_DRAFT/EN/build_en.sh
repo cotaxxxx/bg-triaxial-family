@@ -12,7 +12,7 @@ refs=ja[ja.index('## 文献'):].replace('## 文献','## References').rstrip()
 refs=refs.replace('doi:10.','doi:\\allowbreak{}10.').replace('10.1112/S','10.1112/\\allowbreak{}S')
 ab=ja[ja.index('## 要旨')+5:ja.index('## 1 はじめに')].strip()
 app='\n\n\\newpage\n\n## Appendix. Title and abstract in Japanese\n\n\\begingroup\\jafont\\XeTeXlinebreaklocale "ja"\\XeTeXlinebreakskip=0pt plus 1pt\n\n**ほどける物差し**\n\n**角度を対数で測ると、楕円体の停留点は手で数えられる**\n\n'+ab+'\n\n\\endgroup\n'
-note='This English version was translated from the approved Japanese text by the audit role.'
+note='This English version was translated from the approved Japanese text by the audit role and read by the design role.'
 s=(s.rstrip()+'\n\n'+refs+app).replace('VERSIONPLACEHOLDER',sys.argv[1]).replace('DOIPLACEHOLDER',sys.argv[2]).replace('ENGLISHNOTE',note)
 open('Paper_log_EN.md','w').write(s)
 P

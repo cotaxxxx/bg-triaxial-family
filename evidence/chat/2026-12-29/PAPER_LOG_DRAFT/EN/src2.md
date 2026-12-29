@@ -208,7 +208,7 @@ To the author's knowledge, no earlier work counting the stationary points of thi
 **Next problems.**
 
 1. For three different axes, why do θ² and −log cos θ share the possible numbers and the axes on which the pairs appear? For which ways of measuring does this persist?
-2. What is the largest possible number of stationary points for an ellipsoid in d dimensions?
+2. What is the largest possible number of stationary points for an ellipsoid in d dimensions whose semi-axes are all different?
 3. Does the flow have the same form for −log cos θ? Can that be proved by hand?
 
 ## Process and AI disclosure
@@ -238,7 +238,8 @@ Repository: <https://github.com/cotaxxxx/bg-triaxial-family>
 | its independent check | `5e91d66cb5445f4b5cd05d3397a886ca11c295f9` |
 | proof for the ellipse in the plane | `94f9163c42bf2e4ba0488368fa4f9a0e82884b56` |
 | separate proof for the ellipse by the audit role | `9633515ec37667447a0cab34095acea56c981665` |
-| check of draft v0.3, including the plane case | `04e2b9e4005e8d29e5020bb3546b68e179a2889c` |
+| review of draft v0.3 by the design role | `354040bd1b7d2f4e5efa72f384e150f6b021bf7b` |
+| review of draft v0.3 by the checking role, including the plane case | `04e2b9e4005e8d29e5020bb3546b68e179a2889c` |
 | check of the changes in draft v0.4 | `3e1bd59bb50223c37a19f0c6de7c42b0f146c7da` |
 
 No computation is used in the proofs. Only the figures and the approximate values come from floating-point computation.
