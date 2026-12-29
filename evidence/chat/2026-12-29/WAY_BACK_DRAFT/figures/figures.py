@@ -38,7 +38,7 @@ def other(a): e = np.exp(-LAM * (a - a.min())); return 1 / 3 - e / e.sum() + EPS
 def fig1():
     T = 4; t, X, sol = back((1, 1.4, 60), T=T); fig, (p, q) = plt.subplots(1, 2, figsize=(7.4, 3.1))
     for i, (c, n) in enumerate(((OR, "最短軸"), (GN, "中間軸"), (BL, "最長軸"))): p.plot(t, np.exp(X[:, i]), color=c, lw=1.8, label=n)
-    p.set_yscale("log"); p.set_yticks([.3, 1, 3, 10]); p.set_yticklabels(["0.3", "1", "3", "10"]); p.minorticks_off(); p.set_xlabel("時間"); p.set_ylabel("半軸の長さ"); p.legend(loc="upper right"); p.set_title("形は球へ帰る")
+    p.set_yscale("log"); p.set_yticks([.3, 1, 3, 10]); p.set_yticklabels(["0.3", "1", "3", "10"]); p.minorticks_off(); p.set_xlabel("時間"); p.set_ylabel("半軸の長さ（対数目盛）"); p.legend(loc="upper right"); p.set_title("形は球へ帰る")
     for i, c, n in ((1, GN, "中間軸の対"), (0, OR, "最短軸の対")):
         b, e = times(sol, T, i, C)[0][0], times(sol, T, i, S)[0][0]; print("fig1", n, "birth", round(b, 3), "exit", round(e, 3))
         x = np.linspace(b, e, 160)[1:-1]; r = [np.sqrt(brentq(lambda s: A(sol(z), s)[i] - B(s, 3), 0, 1)) for z in x]; assert np.all(np.diff(r) > 0)
@@ -58,7 +58,7 @@ def fig3():
     for l in ((1, 1.4, 60), (1, 3, 60), (1, 8, 60), (1, 20, 90), (1, 40, 60), (1, 2, 12)): way(ax[0], np.array([scale(z) for z in back(l, n=500)[1]]), BL, (.45,))
     t0 = brentq(lambda t: scale(np.array([0, 3, 3 + t]))[1] - 2.03, .05, 5); a = np.array([0, 3, 3 + t0]); a -= a.mean()
     s = solve_ivp(lambda t, x: other(x), (0, 60), a, rtol=1e-9, atol=1e-11, dense_output=True); ts = np.arange(0, 60, .25); k = next(t for t in ts if scale(s.sol(t))[1] < 1.45)
-    Z = np.array([scale(z) for z in back(np.exp(s.sol(k)), other, k + 40, 1500)[1]]); way(ax[1], Z, OR, (.07, .24, .42, .75)); j = np.flatnonzero(np.diff(np.sign(Z[:, 1] - 2))); print("fig3 crossings of z2 = 2 at z1 =", Z[j, 0].round(3))
+    Z = np.array([scale(z) for z in back(np.exp(s.sol(k)), other, k + 40, 1500)[1]]); way(ax[1], Z, OR, (.07, .24, .42, .75)); print("fig3 start", np.exp(s.sol(k) - s.sol(k).min())); j = np.flatnonzero(np.diff(np.sign(Z[:, 1] - 2))); print("fig3 crossings of z2 = 2 at z1 =", Z[j, 0].round(3))
     for m, xy, w in zip(j, ((.42, 2.55), (.98, 2.33), (2.42, 1.45)), ("① 抜ける", "② 戻る", "③ 抜ける")):
         ax[1].plot(Z[m, 0], 2, "o", ms=5.5, mfc="white", mec="k", zorder=5); ax[1].annotate(w, (Z[m, 0], 2), xy, ha="center", va="center", fontsize=9.5, arrowprops=dict(arrowstyle="-", lw=.8, shrinkB=4))
     ax[0].set_title("本論文の帰り道"); ax[1].set_title("規則を替えた例"); fig.tight_layout(w_pad=2); fig.savefig("wb_fig3_map.pdf"); plt.close(fig)
