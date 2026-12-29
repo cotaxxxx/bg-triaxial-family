@@ -4,6 +4,7 @@ import numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import Ellipse
 from scipy.integrate import quad
 from scipy.optimize import brentq
 plt.rcParams.update({"font.family": ["Noto Sans CJK JP", "DejaVu Sans"], "font.size": 10, "axes.labelsize": 10, "axes.titlesize": 10,
@@ -43,7 +44,15 @@ if __name__ == "__main__":
     ax[0].text(0, .28, "最短軸", ha="center", va="center", fontsize=8.5, color=GR)
     fig.legend([Line2D([], [], marker="o", ls=":", color=BL, ms=4), Line2D([], [], marker="o", ls="none", mec=OR, mfc="white", mew=1.7, ms=6)], ["中心（どの線でも同じ一点）", "軸の上の一対"], loc="lower center", ncols=2, bbox_to_anchor=(.5, -.09))
     fig.savefig("paper7_fig1_pairs.pdf"); fig.savefig("fig1.png", dpi=130); plt.close(fig)
-    # 2  two curves on each axis, d = 4
+    # 2  the 28 cuts of an 8-dimensional ellipsoid
+    a8 = [1 + .3 * k for k in range(8)]; fig, a = plt.subplots(figsize=(4.6, 4.5))
+    for i in range(8):
+        for j in range(i): a.add_patch(Ellipse((j, -i), .88 * a8[j] / 3.1, .88 * a8[i] / 3.1, fc="#cfe0f3", ec=BL, lw=1.1))
+        if i: a.text(-.6, -i, "軸 %d" % (i + 1), ha="right", va="center")
+        if i < 7: a.text(i, -7.62, "軸 %d" % (i + 1), ha="center", va="top")
+    a.set_xlim(-1.4, 6.55); a.set_ylim(-8, -.55); a.set_aspect("equal"); a.axis("off")
+    fig.savefig("paper7_fig2_drawings.pdf"); plt.close(fig)
+    # 3  two curves on each axis, d = 4
     l = EX[4]; s = np.linspace(0, 1, 81); b = [B(x, 4) for x in s]
     fig, ax = plt.subplots(1, 4, figsize=(7.2, 2.35), sharex=True)
     for i, a in enumerate(ax):
@@ -56,7 +65,7 @@ if __name__ == "__main__":
     fig.subplots_adjust(wspace=.16); p = ax[3].get_position(); ax[3].set_position([p.x0 + .035, p.y0, p.width, p.height])
     fig.legend([Line2D([], [], color=BL, lw=2), Line2D([], [], color=OR, lw=2, ls="--"), Line2D([], [], marker="o", ls="none", mec="k", mfc="white", mew=1.4, ms=6.5)],
                ["距離の項 A", "エントロピーの項 B", "交わる所＝停留点の対"], loc="upper center", ncols=3, bbox_to_anchor=(.5, -.1))
-    fig.savefig("paper7_fig2_curves.pdf"); fig.savefig("fig2.png", dpi=130); plt.close(fig)
+    fig.savefig("paper7_fig3_curves.pdf"); fig.savefig("fig2.png", dpi=130); plt.close(fig)
     # rough values: d-1 equal semi-axes 1 and one longer semi-axis T
     print("d, S=0, C=0 for (1,...,1,T); min and max of examples")
     for d in range(2, 9):
