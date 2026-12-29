@@ -2,7 +2,7 @@
 title: "球への帰り道"
 subtitle: "一度消えた停留点の対は、もう戻らない"
 author: "古田 勝士（DAYBREAK）· ORCID 0009-0005-3129-8043"
-date: "日本語草稿 v0.4 · 2026年12月29日 · 未公開"
+date: "日本語草稿 v0.5 · 2026年12月29日 · 未公開"
 ---
 
 ## 要旨
@@ -512,9 +512,9 @@ $$
 \bar\pi_i=\frac{l_1\cdots l_d}2\int_0^\infty\frac{du}{(l_i^2+u)\sqrt{(l_1^2+u)\cdots(l_d^2+u)}}
 $$
 
-となる。これは、一様に磁化した楕円体の、第 i 軸の反磁場係数である。一般の次元での楕円体の Newton ポテンシャルと反磁場係数については、Di Fratta [5] を見よ。$\pi_i$ は、半軸を逆数にした楕円体の反磁場係数である。だから、帰り道 (5) では、楕円体は、自分の反磁場係数と、逆数の楕円体の反磁場係数の差に従って、形を変える。
+となる。これは、一様に磁化した楕円体の、第 i 軸の反磁場係数である。一般の次元での楕円体の Newton ポテンシャルと反磁場係数については、Di Fratta [4] を見よ。$\pi_i$ は、半軸を逆数にした楕円体の反磁場係数である。だから、帰り道 (5) では、楕円体は、自分の反磁場係数と、逆数の楕円体の反磁場係数の差に従って、形を変える。
 
-**形の流れと、臨界点の数.** 形を動かしながら、臨界点の数の変わり方を調べた研究に、Domokos [6] がある。曲率で決まる流れに沿って、曲線の上で測った、決まった一点からの距離の臨界点の数が、一般的な分岐だけが起こるという仮定のもとで、単調に変わることを示した。本論文とは、量も流れも違う。[6] は、境界の上の、距離の臨界点を数える。本論文は、内部の点の量の停留点を数える。また、本論文では、停留点の総数は単調でなく、増えたり減ったりする（図 2）。一方向なのは、軸ごとの対の一生である。
+**形の流れと、臨界点の数.** 形を動かしながら、臨界点の数の変わり方を調べた研究に、Domokos [5] がある。曲率で決まる流れに沿って、曲線の上で測った、決まった一点からの距離の臨界点の数が、一般的な分岐だけが起こるという仮定のもとで、単調に変わることを示した。本論文とは、量も流れも違う。[5] は、境界の上の、距離の臨界点を数える。本論文は、内部の点の量の停留点を数える。また、本論文では、停留点の総数は単調でなく、増えたり減ったりする（図 2）。一方向なのは、軸ごとの対の一生である。
 
 **数え上げ.** カタラン数、ナラヤナ数、小シュレーダー数は、よく知られた数である。本論文で加わるのは、それらが、楕円体の帰り道の種類の数として、すべて実現することである。
 
@@ -533,7 +533,7 @@ $$
 **次の問題。**
 
 1. 対が戻らない規則は、どのくらい広いか。定理 6 の一族で、ρ はどこまで大きくできるか。
-2. 角を θ² で測ると、どうなるか。三次元では、論文 [4] が扱った範囲の形について、起こりうる停留点の個数も、対の現れる軸も、−log cos θ と共通だった [2]。帰り道でも、対は戻らないか。
+2. 角を θ² で測ると、どうなるか。三次元では、論文 [3] が扱った範囲の形について、起こりうる停留点の個数も、対の現れる軸も、−log cos θ と共通だった [2]。帰り道でも、対は戻らないか。
 3. 一つの楕円体の中で、停留点の間の流れはどうなるか。帰り道に沿って、その流れの組み立ては、どう変わるか。
 
 ## 進め方と AI の使用について
@@ -566,22 +566,6 @@ AI は著者ではない。
 
 証明に、計算機の計算は使っていない。図だけが、浮動小数の計算による。
 
-## 謝辞
-
-Jonathan Borwein と David Bailey は、実験数学の目的の一つを、こう書いた。「予想を生み出し、それを確かめ、あるいは、それと向き合うこと」（*to generate and confirm or confront conjectures*）[3]。二人は、計算機を使う実験の役割を、直観を育てることから、証明の道を示すこと、導いた結果を確かめることまで、八つ挙げた。証明を提案する AI と一緒に数学をする日が来る前に、その進め方は、もう書かれていた。本論文も、その順に進んだ。
-
-- 予想を生み出す。試し計算では、消えた対が戻る形は、一つも見つからなかった。帰り道の種類は、三次元で 2 通り、四次元で 5 通りに見えた。
-- 証明に値するかを確かめる。戻る形を、わざと探した。見つからなかったので、証明を求めた。
-- 向き合う。規則を替えると、対は戻った。だから、「球へ帰るなら戻らない」という広い予想は、正しくない。
-
-著者は、二人の挙げた役割に、一つを足したい。
-
-> 実験と証明の境界を明示的に管理し、実験結果を認証可能な証拠へ昇格させる。
-
-昇格とは、数値を、そのまま証明とみなすことではない。誤差まで囲った計算でやり直すか、数値によらない証明に置き換えることである。本論文では、数値によらない証明に置き換えた。図は実験のまま残し、そう書いた。
-
-二人の考え方に、深い敬意と感謝を記す。
-
 \begin{flushright}
 実験技師\\
 DAYBREAK project\\
@@ -594,10 +578,8 @@ Katsushi Furuta
 
 [2] K. Furuta, *The Ruler That Untangles: Measure the Angle by a Logarithm, and the Stationary Points of an Ellipsoid Can Be Counted by Hand*, Version 1.0, Zenodo, 2026. doi:10.5281/zenodo.25734612
 
-[3] J. Borwein, D. Bailey, *Mathematics by Experiment: Plausible Reasoning in the 21st Century*, A K Peters, Natick, MA, 2004.
+[3] K. Furuta, *One, Three, Five, and Nothing Outside: Stationary Points of an Angle Energy on Triaxial Ellipsoids*, Version 1.0, Zenodo, 2026. doi:10.5281/zenodo.25695235
 
-[4] K. Furuta, *One, Three, Five, and Nothing Outside: Stationary Points of an Angle Energy on Triaxial Ellipsoids*, Version 1.0, Zenodo, 2026. doi:10.5281/zenodo.25695235
+[4] G. Di Fratta, The Newtonian potential and the demagnetizing factors of the general ellipsoid, *Proc. R. Soc. A* 472 (2016), 20160197. doi:10.1098/rspa.2016.0197
 
-[5] G. Di Fratta, The Newtonian potential and the demagnetizing factors of the general ellipsoid, *Proc. R. Soc. A* 472 (2016), 20160197. doi:10.1098/rspa.2016.0197
-
-[6] G. Domokos, Monotonicity of spatial critical points evolving under curvature-driven flows, *J. Nonlinear Sci.* 25 (2015), 247–275. doi:10.1007/s00332-014-9228-3
+[5] G. Domokos, Monotonicity of spatial critical points evolving under curvature-driven flows, *J. Nonlinear Sci.* 25 (2015), 247–275. doi:10.1007/s00332-014-9228-3
