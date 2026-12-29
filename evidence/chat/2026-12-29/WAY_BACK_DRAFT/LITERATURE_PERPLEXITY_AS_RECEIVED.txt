@@ -1,0 +1,110 @@
+以下は、英語圏の文献データベースと arXiv を中心にした検索結果です。本文まで確認したものと、要旨・導入部だけを確認したものを分けて記します。「この検索では見つからなかった」は、今回の検索範囲に関する限り、という意味です。
+
+## A. ⟨log|Lξ|⟩ と Φ に関係する研究
+
+Φ そのもの、または Φ の凸性・勾配流を正面から扱った文献は、この検索では見つかりませんでした。ただし、Φ の各項は別々の既知の対象として現れます。
+
+| 文献 | 該当箇所 | 読了範囲 | 関係 |
+|---|---|---|---|
+| J. Tyler, “A Distribution-Free M-Estimator of Multivariate Scatter,” *Ann. Statist.* 15 (1987), 234–251, DOI: 10.1214/aos/1176350263 | 推定方程式の導入部（節番号までは未確認） | 要旨のみ | Tyler の形状行列は、体積一定なら \(\langle\log|L^{-1}\xi|\rangle\) をデータ項に持つ。Φ の第二項と一致する。 |
+| B. Sun, P. Babu, D. P. Palomar, “Regularized Tyler’s Scatter Estimator: Existence, Uniqueness, and Algorithms,” *IEEE Trans. Signal Process.* 62 (2014), 5143–5156, DOI: 10.1109/TSP.2014.2348944 | 式 (6) 付近 | 要旨・本文冒頭 | \(\sum \log(x_i^T\Sigma^{-1}x_i)+\log\det\Sigma\) 型の目的関数。体積一定では \(\log\det\Sigma=0\) となり、Φ の第二項と同じ形になる。 [arxiv](https://arxiv.org/html/1407.3079v1) |
+| H. Furstenberg, “Noncommuting Random Products,” *Trans. Amer. Math. Soc.* 108 (1963), 377–428, DOI: 10.1090/S0002-9947-1963-0163345-0 | 導入・Lyapunov 指数の定義 | 要旨のみ | \(\mathbb E\log\|L\xi\|\) は、一つの行列に対する最大 Lyapunov 指数の積分表示に相当する。 [link.springer](https://link.springer.com/content/pdf/10.1007/s00332-018-9497-3.pdf) |
+
+Tyler 型の目的関数と Φ の関係はかなり近いです。単位球面一様の \(\xi\) に対し、\(L\xi\) の分布を楕円分布とみなすと、Tyler の負の対数尤度は本質的に
+
+\[
+2\langle\log|L^{-1}\xi|\rangle+\log\det L
+\]
+
+です。体積一定なら \(\log\det L=\sum_i a_i=0\) なので、これは Φ の第二項だけになります。Φ はそこに \(\langle\log|L\xi|\rangle\) を加えて、\(L\) と \(L^{-1}\) を対称化した量です。
+
+Kullback–Leibler 型の量とは直接は一致しません。例えば平均 0 のガウス分布間の KL は
+
+\[
+KL(N(0,L^2)\|N(0,I))
+=\frac12\left(\operatorname{tr}L^2-\log\det L^2-d\right)
+\]
+
+で、固有値の和と行列式に依存します。Φ は \(\log\|L\xi\|\) の球面平均であり、固有値の対数の和ではありません。この違いは明確です。
+
+## B. 反磁場係数を速度にする流れ
+
+反磁場係数（demagnetizing factor）の標準的な文献は確認できましたが、それを速度ベクトルとして楕円体の半軸を動かす流れ、とくに「反磁場係数の差」を駆動力にする流れは、この検索では見つかりませんでした。
+
+| 文献 | 該当箇所 | 読了範囲 | 内容 |
+|---|---|---|---|
+| J. A. Osborn, “Demagnetizing Factors of the General Ellipsoid,” *Phys. Rev.* 67 (1945), 351–357, DOI: 10.1103/PhysRev.67.351 | 図表・本文全体の導入 | 要旨のみ | 任意の楕円体の各主軸方向の反磁場係数を与える古典的文献。 [link.aps](https://link.aps.org/doi/10.1103/PhysRev.67.351) |
+| T. G. Mackay? ではなく、D. S. の共著による “The Newtonian potential and the demagnetizing factors of the general ellipsoid,” *Proc. R. Soc. A* 472 (2016), 20160197, DOI: 10.1098/rspa.2016.0197 | 式 (2.3) 付近 | 要旨・本文冒頭 | 反磁場テンソルを Newton ポテンシャルの Hessian として定式化している。 [pmc.ncbi.nlm.nih](https://pmc.ncbi.nlm.nih.gov/articles/PMC4950212/) |
+
+後者では、反磁場テンソルの対角成分が楕円体の Newton ポテンシャルの係数として定義されます。したがって、\(\bar\pi_i\) が反磁場係数であるという同一視は標準的です。しかし、\(\pi_i-\bar\pi_i\) を速度にした形状流は、今回の検索では見つかりませんでした。
+
+## C. 体積一定で球・楕円体へ近づく流れ
+
+| 文献 | 該当箇所 | 読了範囲 | 内容 |
+|---|---|---|---|
+| B. Andrews, “Contraction of Convex Hypersurfaces by Their Affine Normal,” *J. Differential Geom.* 43 (1996), 207–230, DOI: 10.4310/jdg/1214458106 | 主定理（Abstract） | 要旨のみ | 任意の滑らかな凸超曲面が、アファイン正規流で有限時間に一点へ収縮し、体積を一定に正規化すると楕円体へ滑らかに収束する。 [projecteuclid](https://projecteuclid.org/accountAjax/Download?downloadType=journal%20article&urlId=10.4310/jdg/1214458106&isResultClick=True) |
+| G. Huisken, “Flow by Mean Curvature of Convex Surfaces into Spheres,” *J. Differential Geom.* 20 (1984), 237–266, DOI: 10.4310/jdg/1214438998 | 主定理・導入 | 要旨・導入部 | 凸曲面は平均曲率流で一点に収縮し、形状は球に近づく。 [projecteuclid](https://projecteuclid.org/journals/journal-of-differential-geometry/volume-20/issue-1/Flow-by-mean-curvature-of-convex-surfaces-into-spheres/10.4310/jdg/1214438998.pdf) |
+| R. McCoy, “Volume Preserving Centro-Affine Normal Flows,” *Comm. Anal. Geom.* 21 (2013), 531–547, DOI: 10.4310/CAG.2013.v21.n3.a9 | 主定理 | 要旨のみ | 体積保存型の centro-affine flow は、中心対称な初期曲面を SL 変換を除いて単位球へ収束させる。 [arxiv](https://arxiv.org/html/1211.7105v3) |
+
+アファイン正規流は「楕円体を楕円体のまま動かす」流れの代表です。初期形が楕円体なら、流れの間ずっと楕円体で、相似縮小します。一方、平均曲率流は楕円体を楕円体のまま保たず、各点が法線方向に動くので、途中の形は一般には楕円体ではありません。Huisken の結果は「最終的に球へ近づく」ですが、体積一定の楕円体流ではありません。
+
+## D. 臨界点の単調性と Domokos の論文
+
+G. Domokos, “Monotonicity of Spatial Critical Points Evolving Under Curvature-Driven Flows,” *J. Nonlinear Sci.* 25 (2015), 247–275, DOI: 10.1007/s00332-014-9228-3。 [link.springer](https://link.springer.com/article/10.1007/s00332-014-9228-3)
+
+本文の主定理は次の二つです。 [arxiv](https://arxiv.org/abs/1308.4779)
+
+- Theorem 1（曲線）：曲率駆動流で、固定原点からの距離 \(r\) の空間臨界点の数 \(N(t)\) は、\(v_\kappa>0\) なら単調減少、\(v_\kappa<0\) なら単調増加する。ただし、非退化臨界点の generic なサドル・ノード分岐だけが起こるという Assumption 1 の下。
+- Theorem 2（曲面）：3 次元曲面では、\(N(t)\) の変化は \(v_\kappa\) に対応する項と、\(r_{xxy},r_{yyy}\) に依存する項の和になる。後者の符号は一般には決まらない。そこで三階偏導関数を平均 0 の確率変数で置き換える Assumption 2 を置くと、期待値 \(\bar N(t)\) は \(v_\kappa,v_\lambda>0\) のとき単調減少する。
+
+したがって、曲面の場合に「臨界点の数が決定的に単調で、消えたら戻らない」と結論することはできません。確率的な期待値の意味での単調性です。曲線の場合でも、generic なサドル・ノード分岐だけという仮定が本質的です。Domokos 自身も Section 5 でこの genericity の正当化を議論しています。 [arxiv](https://arxiv.org/abs/2010.11169)
+
+この論文を引用・発展させた研究としては、次があります。
+
+- E. Fehér, G. Domokos, B. Krauskopf, “Computing critical point evolution under planar curvature flows,” arXiv:2010.11169 (2020)。曲線の臨界点の軌道を数値的に追跡する。 [arxiv](https://arxiv.org/abs/1802.06118)
+- G. Domokos, Z. Lángi, A. A. Sipos, “Tracking critical points on evolving curves and surfaces,” arXiv:1802.06118 (2018)。離散近似と連続体の臨界点分岐の関係を扱う。 [arxiv](https://arxiv.org/html/1706.08247v4)
+
+熱方程式の零点・臨界点の単調性との関係は、次の標準的な結果です。
+
+| 文献 | 該当箇所 | 読了範囲 | 内容 |
+|---|---|---|---|
+| C. Sturm, “Sur une classe d’équations à différences partielles,” *J. Math. Pures Appl.* 1 (1836), 373–444 | 熱方程式の零点の節 | 二次文献经由 | 1 次元熱方程式の空間零点の数は時間に関して非増加で、重複零点でだけ減少する。 [dx.doi](https://dx.doi.org/10.1007/3-7643-7359-8_8) |
+| H. Matano, “Nonincrease of the lap-number of a solution for a one-dimensional semilinear parabolic equation,” *J. Fac. Sci. Univ. Tokyo Sect. IA Math.* 29 (1982), 401–441 | 主定理 | 要旨のみ | 1 次元半線形放物型方程式の lap number（振動数）の非増加を示す。 [geodesic.mathdoc](https://geodesic.mathdoc.fr/item/JRAM_1988__390_153060/) |
+| S. Angenent, “The Zero Set of a Solution of a Parabolic Equation,” *J. Reine Angew. Math.* 390 (1988), 79–96, DOI: 10.1515/crll.1988.390.79 | 主定理 | 要旨のみ | 線形放物型方程式の零点の数は非増加で、退化零点で減少する。 [portal.mardi4nfdi](https://portal.mardi4nfdi.de/wiki/Item:Q3786832) |
+
+これらは「零点の数」の単調性であり、Domokos の「距離関数の臨界点の数」とは対象が違います。ただし、退化した零点・臨界点が消えるときに数が減少し、その後戻らないという点は同じ位相的な機構です。
+
+領域内の点の関数については、凸領域の torsion 関数の臨界点が一意であるという Makar-Limanov の結果があります。
+
+- L. G. Makar-Limanov, “Solution of Dirichlet’s problem for the equation \(\Delta u=-1\) in a convex region,” *Math. Notes* 9 (1971), 52–53。凸領域では torsion 関数は唯一の非退化臨界点（最大点）を持つ。 [pmc.ncbi.nlm.nih](https://pmc.ncbi.nlm.nih.gov/articles/PMC8730383/)
+
+これは「領域を動かしたときの臨界点の変化」ではなく、固定領域内の一意性です。Robin 関数や hot spot の臨界点については、領域摂動で個数が変わる例や、凸領域では一意という結果がありますが、今回の楕円体形状流の結果 2〜4 に直接対応するものは見つかりませんでした。
+
+## E. カタラン数・Dyck 路・小シュレーダー数
+
+| 文献 | 該当箇所 | 読了範囲 | 内容 |
+|---|---|---|---|
+| M. K. Chung, H. Ombao, “Lattice Paths for Persistent Diagrams,” *MICCAI 2021 Workshop*, LNCS 12929 (2021), 77–86, DOI: 10.1007/978-3-030-87444-5_8 | “Dyck Paths” 節 | 本文 | 生誕と死滅の順序を Dyck 路に対応させ、その総数がカタラン数 \(C_q=\frac{1}{q+1}\binom{2q}{q}\) になることを示す。 [assets.cambridge](http://assets.cambridge.org/97811074/27747/excerpt/9781107427747_excerpt.pdf) |
+| R. P. Stanley, *Catalan Numbers*, Cambridge Univ. Press (2015), DOI: 10.1017/CBO9781139871495 | 第 1 章 | 要旨・抜粋 | Dyck 路、二分木、三角形分割などの標準的なカタラン数解釈。 [en.wikipedia](https://en.wikipedia.org/wiki/Schr%C3%B6der_number) |
+| OEIS A001003, “Little Schröder numbers” | 定義・組合せ解釈 | データベース | 小シュレーダー数は、対角線上に水平歩を置かない Schröder 路を数える。同時イベントを許す順序の数え上げに対応する。 [arxiv](https://arxiv.org/html/1711.09942v1) |
+
+今回の結果 3 の「軸の間の誕生と退出の並び方がカタラン数だけある」という主張は、組合せ論的には Chung–Ombao の生誕・死滅順序と同型です。ただし、それが楕円体の形状流で実際にすべて実現する、という幾何学的な主張は、この検索では見つかりませんでした。小シュレーダー数が同時イベントを含む順序を数えることも、標準的な格子路の事実として確認できます。
+
+## 最も近い研究五つ
+
+1. **Domokos (2015)**  
+同じなのは、曲率駆動流の下で距離関数の臨界点の数が単調に減り、消えたら戻らないという点です。違うのは、Domokos が曲線で決定的な定理、曲面では確率的な期待値の定理しか与えていないことです。楕円体の軸ごとの一対の誕生・退出や、カタラン数による順序の実現は扱っていません。
+
+2. **Andrews (1996), affine normal flow**  
+同じなのは、体積を一定に保ちながら凸図形を楕円体へ近づける流れである点です。違うのは、Andrews の流れは楕円体を楕円体のまま動かし、最終形が球ではなく楕円体であることです。離散的な臨界点の誕生・退出は扱いません。
+
+3. **Huisken (1984), mean curvature flow**  
+同じなのは、凸曲面が球へ近づくという大域的な収束です。違うのは、平均曲率流は楕円体を楕円体のまま保たず、体積一定でもなく、有限時間で一点に潰れることです。結果 2〜4 のような軸ごとの離散イベントは出てきません。
+
+4. **Matano (1982), Angenent (1988), Sturm (1836)**  
+同じなのは、放物型方程式の零点の数が時間とともに増えず、退化点でだけ減るという位相的な単調性です。違うのは、対象が 1 次元の零点であり、楕円体の距離関数の臨界点や軸方向の対の生成・消滅ではないことです。
+
+5. **Chung–Ombao (2021), Dyck paths**  
+同じなのは、生誕と死滅の順序が Dyck 路で符号化され、その総数がカタラン数になるという組合せ構造です。違うのは、これが位相的データ解析の生誕・死滅対を数える一般論であり、楕円体の形状流の具体的一対の軌道がすべて実現することを示したものではない点です。
+
+今回の結果 1〜4 のうち、とくに結果 2 の「最長軸を除く各軸の一対が中心で生まれ、表面で抜けて戻らない」という定性的な主張と、結果 3 の「その順序がカタラン数・小シュレーダー数で数えられる」という組合せ的主張を同時に扱った文献は、この検索では見つかりませんでした。
