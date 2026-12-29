@@ -2,26 +2,26 @@
 title: "The Way Back to the Ball"
 subtitle: "Once a Pair of Stationary Points of an Ellipsoid Vanishes, It Never Returns"
 author: "Katsushi Furuta (DAYBREAK) · ORCID 0009-0005-3129-8043"
-date: "Draft for checking · 30 December 2026 · doi:10.5281/zenodo.25768527 (reserved)"
+date: "Version 1.0 · 30 December 2026 · doi:10.5281/zenodo.25768527"
 ---
 
 ## What this paper shows
 
-\enlargethispage{3\baselineskip}A long, thin ellipsoid returns little by little to a ball, without changing its volume. On the way, how do the stationary points inside it move?
+A long, thin ellipsoid returns little by little to a ball, without changing its volume. On the way, how do the stationary points inside it move? (Give each interior point a number, the average obliqueness of the lines of sight from it to the surface. The stationary points are the valley floors and passes of the landscape formed by these numbers.)
 
-![](wb_en_fig0_story.pdf){width=72%}
+\begin{center}\includegraphics[width=0.7\linewidth]{wb_en_fig0_story.pdf}\end{center}
 
-**Figure 1.** Time runs from left to right. The upper row shows the shape from the side, the lower row the section perpendicular to the longest axis (drawn to the same size, so that it is easy to see). The dots are the stationary points, and the numbers below count them. In the fourth picture the pair on the shortest axis lies just inside the surface. The computation starts from the shape whose semi-axes are in the ratio 1 : 1.4 : 60. The figure is an illustration from floating-point computation and is not used in the proofs.
+**Figure 1.** Time runs from left to right. The upper row shows the shape from the side, the lower row the section perpendicular to the longest axis (drawn to the same size, so that it is easy to see). The marks are the stationary points, and the numbers below count them. In the fourth picture the pair on the shortest axis lies just inside the surface. The computation starts from the shape whose semi-axes are in the ratio 1 : 1.4 : 60. The figure is an illustration from floating-point computation and is not used in the proofs.
 
-Take three or more dimensions, and let all semi-axes have different lengths.
+In three or more dimensions, suppose that all semi-axes have different lengths.
 
 1. The stationary points other than the centre are born at the centre, two at a time. They move outwards, measured as a fraction of the way to the surface, then leave through the surface and vanish. In the text such a couple is called a "pair".
-2. Follow the way into the past as well. Then on every axis but the longest, a pair is born only once and leaves only once. **Once a pair has vanished, it never returns.**
-3. Both the births and the exits begin with the longer axes. On the longest axis no pair is ever born.
+2. Follow the way into the past as well. Then on every axis but the longest, a pair is born exactly once and leaves exactly once. **Once a pair has vanished, it never returns.**
+3. Births and exits both proceed in order from the longer axes to the shorter ones. On the longest axis no pair is ever born.
 
 This does not follow merely from the fact that the shape returns to a ball. If the rule for returning is changed, a pair that has vanished may come back (Figure 4, right).
 
-**Note.** The letter d in the text is the number of dimensions, which is also the number of axes of the ellipsoid. If higher dimensions are unfamiliar, you may read d as 3 throughout. Everything then makes sense as a story about ordinary ellipsoids.
+**Note.** The letter d in the text is the number of dimensions, which is also the number of axes of the ellipsoid. If higher dimensions are unfamiliar, you may read d as 3 throughout. The text then reads as a story about ordinary ellipsoids.
 
 ## Abstract
 
@@ -29,7 +29,7 @@ From a point inside an ellipsoid, look around at the surface, measure the angle 
 
 In the present paper it is the shape of the ellipsoid that moves. The value at the centre is 0 only when the shape is a ball, and positive for every other shape. Keep the volume fixed and change the shape in the direction in which this value falls fastest, the distance between shapes being measured by the logarithms of the semi-axes. Then every ellipsoid returns to the ball.
 
-We extend this way both into the past and into the future. In three or more dimensions, when all semi-axes have different lengths, on every axis except the longest a pair is born at the centre exactly once and leaves through the surface exactly once. Once a pair has vanished, it never returns. As long as the pair exists, its distance from the centre, divided by the length of the semi-axis at that moment, keeps increasing. The distance itself can decrease just before the exit for the pair on the middle axis in three dimensions; it does so if and only if the middle semi-axis is longer than the geometric mean of the other two. The order among the axes is determined as well: both births and exits begin with the longer axes. Start from shapes on which no pair has yet been born on any axis. As the initial shape varies, the number of possible orders of births and exits, simultaneous events aside, is the (d − 1)-th Catalan number: 2 in three dimensions, 5 in four and 14 in five; and all of them do occur.
+We extend this way both into the past and into the future. In three or more dimensions, when all semi-axes have different lengths, on every axis except the longest a pair is born at the centre exactly once and leaves through the surface exactly once. Once a pair has vanished, it never returns. As long as the pair exists, its distance from the centre, divided by the length of the semi-axis at that moment, keeps increasing. The distance itself can decrease just before the exit for the pair on the middle axis in three dimensions; it does so if and only if the middle semi-axis is longer than the geometric mean of the other two. The order among the axes is determined as well: births and exits both proceed in order from the longer axes to the shorter ones. Start from shapes on which no pair has yet been born on any axis. As the initial shape varies, the number of possible orders of births and exits, simultaneous events aside, is the (d − 1)-th Catalan number: 2 in three dimensions, 5 in four and 14 in five; and all of them do occur.
 
 This does not hold for every rule that leads back to the ball. For other rules, even symmetric ones under which every shape returns to the ball, a pair that has left may come back from the surface, and a pair that has been born may turn back to the centre. On the other hand, the rule of this paper is not the only one for which pairs never return; it belongs to a continuous family of such rules. In the plane the pair remains, however close the ellipse comes to a circle. No numerical computation is used in the proofs of the theorems.
 
@@ -43,19 +43,19 @@ In three or more dimensions, shapes close enough to a ball have no pairs. So if 
 
 **The way back.** There are countless ways back to the ball. In this paper we choose one that is determined by the same quantity. Look around at the surface from the centre of the ellipsoid. For a ball, every line of sight meets the surface at a right angle, so the value at the centre is 0. For any other shape it is positive. We therefore regard this value as the remoteness from the ball. Without changing the volume, we change the shape in the direction in which this value falls fastest. We call this **the way back**. Which direction is fastest depends on how the distance between shapes is measured. Here we use the ordinary distance between the logarithms of the semi-axes.
 
-**The answer.** Take three or more dimensions, and let all semi-axes have different lengths. Along the whole of the way back, on every axis except the longest, a pair is born at the centre exactly once, moves outwards as a fraction of the current semi-axis, and leaves through the surface exactly once (Theorem 2, Figure 2).
+**The answer.** In three or more dimensions, suppose that all semi-axes have different lengths. Along the whole of the way back, on every axis except the longest, a pair is born at the centre exactly once, moves outwards as a fraction of the current semi-axis, and leaves through the surface exactly once (Theorem 2, Figure 2).
 
 ![](wb_en_fig1_way.pdf){width=100%}
 
 **Figure 2.** An example of the way back in three dimensions, starting from a long, thin shape whose semi-axes are in the ratio 1 : 1.4 : 60. Left: the lengths of the three semi-axes; the volume is constant. Right: the places of the pairs, as a fraction of the way from the centre to the surface. The pair on the middle axis is born first and leaves first. The figure is an illustration from floating-point computation and is not used in the proofs.
 
-**Not every way back will do.** That there is no turning back is not a matter of course. The value at the centre keeps falling, but the quantity that decides the birth of a pair may decrease after the pair has left (end of Section 4). If the rule is changed, then even when the difference of the logarithms of any two unequal semi-axes keeps shrinking and every shape returns to the ball, a pair that has left may come back, and a pair that has been born may turn back to the centre (Theorem 5, Figure 4). That pairs never return is a consequence not of the return to the ball but of the nature of the rule. We also give a family of rules for which pairs never return (Theorem 6).
+**Not every way back will do.** It is not obvious that there is no turning back. The value at the centre keeps falling, but the quantity that decides the birth of a pair may decrease after the pair has left (end of Section 4). If the rule is changed, then even when the difference of the logarithms of any two unequal semi-axes keeps shrinking and every shape returns to the ball, a pair that has left may come back, and a pair that has been born may turn back to the centre (Theorem 5, Figure 4). That pairs never return is a consequence not of the return to the ball but of the nature of the rule. We also give a family of rules for which pairs never return (Theorem 6).
 
 **The word "time".** Time in this paper is a scale that marks the position along the way. The words "is born", "leaves" and "returns" describe how the stationary points change as one advances along this scale. They are not meant to explain the arrow of time in physics.
 
-**Plan.** Section 2 collects the results of [1] and defines the way back. Section 3 shows that the way back always converges to the ball. Section 4 is the core: a pair is born only once and leaves only once. Section 5 counts the orders of events among the axes. Section 6 treats semi-axes of equal length, and the plane. Section 7 gives examples in which pairs return when the rule is changed, and a family of rules under which they still do not. A limit to the extent of that family, and the reason for measuring by the logarithms of the semi-axes, are left to the appendices. The chain of proofs runs from Lemmas 1 and 2 to Proposition 1, from Proposition 1 to Theorem 2, and from Theorem 2 to Theorem 3. Theorem 5 uses Theorems 1 and 2 and formula (8); Theorem 6 uses the estimates of Proposition 1.
+**Plan.** Section 2 collects the results of [1] and defines the way back. Section 3 shows that the way back always converges to the ball. Section 4 is the core: a pair is born exactly once and leaves exactly once. Section 5 counts the orders of events among the axes. Section 6 treats semi-axes of equal length, and the plane. Section 7 gives examples in which pairs return when the rule is changed, and a family of rules under which they still do not. A limit to the extent of that family, and the reason for measuring by the logarithms of the semi-axes, are left to the appendices. The chain of proofs runs from Lemmas 1 and 2 to Proposition 1, from Proposition 1 to Theorem 2, and from Theorem 2 to Theorem 3. Theorem 5 uses Theorems 1 and 2 and formula (8); Theorem 6 uses the estimates of Proposition 1.
 
-What is proved are the theorems, the propositions and the lemmas. The figures, and what is marked "numerically", come from floating-point computation.
+The theorems, propositions and lemmas are proved. The figures, and what is marked "numerically", come from floating-point computation.
 
 ## 2 The quantity for points, and the quantity for shapes
 
@@ -96,7 +96,7 @@ $$
 
 By the Cauchy–Schwarz inequality $|L\xi|\,|L^{-1}\xi|\ge|\xi|^2=1$, hence Φ ≥ 0. Equality holds for almost every ξ only when all semi-axes are equal. So on H the only shape with Φ = 0 is the ball (a = 0). There is another reading of Φ, as the size of a bias in direction (Section 8).
 
-**The way back.** On H we move the shape along the gradient of Φ with respect to the ordinary inner product:
+**The way back.** On H we move the shape along the negative gradient of Φ with respect to the ordinary inner product:
 
 $$
 \dot a=-\nabla\Phi(a).
@@ -114,7 +114,7 @@ $$
 \bar\pi_i=\Bigl\langle\frac{l_i^{-2}\xi_i^2}{\sum_jl_j^{-2}\xi_j^2}\Bigr\rangle.
 $$
 
-The former is the share in the original ellipsoid, the latter the share in the ellipsoid whose semi-axes are the reciprocals. Both sum to 1. Differentiate (3): the derivative of $\langle\log|L\xi|\rangle$ with respect to $a_i$ is $\pi_i$, and that of $\langle\log|L^{-1}\xi|\rangle$ is $-\bar\pi_i$. Hence
+The former is the share in the original ellipsoid, the latter the share in the ellipsoid whose semi-axes are the reciprocals. Each family of shares sums to 1. Differentiate (3): the derivative of $\langle\log|L\xi|\rangle$ with respect to $a_i$ is $\pi_i$, and that of $\langle\log|L^{-1}\xi|\rangle$ is $-\bar\pi_i$. Hence
 
 $$
 \dot a_i=-g_i,\qquad g_i=\pi_i-\bar\pi_i,\qquad \sum_ig_i=0.
@@ -368,7 +368,7 @@ $$
 P'(b)=g_2-\frac{g_1+g_3}2=\frac32\,g_2,
 $$
 
-so $\dot b=\dot a_2=-g_2$ has the sign opposite to b, and is 0 if b = 0. We held h fixed only while differentiating; this relation of signs holds for every shape. A shape with b = 0 moves with b = 0. Since solutions are unique, no other way can arrive at b = 0 in finite time. So the sign of b does not change.
+so $\dot b=\dot a_2=-g_2$ has the sign opposite to b, and is 0 if b = 0. We held h fixed only while differentiating; this relation of signs holds for every shape. A shape with b = 0 moves with b = 0. Since solutions are unique, no other path can reach b = 0 in finite time. So the sign of b does not change.
 
 If b ≤ 0, then $\dot a_2\ge0$, and $\dot s_2>0$ while the pair exists, so X strictly increases.
 
@@ -392,7 +392,7 @@ That $B'$ grows without bound, which was used in the proof, is special to three 
 
 In this section, too, let d ≥ 3 and let all semi-axes have different lengths. Put n = d − 1 and renumber the n axes other than the longest **from the longer side** as j = 1, …, n. This j-th axis is the (d − j)-th in the original numbering. Let $b_j$ be the time at which its pair is born and $e_j$ the time at which it leaves.
 
-On one and the same shape, both C and S are larger for longer axes. Each of them passes from negative to positive only once, so the longer axes change first:
+For any given shape, both C and S are larger for longer axes. Each of them passes from negative to positive only once, so the longer axes change first:
 
 $$
 b_1<b_2<\cdots<b_n,\qquad e_1<e_2<\cdots<e_n,\qquad b_j<e_j .
@@ -401,10 +401,10 @@ $$
 
 The pair that is born first leaves first. The only freedom left is how the births and the exits are interleaved.
 
-**Theorem 3.** Start from shapes with no pairs on which no pair has yet been born (C < 0 on every axis except the longest). The possible orders are as many as stated below, and every one of them does occur.
+**Theorem 3.** Start from shapes with no pairs on which no pair has yet been born (C < 0 on every axis except the longest). The number of possible orders is given below, and every one of them does occur.
 
 1. When no two times coincide, there are at most $\mathrm{Cat}(n)=\frac1{n+1}\binom{2n}n$ orders of the 2n events.
-2. When simultaneous events are counted as different orders, there are at most $\sum_{m=1}^n\frac1n\binom nm\binom n{m-1}2^{m-1}$ (the little Schröder numbers).
+2. When orders with simultaneous events are counted as separate orders, there are at most $\sum_{m=1}^n\frac1n\binom nm\binom n{m-1}2^{m-1}$ (the little Schröder numbers).
 3. Every one of them does occur.
 
 | Dimension d | 3 | 4 | 5 | 6 |
@@ -424,10 +424,10 @@ By (12), the only events that can coincide are $e_h=b_j$ (h < j). Resolve this a
 
 *Estimates of the times.* Let K be a number with $e^K>d^2-1$. Keeping only the factor of the longest axis in the product in (1) gives $\pi_i\le1/(1+e^{D_i})$. So if $D_i\ge K$, then $\pi_i<\frac1{d^2}$, that is, $C_i<0$. Moreover, if δ > 0 is small enough, then $D_i\le\delta$ implies $S_i>0$. Indeed $l_j/l_i\le e^\delta$ for every j, so $A_i(1)$ has a lower bound that tends to $\frac d{2(d-1)}>\frac1{d-1}$ as δ → 0.
 
-Let $x_j=a_{d-j+1}-a_{d-j}\ge0$ be the differences of the logarithms of neighbouring axes of the initial shape (in the original numbering from the shortest). The difference between the longest axis and the j-th from the longer side is $x_1+\cdots+x_j$. Put $x_1=K$. Differences equal to 0 are allowed. Proposition 1 holds also when some axes are equal, so the proof of part 1 of Theorem 2 applies as it stands to every axis shorter than the longest, and $b_j$ and $e_j$ are uniquely determined. Axes of equal length have equal times. Initially all n axes other than the longest have C < 0. The time with $C_i=0$ comes only after $D_i<K$, and $S_i=0$ occurs only while $D_i>\delta$. From $|\dot D_i|\le2$ and (7),
+Let $x_j=a_{d-j+1}-a_{d-j}\ge0$ be the differences of the logarithms of neighbouring axes of the initial shape (in the original numbering from the shortest). The difference between the longest axis and the j-th from the longer side is $x_1+\cdots+x_j$. Put $x_1=K$. Differences equal to 0 are allowed. Proposition 1 holds also when some axes are equal, so the proof of part 1 of Theorem 2 applies as it stands to every axis shorter than the longest, and $b_j$ and $e_j$ are uniquely determined. Axes of equal length have equal times. Initially all n axes other than the longest have C < 0. The time with $C_i=0$ comes only after $D_i<K$, and $S_i=0$ occurs only while $D_i>\delta$. From $|\dot D_i|\le2$ and (7) we get
 
 $$
-\frac{x_1+\cdots+x_j-K}2\le b_j<e_j\le\frac{x_1+\cdots+x_j}{c_\delta}
+\frac{x_1+\cdots+x_j-K}2\le b_j<e_j\le\frac{x_1+\cdots+x_j}{c_\delta}.
 \tag{13}
 $$
 
@@ -455,7 +455,7 @@ An order without coinciding times does not change when the shape is changed slig
 
 **Semi-axes of equal length.** Suppose there are M different lengths, with M ≥ 2 and d ≥ 3. Axes of equal length share the same $C_i$, $S_i$ and $A_i$. By [1], the stationary points are the centre and one sphere for each length with $C>0>S$. The sphere lies in the space spanned by the axes of that length, and its radius, measured as a fraction, is $\sqrt{s_i}$. It is a pair if there is one axis of that length, and a circle if there are two. Along the way back equal lengths stay equal (Theorem 1).
 
-Proposition 1 holds also when some axes have equal length. So Theorem 2 holds as it stands for each group except the longest, with "pair" replaced by "sphere". Theorem 3 also holds, with n = M − 1 and with the differences taken between groups. For example, in a long, thin spheroid in three dimensions, a circle perpendicular to the longest axis is born exactly once and leaves exactly once.
+Proposition 1 holds also when some axes have equal length. So Theorem 2 holds as it stands for each group except the longest, with "pair" replaced by "sphere". Theorem 3 also holds, with n = M − 1 and with the differences taken between groups. For example, in a prolate (long, thin) spheroid in three dimensions, a circle perpendicular to the longest axis is born exactly once and leaves exactly once.
 
 **The plane.** For d = 2 things are different. In this case the solution can be written down completely.
 
@@ -473,7 +473,7 @@ In three or more dimensions the pairs leave because $S=\frac{d-2}{2(d-1)}$ is po
 
 ## 7 When the rule is changed
 
-**What remains.** If only the pace of time is changed, the path is the same, and so are the orders of events. For example, nothing changes if Φ is replaced by φ(Φ) with a strictly increasing smooth function φ (φ′ > 0). Also, in three or more dimensions, on every path to the ball that starts from the island with the largest number and passes only through shapes whose semi-axes all have different lengths, the pairs vanish for the last time in order from the longer axes [1].
+**What remains.** If only the pace of time is changed, the path is the same, and so are the orders of events. For example, nothing changes if Φ is replaced by φ(Φ) with a strictly increasing smooth function φ (φ′ > 0). Also, in three or more dimensions, on every path to the ball that starts from the island of shapes with the largest number of stationary points (a connected region on the map of shapes [1]) and passes only through shapes whose semi-axes all have different lengths, the pairs vanish for the last time in order from the longer axes [1].
 
 But "never returns" does not remain.
 
@@ -528,11 +528,11 @@ satisfies $Eg=\hat g$ and is positive definite. Indeed, for x ≠ 0 both terms o
 
 Neither rule of Theorem 5 looks unnatural. They are symmetric and smooth, the difference of the logarithms of any two unequal semi-axes keeps shrinking, and every shape returns to the ball. Even so, a pair that has left returns from the surface, and a pair that has been born turns back to the centre. The words "exactly once" in Theorem 2 express a property of the rule, for births and for exits alike.
 
-![](wb_en_fig3_map.pdf){width=80%}
+\begin{center}\includegraphics[width=0.8\linewidth]{wb_en_fig3_map.pdf}\end{center}
 
-**Figure 4.** Ways back on the map of shapes in three dimensions. The map is that of Theorem 7 of [1]; one point stands for one shape. The scale takes the length of a semi-axis, with the longest as 1, and assigns 0 to length 0, 1 to the threshold of birth, 2 to the threshold of exit and 3 to the length of the longest axis, with linear functions in between. When the scale passes 1, the pair on that axis is born at the centre; when it passes 2, the pair leaves through the surface. The colours give the number of stationary points: orange 5, blue 3, grey 1. Left: the way back of this paper. No line crosses any threshold more than once. Right: an example with a changed rule, (a) of Theorem 5 in three dimensions with λ = 10 and ε = 0.02, starting from a shape with semi-axes in the ratio of about $1:9.6\times10^{19}:4.9\times10^{20}$. The pair on the middle axis leaves at 1, returns from the surface at 2, and leaves again at 3. The figure is an illustration and is not used in the proofs.
+**Figure 4.** Ways back on the map of shapes in three dimensions. The map is that of Theorem 7 of [1]; one point stands for one shape. The scale takes the length of a semi-axis, with the longest as 1, and assigns 0 to length 0, 1 to the threshold of birth, 2 to the threshold of exit and 3 to the length of the longest axis, with linear functions in between. When the scale passes 1, the pair on that axis is born at the centre; when it passes 2, the pair leaves through the surface. The colours give the number of stationary points: orange 5, blue 3, grey 1. Left: the way back of this paper. No line crosses any threshold more than once. Right: an example with a changed rule, (a) of Theorem 5 in three dimensions with λ = 10 and ε = 0.02, starting from a shape with semi-axes in the ratio of about $1:9.6\times10^{19}:4.9\times10^{20}$. The pair on the middle axis leaves at the point marked (i), returns from the surface at (ii), and leaves again at (iii). The figure is an illustration and is not used in the proofs.
 
-**A family of rules without return.** Is the rule of this paper the only special one? It is not. For a number ρ ≥ 0 put
+**A family of rules without return.** Is the rule of this paper, then, the only one without return? It is not. For a number ρ ≥ 0 put
 
 $$
 \Phi_\rho(a)=\langle\log|L\xi|\rangle+\rho\,\langle\log|L^{-1}\xi|\rangle.
@@ -588,17 +588,17 @@ $$
 \mathcal N(x)=\mathcal N(0)-\frac12\sum_{i=1}^d\bar\pi_i\,x_i^2
 $$
 
-(Di Fratta [4], Theorem 2.1). So $\bar\pi_i$ is the second derivative in the direction of the i-th axis with the sign reversed. In this paper we call this integral the demagnetizing factor in every dimension. The share $\pi_i$ is the demagnetizing factor of the ellipsoid whose semi-axes are the reciprocals. So on the way back (5) an ellipsoid changes its shape according to the difference between its own demagnetizing factors and those of the reciprocal ellipsoid. We found no flow of shapes with demagnetizing factors as velocities within the range of our search.
+(Di Fratta [4], Theorem 2.1). So $\bar\pi_i$ is minus the second derivative of $\mathcal N$ in the direction of the i-th axis. In this paper we call this integral the demagnetizing factor in every dimension. The share $\pi_i$ is the demagnetizing factor of the ellipsoid whose semi-axes are the reciprocals. So on the way back (5) an ellipsoid changes its shape according to the difference between its own demagnetizing factors and those of the reciprocal ellipsoid. We found no flow of shapes with demagnetizing factors as velocities within the range of our search.
 
 **Flows towards balls and ellipsoids.** Geometric flows that move convex surfaces have been studied extensively. Under mean curvature flow a convex surface shrinks to a point, and its shape tends to a sphere [10]. Under the affine normal flow a convex surface shrinks to a point and, after rescaling, tends to an ellipsoid [11]. Under this flow an ellipsoid shrinks without changing its shape, so it does not return to a ball. There are also studies that move shapes with finitely many variables. As a model of wearing stones, Domokos and Gibbons [15] studied an ordinary differential equation for the three side lengths of the box around a stone. The curvature is taken from the ellipsoid inscribed in the box. For the model in which the worn stone and the stones that hit it have the same shape and size, they state that every shape tends to a sphere, and that with friction the shape may settle at one that is not a sphere. So this paper is not the first to treat a flow with finitely many variables under which shapes tend to a sphere. The way back of this paper is moved by a different rule: the volume is constant and the motion is determined by the gradient of Φ. Stationary points inside the shape are not treated in [15].
 
-**How the number of critical points changes.** A study of the number of critical points while the shape moves is Domokos [5]. Along flows determined by curvature, he considered the critical points of the distance from a fixed point measured on a curve, and showed that their number changes monotonically under the assumption that only generic bifurcations occur. For surfaces this monotonicity does not hold as it stands, and the result is a weaker one under probabilistic assumptions. Both the quantity and the flow differ from ours. In [5] the critical points of a distance on the boundary are counted; here we count the stationary points of a quantity defined for interior points. Moreover, in this paper the total number of stationary points is not monotone; it goes up and down (Figure 3). What runs one way is the life of the pair on each axis. The theorem that the number of zeros of a solution of a parabolic equation in one dimension does not increase under suitable boundary conditions [12] is also a result of the type "once vanished, never returns". The proofs of this paper do not use it.
+**How the number of critical points changes.** Domokos [5] studied how the number of critical points changes while the shape moves. Along flows determined by curvature, he considered the critical points of the distance from a fixed point measured on a curve, and showed that their number changes monotonically under the assumption that only generic bifurcations occur. For surfaces this monotonicity does not hold as it stands, and the result is a weaker one under probabilistic assumptions. Both the quantity and the flow differ from ours. In [5] the critical points of a distance on the boundary are counted; here we count the stationary points of a quantity defined for interior points. Moreover, in this paper the total number of stationary points is not monotone; it goes up and down (Figure 3). What runs one way is the life of the pair on each axis. The theorem that the number of zeros of a solution of a parabolic equation in one dimension does not increase under suitable boundary conditions [12] is also a result of the type "once vanished, never returns". The proofs of this paper do not use it.
 
 **Counting.** Counting orders of births and deaths by the Catalan numbers, as for arrangements of brackets, is done in topological data analysis as well [13]. Closer still are the ways of joining 2n points in twos such that no couple lies inside another (nonnesting matchings). It is well known that their number, too, is the Catalan number (Stanley [14]). The orders in which the pair born first leaves first are exactly these. What this paper adds is that on the way back of ellipsoids the pair born first leaves first, and that all the permitted orders, including those with simultaneous events, do occur.
 
 ## 9 Scope and open problems
 
-**What is shown.** For ellipsoids of fixed volume and the way back along the gradient of the central value Φ: the convergence to the ball and its rate (d ≥ 2); that a pair is born only once and leaves only once, that its fraction from the centre keeps increasing, and the number of orders and their realisation (d ≥ 3); the case of semi-axes of equal length; and the solution in the plane. When the rule is changed: in every dimension from three upwards there are examples in which a pair returns from the surface and in which it turns back to the centre, and there is a family of rules without return.
+**What is shown.** For ellipsoids of fixed volume and the way back along the negative gradient of the central value Φ: the convergence to the ball and its rate (d ≥ 2); that a pair is born exactly once and leaves exactly once, that its fraction from the centre keeps increasing, and the number of orders and their realisation (d ≥ 3); the case of semi-axes of equal length; and the solution in the plane. When the rule is changed: in every dimension from three upwards there are examples in which a pair returns from the surface and in which it turns back to the centre, and there is a family of rules without return.
 
 **What is not shown.**
 
@@ -667,12 +667,12 @@ A shape with aligned axes does not change when the coordinate axes are reflected
 This research was carried out by one author and several AI systems with separate roles. The author posed the question, chose the subject of the return to the ball and the title, and decided which results to adopt; the author is responsible for the content. Design, checking and audit were assigned to AIs in separate conversations. The author calls this way of working the AI-I-AI Verification Cycle.
 
 - **Design** (ChatGPT Codex, GPT-6.3 Astra, OpenAI): the proof in all dimensions. Proposition 1 and its proof, the counting of the orders and their realisation, and the counterexamples with a changed rule are due to it.
-- **Checking** (Claude Code, Claude Opus 5.6, Anthropic): before opening the design document (according to its own statement), this role derived its own answer from the definitions alone and recorded it. It then checked the design document line by line.
+- **Checking** (Claude Code, Claude Opus 5.6, Anthropic): before opening the design document (according to its own statement), this role derived its own answer from the definitions alone and recorded it. It then checked the design document line by line. This role was carried out in two conversations: the first covers the answer, the check of the design and the reading of draft v0.2, the second the later checks of drafts v0.3 and v0.6.
 - **Audit** (Claude, Claude Opus 5.6, Anthropic): trial computations, request texts, audit of the design, drafting of this manuscript, and figures.
 - **Literature** (Perplexity): search for earlier work. The audit role checked the bibliographic data against registries. The passages cited were read directly in the originals for [4], [5] and [13]; the checking role read the arXiv versions. For [15] and [18] the audit role checked them through automatic summaries of the arXiv versions. After draft v0.13 the audit role searched again with other words and added [17]–[19]. The other references were checked only as far as their abstracts or their descriptions in other works.
 - **Outside readers** (Gemini, Google; Copilot, Microsoft): Gemini read draft v0.12 throughout and reported that it had found no errors. Copilot read draft v0.15 and reported that it had found no concrete errors, but that it could not guarantee correctness because it had not rederived all the proofs. Both pointed out places where more explanation was needed, and it was added.
 
-Before opening the design, the checking role and the audit role had separately arrived at the "easy case" of Section 4. For the remaining case, axes that cross a threshold while they shrink, neither had found a proof; both had only numerical indications. It was the design role that proved it. Proposition 2 and Theorem 6 were added and proved by the design role after reading version 0.2 of the draft, and were verified by the audit role and the checking role. After reading version 0.7, the design role strengthened Proposition 2 to a necessary and sufficient condition, and the audit role verified this. The checking role, which had not proposed it, proved the part on the sign by another route and checked the proof in the manuscript line by line; it had, however, read this proof in an earlier version. The proof in all dimensions that "different paths appear" in Theorem 6 is due to the checking role. The end of Section 4 in the same version contained an error about signs near the ball: the audit role had dropped one of the conditions in the design document. The design role and the checking role each gave a counterexample, and it was corrected. The audit role also wrote the manuscript, so the audit is not independent of the manuscript. A Claude (Anthropic) in another conversation also read version 0.7 and proposed the explanation of the metric and the extension of Theorem 5 to all dimensions and to the side of the centre. It also read version 0.9, found one gap in the proof of (b) of Theorem 5, and supplied both the way to close it and Proposition 3. The audit role recomputed these by hand. The design role, which had not proposed them, also checked Theorem 5, Proposition 3 and Appendix B line by line, supported the conclusions, and pointed out shortcomings in the definitions of words and in the way the estimates were written. These, too, were corrected. Since these are AIs of the same lineage, we do not count this as external refereeing. The paper has not been externally refereed. This English version was translated from the approved Japanese text by the audit role.
+Before opening the design, the checking role and the audit role had separately arrived at the "easy case" of Section 4. For the remaining case, axes that cross a threshold while they shrink, neither had found a proof; both had only numerical indications. It was the design role that proved it. Proposition 2 and Theorem 6 were added and proved by the design role after reading version 0.2 of the draft, and were verified by the audit role and the checking role. After reading version 0.7, the design role strengthened Proposition 2 to a necessary and sufficient condition, and the audit role verified this. The proof in all dimensions that "different paths appear" in Theorem 6 is due to the checking role. The end of Section 4 in version 0.2 contained an error about signs near the ball: the audit role had dropped one of the conditions in the design document. The design role and the checking role each gave a counterexample, and it was corrected. The audit role also wrote the manuscript, so the audit is not independent of the manuscript. A Claude (Anthropic) in another conversation also read version 0.7 and proposed the explanation of the metric and the extension of Theorem 5 to all dimensions and to the side of the centre. It also read version 0.9, found one gap in the proof of (b) of Theorem 5, and supplied both the way to close it and Proposition 3. The audit role recomputed these by hand. The same conversation also checked the strengthened Proposition 2, which it had not proposed: it proved the part on the sign by another route and checked the proof in the manuscript line by line. It had, however, read this proof in an earlier version. The design role, which had not proposed this extension or Proposition 3, also checked Theorem 5, Proposition 3 and Appendix B line by line, supported the conclusions, and pointed out shortcomings in the definitions of words and in the way the estimates were written. These, too, were corrected. Since these are AIs of the same lineage, we do not count this as external refereeing. The paper has not been externally refereed. This English version was translated from the approved Japanese text by the audit role. It was checked against the Japanese text by the Claude in another conversation mentioned above.
 
 AI systems are not authors.
 
@@ -692,9 +692,9 @@ Repository: <https://github.com/cotaxxxx/bg-triaxial-family>
 | review of draft v0.2 by the checking role | `e9a2619a94f9077a6b04d63646a113199cdea222` |
 | review of draft v0.7 by the design role, with the proof of the stronger Proposition 2 | `691eef3996083862c69b34fa2e48ed1ce0bf38bb` |
 | remarks on draft v0.9 by a Claude in another conversation, with the proof of Proposition 3 | `fb55a86c6ae134b456dce42adaf304bcd3ed2dc3` |
+| check of the stronger Proposition 2 by the same Claude in another conversation | `bde58e111b5f3a08a9a80af4cf3c660025711786` |
 | check of Theorem 5, Proposition 3 and the metric in draft v0.10 by the design role | `506e715b1f8d006780ba916bc8ec29bedc52103b` |
-| check of the stronger Proposition 2 by the checking role | `bde58e111b5f3a08a9a80af4cf3c660025711786` |
-| code of the figures | `5c660677b2d50d1a937222fcbde1f3ca53ab851a` |
+| code of the figures (en/figures_en.py) | `0eaee8ab74ed57b2ec57012130f57fd684e5e073` |
 
 No computer calculation is used in the proofs. Only the figures, and the one sentence marked "Numerically" after Proposition 2, come from floating-point computation.
 

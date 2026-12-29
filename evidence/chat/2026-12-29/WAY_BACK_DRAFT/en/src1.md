@@ -7,21 +7,21 @@ date: "VERSIONPLACEHOLDER · 30 December 2026 · DOIPLACEHOLDER"
 
 ## What this paper shows
 
-\enlargethispage{3\baselineskip}A long, thin ellipsoid returns little by little to a ball, without changing its volume. On the way, how do the stationary points inside it move?
+A long, thin ellipsoid returns little by little to a ball, without changing its volume. On the way, how do the stationary points inside it move? (Give each interior point a number, the average obliqueness of the lines of sight from it to the surface. The stationary points are the valley floors and passes of the landscape formed by these numbers.)
 
-![](wb_en_fig0_story.pdf){width=72%}
+\begin{center}\includegraphics[width=0.7\linewidth]{wb_en_fig0_story.pdf}\end{center}
 
-**Figure 1.** Time runs from left to right. The upper row shows the shape from the side, the lower row the section perpendicular to the longest axis (drawn to the same size, so that it is easy to see). The dots are the stationary points, and the numbers below count them. In the fourth picture the pair on the shortest axis lies just inside the surface. The computation starts from the shape whose semi-axes are in the ratio 1 : 1.4 : 60. The figure is an illustration from floating-point computation and is not used in the proofs.
+**Figure 1.** Time runs from left to right. The upper row shows the shape from the side, the lower row the section perpendicular to the longest axis (drawn to the same size, so that it is easy to see). The marks are the stationary points, and the numbers below count them. In the fourth picture the pair on the shortest axis lies just inside the surface. The computation starts from the shape whose semi-axes are in the ratio 1 : 1.4 : 60. The figure is an illustration from floating-point computation and is not used in the proofs.
 
-Take three or more dimensions, and let all semi-axes have different lengths.
+In three or more dimensions, suppose that all semi-axes have different lengths.
 
 1. The stationary points other than the centre are born at the centre, two at a time. They move outwards, measured as a fraction of the way to the surface, then leave through the surface and vanish. In the text such a couple is called a "pair".
-2. Follow the way into the past as well. Then on every axis but the longest, a pair is born only once and leaves only once. **Once a pair has vanished, it never returns.**
-3. Both the births and the exits begin with the longer axes. On the longest axis no pair is ever born.
+2. Follow the way into the past as well. Then on every axis but the longest, a pair is born exactly once and leaves exactly once. **Once a pair has vanished, it never returns.**
+3. Births and exits both proceed in order from the longer axes to the shorter ones. On the longest axis no pair is ever born.
 
 This does not follow merely from the fact that the shape returns to a ball. If the rule for returning is changed, a pair that has vanished may come back (Figure 4, right).
 
-**Note.** The letter d in the text is the number of dimensions, which is also the number of axes of the ellipsoid. If higher dimensions are unfamiliar, you may read d as 3 throughout. Everything then makes sense as a story about ordinary ellipsoids.
+**Note.** The letter d in the text is the number of dimensions, which is also the number of axes of the ellipsoid. If higher dimensions are unfamiliar, you may read d as 3 throughout. The text then reads as a story about ordinary ellipsoids.
 
 ## Abstract
 
@@ -29,7 +29,7 @@ From a point inside an ellipsoid, look around at the surface, measure the angle 
 
 In the present paper it is the shape of the ellipsoid that moves. The value at the centre is 0 only when the shape is a ball, and positive for every other shape. Keep the volume fixed and change the shape in the direction in which this value falls fastest, the distance between shapes being measured by the logarithms of the semi-axes. Then every ellipsoid returns to the ball.
 
-We extend this way both into the past and into the future. In three or more dimensions, when all semi-axes have different lengths, on every axis except the longest a pair is born at the centre exactly once and leaves through the surface exactly once. Once a pair has vanished, it never returns. As long as the pair exists, its distance from the centre, divided by the length of the semi-axis at that moment, keeps increasing. The distance itself can decrease just before the exit for the pair on the middle axis in three dimensions; it does so if and only if the middle semi-axis is longer than the geometric mean of the other two. The order among the axes is determined as well: both births and exits begin with the longer axes. Start from shapes on which no pair has yet been born on any axis. As the initial shape varies, the number of possible orders of births and exits, simultaneous events aside, is the (d − 1)-th Catalan number: 2 in three dimensions, 5 in four and 14 in five; and all of them do occur.
+We extend this way both into the past and into the future. In three or more dimensions, when all semi-axes have different lengths, on every axis except the longest a pair is born at the centre exactly once and leaves through the surface exactly once. Once a pair has vanished, it never returns. As long as the pair exists, its distance from the centre, divided by the length of the semi-axis at that moment, keeps increasing. The distance itself can decrease just before the exit for the pair on the middle axis in three dimensions; it does so if and only if the middle semi-axis is longer than the geometric mean of the other two. The order among the axes is determined as well: births and exits both proceed in order from the longer axes to the shorter ones. Start from shapes on which no pair has yet been born on any axis. As the initial shape varies, the number of possible orders of births and exits, simultaneous events aside, is the (d − 1)-th Catalan number: 2 in three dimensions, 5 in four and 14 in five; and all of them do occur.
 
 This does not hold for every rule that leads back to the ball. For other rules, even symmetric ones under which every shape returns to the ball, a pair that has left may come back from the surface, and a pair that has been born may turn back to the centre. On the other hand, the rule of this paper is not the only one for which pairs never return; it belongs to a continuous family of such rules. In the plane the pair remains, however close the ellipse comes to a circle. No numerical computation is used in the proofs of the theorems.
 
@@ -43,19 +43,19 @@ In three or more dimensions, shapes close enough to a ball have no pairs. So if 
 
 **The way back.** There are countless ways back to the ball. In this paper we choose one that is determined by the same quantity. Look around at the surface from the centre of the ellipsoid. For a ball, every line of sight meets the surface at a right angle, so the value at the centre is 0. For any other shape it is positive. We therefore regard this value as the remoteness from the ball. Without changing the volume, we change the shape in the direction in which this value falls fastest. We call this **the way back**. Which direction is fastest depends on how the distance between shapes is measured. Here we use the ordinary distance between the logarithms of the semi-axes.
 
-**The answer.** Take three or more dimensions, and let all semi-axes have different lengths. Along the whole of the way back, on every axis except the longest, a pair is born at the centre exactly once, moves outwards as a fraction of the current semi-axis, and leaves through the surface exactly once (Theorem 2, Figure 2).
+**The answer.** In three or more dimensions, suppose that all semi-axes have different lengths. Along the whole of the way back, on every axis except the longest, a pair is born at the centre exactly once, moves outwards as a fraction of the current semi-axis, and leaves through the surface exactly once (Theorem 2, Figure 2).
 
 ![](wb_en_fig1_way.pdf){width=100%}
 
 **Figure 2.** An example of the way back in three dimensions, starting from a long, thin shape whose semi-axes are in the ratio 1 : 1.4 : 60. Left: the lengths of the three semi-axes; the volume is constant. Right: the places of the pairs, as a fraction of the way from the centre to the surface. The pair on the middle axis is born first and leaves first. The figure is an illustration from floating-point computation and is not used in the proofs.
 
-**Not every way back will do.** That there is no turning back is not a matter of course. The value at the centre keeps falling, but the quantity that decides the birth of a pair may decrease after the pair has left (end of Section 4). If the rule is changed, then even when the difference of the logarithms of any two unequal semi-axes keeps shrinking and every shape returns to the ball, a pair that has left may come back, and a pair that has been born may turn back to the centre (Theorem 5, Figure 4). That pairs never return is a consequence not of the return to the ball but of the nature of the rule. We also give a family of rules for which pairs never return (Theorem 6).
+**Not every way back will do.** It is not obvious that there is no turning back. The value at the centre keeps falling, but the quantity that decides the birth of a pair may decrease after the pair has left (end of Section 4). If the rule is changed, then even when the difference of the logarithms of any two unequal semi-axes keeps shrinking and every shape returns to the ball, a pair that has left may come back, and a pair that has been born may turn back to the centre (Theorem 5, Figure 4). That pairs never return is a consequence not of the return to the ball but of the nature of the rule. We also give a family of rules for which pairs never return (Theorem 6).
 
 **The word "time".** Time in this paper is a scale that marks the position along the way. The words "is born", "leaves" and "returns" describe how the stationary points change as one advances along this scale. They are not meant to explain the arrow of time in physics.
 
-**Plan.** Section 2 collects the results of [1] and defines the way back. Section 3 shows that the way back always converges to the ball. Section 4 is the core: a pair is born only once and leaves only once. Section 5 counts the orders of events among the axes. Section 6 treats semi-axes of equal length, and the plane. Section 7 gives examples in which pairs return when the rule is changed, and a family of rules under which they still do not. A limit to the extent of that family, and the reason for measuring by the logarithms of the semi-axes, are left to the appendices. The chain of proofs runs from Lemmas 1 and 2 to Proposition 1, from Proposition 1 to Theorem 2, and from Theorem 2 to Theorem 3. Theorem 5 uses Theorems 1 and 2 and formula (8); Theorem 6 uses the estimates of Proposition 1.
+**Plan.** Section 2 collects the results of [1] and defines the way back. Section 3 shows that the way back always converges to the ball. Section 4 is the core: a pair is born exactly once and leaves exactly once. Section 5 counts the orders of events among the axes. Section 6 treats semi-axes of equal length, and the plane. Section 7 gives examples in which pairs return when the rule is changed, and a family of rules under which they still do not. A limit to the extent of that family, and the reason for measuring by the logarithms of the semi-axes, are left to the appendices. The chain of proofs runs from Lemmas 1 and 2 to Proposition 1, from Proposition 1 to Theorem 2, and from Theorem 2 to Theorem 3. Theorem 5 uses Theorems 1 and 2 and formula (8); Theorem 6 uses the estimates of Proposition 1.
 
-What is proved are the theorems, the propositions and the lemmas. The figures, and what is marked "numerically", come from floating-point computation.
+The theorems, propositions and lemmas are proved. The figures, and what is marked "numerically", come from floating-point computation.
 
 ## 2 The quantity for points, and the quantity for shapes
 
@@ -85,7 +85,7 @@ The sign that matters at the centre is that of $C_i$, and the one that matters a
 
 By the Cauchy–Schwarz inequality $|L\xi|\,|L^{-1}\xi|\ge|\xi|^2=1$, hence Φ ≥ 0. Equality holds for almost every ξ only when all semi-axes are equal. So on H the only shape with Φ = 0 is the ball (a = 0). There is another reading of Φ, as the size of a bias in direction (Section 8).
 
-**The way back.** On H we move the shape along the gradient of Φ with respect to the ordinary inner product:
+**The way back.** On H we move the shape along the negative gradient of Φ with respect to the ordinary inner product:
 
 @@5.
 
@@ -97,7 +97,7 @@ We write out the gradient. Let the **share** of the i-th axis be
 
 @@6.
 
-The former is the share in the original ellipsoid, the latter the share in the ellipsoid whose semi-axes are the reciprocals. Both sum to 1. Differentiate (3): the derivative of $\langle\log|L\xi|\rangle$ with respect to $a_i$ is $\pi_i$, and that of $\langle\log|L^{-1}\xi|\rangle$ is $-\bar\pi_i$. Hence
+The former is the share in the original ellipsoid, the latter the share in the ellipsoid whose semi-axes are the reciprocals. Each family of shares sums to 1. Differentiate (3): the derivative of $\langle\log|L\xi|\rangle$ with respect to $a_i$ is $\pi_i$, and that of $\langle\log|L^{-1}\xi|\rangle$ is $-\bar\pi_i$. Hence
 
 @@7.
 
@@ -294,7 +294,7 @@ Hold h fixed and put $P(b)=\Phi(-h-\frac b2,\,b,\,h-\frac b2)$. The shape with t
 
 @@31,
 
-so $\dot b=\dot a_2=-g_2$ has the sign opposite to b, and is 0 if b = 0. We held h fixed only while differentiating; this relation of signs holds for every shape. A shape with b = 0 moves with b = 0. Since solutions are unique, no other way can arrive at b = 0 in finite time. So the sign of b does not change.
+so $\dot b=\dot a_2=-g_2$ has the sign opposite to b, and is 0 if b = 0. We held h fixed only while differentiating; this relation of signs holds for every shape. A shape with b = 0 moves with b = 0. Since solutions are unique, no other path can reach b = 0 in finite time. So the sign of b does not change.
 
 If b ≤ 0, then $\dot a_2\ge0$, and $\dot s_2>0$ while the pair exists, so X strictly increases.
 
@@ -314,16 +314,16 @@ That $B'$ grows without bound, which was used in the proof, is special to three 
 
 In this section, too, let d ≥ 3 and let all semi-axes have different lengths. Put n = d − 1 and renumber the n axes other than the longest **from the longer side** as j = 1, …, n. This j-th axis is the (d − j)-th in the original numbering. Let $b_j$ be the time at which its pair is born and $e_j$ the time at which it leaves.
 
-On one and the same shape, both C and S are larger for longer axes. Each of them passes from negative to positive only once, so the longer axes change first:
+For any given shape, both C and S are larger for longer axes. Each of them passes from negative to positive only once, so the longer axes change first:
 
 @@34
 
 The pair that is born first leaves first. The only freedom left is how the births and the exits are interleaved.
 
-**Theorem 3.** Start from shapes with no pairs on which no pair has yet been born (C < 0 on every axis except the longest). The possible orders are as many as stated below, and every one of them does occur.
+**Theorem 3.** Start from shapes with no pairs on which no pair has yet been born (C < 0 on every axis except the longest). The number of possible orders is given below, and every one of them does occur.
 
 1. When no two times coincide, there are at most $\mathrm{Cat}(n)=\frac1{n+1}\binom{2n}n$ orders of the 2n events.
-2. When simultaneous events are counted as different orders, there are at most $\sum_{m=1}^n\frac1n\binom nm\binom n{m-1}2^{m-1}$ (the little Schröder numbers).
+2. When orders with simultaneous events are counted as separate orders, there are at most $\sum_{m=1}^n\frac1n\binom nm\binom n{m-1}2^{m-1}$ (the little Schröder numbers).
 3. Every one of them does occur.
 
 | Dimension d | 3 | 4 | 5 | 6 |
@@ -343,9 +343,9 @@ By (12), the only events that can coincide are $e_h=b_j$ (h < j). Resolve this a
 
 *Estimates of the times.* Let K be a number with $e^K>d^2-1$. Keeping only the factor of the longest axis in the product in (1) gives $\pi_i\le1/(1+e^{D_i})$. So if $D_i\ge K$, then $\pi_i<\frac1{d^2}$, that is, $C_i<0$. Moreover, if δ > 0 is small enough, then $D_i\le\delta$ implies $S_i>0$. Indeed $l_j/l_i\le e^\delta$ for every j, so $A_i(1)$ has a lower bound that tends to $\frac d{2(d-1)}>\frac1{d-1}$ as δ → 0.
 
-Let $x_j=a_{d-j+1}-a_{d-j}\ge0$ be the differences of the logarithms of neighbouring axes of the initial shape (in the original numbering from the shortest). The difference between the longest axis and the j-th from the longer side is $x_1+\cdots+x_j$. Put $x_1=K$. Differences equal to 0 are allowed. Proposition 1 holds also when some axes are equal, so the proof of part 1 of Theorem 2 applies as it stands to every axis shorter than the longest, and $b_j$ and $e_j$ are uniquely determined. Axes of equal length have equal times. Initially all n axes other than the longest have C < 0. The time with $C_i=0$ comes only after $D_i<K$, and $S_i=0$ occurs only while $D_i>\delta$. From $|\dot D_i|\le2$ and (7),
+Let $x_j=a_{d-j+1}-a_{d-j}\ge0$ be the differences of the logarithms of neighbouring axes of the initial shape (in the original numbering from the shortest). The difference between the longest axis and the j-th from the longer side is $x_1+\cdots+x_j$. Put $x_1=K$. Differences equal to 0 are allowed. Proposition 1 holds also when some axes are equal, so the proof of part 1 of Theorem 2 applies as it stands to every axis shorter than the longest, and $b_j$ and $e_j$ are uniquely determined. Axes of equal length have equal times. Initially all n axes other than the longest have C < 0. The time with $C_i=0$ comes only after $D_i<K$, and $S_i=0$ occurs only while $D_i>\delta$. From $|\dot D_i|\le2$ and (7) we get
 
-@@35
+@@35.
 
 The upper bound on the right does not depend on the differences of the later axes. This is the key. By Proposition 1 the derivative is positive wherever $C_i$ or $S_i$ is 0, so $b_j$ and $e_j$ are continuous in x.
 
