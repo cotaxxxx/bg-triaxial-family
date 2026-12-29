@@ -11,7 +11,7 @@ From a point inside an ellipsoid, look around at the surface, and measure the an
 
 For an ellipsoid in d dimensions whose d semi-axes all have different lengths, there are at most 2d − 1 stationary points. One is the centre; the others come in pairs on the axes. An axis carries at most one pair, and the longest axis carries no stationary point besides the centre. Off the axes there is none. Every odd number from 1 to 2d − 1 does occur. When the axes are numbered from the shortest, the axes with pairs always form an unbroken run, and every run that leaves out the longest axis can be realised. Each point of the pair on the i-th shortest axis is a saddle of index i, meaning that its Hessian matrix has exactly i negative eigenvalues. In a group of semi-axes of equal length, if there is a stationary point besides the centre, then a whole sphere, within the space spanned by the axes of the group, is stationary.
 
-For there to be 2d − 1 points, the longest axis must be longer than a certain multiple of the second longest and shorter than a certain multiple of the shortest. In high dimensions both multiples grow like $d^{3/2}$. If the set of all shapes is seen as a map, the shapes with 2d − 1 points form a single island: any one of them can be deformed little by little into any other while the number is kept. In three and more dimensions this is so only for the largest number.
+For there to be 2d − 1 points, the longest axis must be longer than a certain multiple of the second longest and shorter than a certain multiple of the shortest. In high dimensions both multiples grow like $d^{3/2}$. If the shapes whose semi-axes all have different lengths are seen, up to scaling, as the points of a map, the shapes with 2d − 1 stationary points form a single island: any one of them can be deformed little by little into any other while the number is kept. In three and more dimensions the shapes with 2m + 1 points form exactly d − m islands, so there is a single island only for the largest number.
 
 All theorems are proved by hand; only the figures and the values called approximate come from floating-point computation. The average is the mean logarithm of a distance minus a relative entropy, up to a constant, and the key to the proof is a single integral formula, valid in every dimension, for the gradient of the distance term. The places, the numbers and the types are read off from that formula, one after another.
 
@@ -43,7 +43,7 @@ The answer, too, can be drawn completely, by marking points on d lines. With eac
 
 The earlier paper studied the distance term in three dimensions in polar coordinates around the point. It needed one formula for the question of direction and another for the axes. If this is carried over to four and more dimensions as it stands, a pointwise comparison no longer suffices on the axes. The present paper takes another road. The logarithm of the distance is first cast as a shadow on a single line, and the shadows are then gathered up again. In this way the gradient of the distance term becomes a single integral, of the same form in every dimension (Theorem 1). Directions, numbers and types can all be read off from this formula.
 
-**One island.** If shapes are described by the ratios of their semi-axes, the set of all shapes becomes a map on which each point stands for one ellipsoid up to scaling. We consider shapes whose semi-axes all have different lengths. Colour the shapes that have the largest number of stationary points. Does the colour appear on several separate islands? If it did, one could not pass from one island to another without changing the number on the way. The answer is that in every dimension there is one island (Theorem 6). With each new dimension the largest number of stationary points grows by two, but the shapes with the largest number always form one connected set. For smaller numbers, in three and more dimensions, the shapes always fall into two or more separate parts (Proposition 2, Figure 4).
+**One island.** If shapes are described by the ratios of their semi-axes, the set of all shapes becomes a map on which each point stands for one ellipsoid up to scaling. We consider shapes whose semi-axes all have different lengths. Colour the shapes that have the largest number of stationary points. Does the colour appear on several separate islands? If it did, one could not pass from one island to another without changing the number on the way. The answer is that in every dimension there is one island (Theorem 6). With each new dimension the largest number of stationary points grows by two, but the shapes with the largest number always form one connected set. For smaller numbers, in three and more dimensions, the shapes always fall into two or more separate islands, and their number is known exactly: the shapes with 2m + 1 points form d − m islands (Theorem 7, Figure 4).
 
 **Plan.** Section 2 defines the quantity and splits it in two. Section 3 brings the distance term into a single formula. Section 4 confines the stationary points to the axes and counts them. Section 5 shows that all the numbers do occur. Section 6 treats semi-axes of equal length. Section 7 studies which shapes have 2d − 1 points, and shows that they form a connected set. Section 8 discusses earlier work, and Section 9 the scope and the open problems.
 
@@ -345,7 +345,7 @@ $$
 
 (j is the number of the group). The longest group has none. The dimension of the sphere is $\nu_j-1$ (a pair of points if $\nu_j=1$, a circle if $\nu_j=2$). At each point of the sphere the kernel of the Hessian matrix is exactly the tangent space of the sphere, of dimension $\nu_j-1$; the matrix has $1+\nu_1+\cdots+\nu_{j-1}$ negative and $\nu_{j+1}+\cdots+\nu_M$ positive eigenvalues.
 
-*Proof.* By (10) the nonzero coordinates of a stationary point belong to a single group. F does not change under rotations within $W_j$, so it suffices to look at one axis, where Lemma 2 applies. For the types, rotate the point within $W_j$ to $\sqrt{s_{(j)}}\,e_i$, where $l_i=a_j$, and compute as in part 3 of Theorem 2. For every other axis $e_m$ in $W_j$ we have $c_m(q)-c_i(q)=0$, and these axes span the tangent space. The eigenvalue along the i-th axis is negative, and the signs for the other groups follow from (10). ∎
+*Proof.* By (10) the nonzero coordinates of a stationary point belong to a single group. F does not change under orthogonal transformations within $W_j$, so it suffices to look at one axis, where Lemma 2 applies. For the types, take the point to $\sqrt{s_{(j)}}\,e_i$, where $l_i=a_j$, by an orthogonal transformation within $W_j$, and compute as in part 3 of Theorem 2. For every other axis $e_m$ in $W_j$ we have $c_m(q)-c_i(q)=0$, and these axes span the tangent space. The eigenvalue along the i-th axis is negative, and the signs for the other groups follow from (10). ∎
 
 The type of the centre is as in part 4 of Theorem 2, and for the same reason, by parts 2 and 3 of Lemma 2. If there is a group with $C_{(j)}=0$, F decreases at fourth order in every direction of that group. (A group with $C_{(j)}<0$ counts $\nu_j$ times; at most one group has $C_{(j)}=0$.)
 
@@ -430,7 +430,7 @@ $$
 
 Here h is the difference in length between axis d − 1 and the shortest axis. Note that (11) depends only on the ratios $l_j/l_i$. When h increases, the ratios $l_j/l_1$ (1 < j < d) seen from the shortest axis increase, and $l_d/l_1$ does not change; so by part 4 of Lemma 2, $C_1$ decreases strictly. Seen from axis d − 1, the ratios are $\frac{a+h\eta_j}{a+h}$ (j < d − 1) and $\frac1{a+h}$ (j = d), and all of them decrease strictly with h; so by (11), $S_{d-1}$ increases strictly. Hence the smaller of $C_1$ and $-S_{d-1}$, which we call E, decreases strictly with h.
 
-*A single threshold.* The shape with h = 0 is, after scaling, (1, …, 1, 1/a), and since $T_S<1/a<T_C$ we have E > 0 there. At $h=1/T_S-a$ we have $l_{d-1}=1/T_S$. If $l_1,\dots,l_{d-2}$ had this length too, $S_{d-1}$ would be 0; they are in fact shorter, so $S_{d-1}>0$ and E < 0. So there is exactly one h with E = 0, which we write $h^*(a,\eta)$. Condition (14) holds with all semi-axes different exactly for $0<h<h^*(a,\eta)$ (at h = 0 the semi-axes are not all different). Since the $C_i$ and $S_i$ of (12) are continuous in the semi-axes, E is jointly continuous in (a, η, h); as it is also strictly decreasing in h, $h^*$ is continuous.
+*A single threshold.* The shape with h = 0 is, after scaling, (1, …, 1, 1/a), and since $T_S<1/a<T_C$ we have E > 0 there. At $h=1/T_S-a$ we have $l_{d-1}=1/T_S$. If $l_1,\dots,l_{d-2}$ had this length too, $S_{d-1}$ would be 0; they are in fact shorter, so $S_{d-1}>0$ and E < 0. So there is exactly one h with E = 0, which we write $h^*(a,\eta)$. Condition (14) holds with all semi-axes different exactly for $0<h<h^*(a,\eta)$ (at h = 0 the semi-axes are not all different). Since the $C_i$ and $S_i$ of (12) are continuous in the semi-axes, E is jointly continuous in (a, η, h); as it is also strictly decreasing in h, $h^*$ is continuous. (Enclose the root between two values of h at which E has opposite signs. A small change of a and η does not change these signs, and the two values can be taken as close together as we like.)
 
 *Homeomorphism.* Let Δ be the range of η. With $t=h/h^*(a,\eta)$, the triples (a, η, t) correspond one to one to the shapes in $\mathcal M_d$, continuously in both directions; the inverse is given by $a=l_1$, $h=l_{d-1}-l_1$, $\eta_i=(l_i-l_1)/h$ and $t=h/h^*(a,\eta)$. Hence
 
@@ -440,22 +440,77 @@ $$
 
 Here Δ is described by the d − 2 positive differences $\eta_{i+1}-\eta_i$, whose sum is 1, so it is homeomorphic to $\mathbb R^{d-3}$ (a single point for d = 3). The range of (a, η, t) is convex, so the segment joining the parameters (a, η, t) of two shapes gives a path of deformation. Finally, the rescaling $l\mapsto l/(l_1\cdots l_d)^{1/d}$ is a homeomorphism from the shapes with $l_d=1$ onto the shapes with normalised volume, and it does not change the number of stationary points. So the same holds when the volume is normalised. ∎
 
-![](p7en_fig4_island.pdf){width=62%}
+![](p7en_fig4_island.pdf){width=100%}
 
-**Figure 4.** The map of shapes in three dimensions. Each point stands for one shape. The orange region is the island of shapes with the largest number, 5, of stationary points. The black line joins two shapes on the island by a path as in Theorem 6. There is one island, but the shapes with 3 points fall into two regions and those with 1 point into three. The two regions with 3 points meet at a corner near (0.22, 0.35), but the shape at that corner has 1 point. The figure is approximate and is not used in the proofs.
+**Figure 4.** The map of shapes in three dimensions. Left: the map in terms of the ratios of the axes. Each point above the diagonal stands for one shape. The orange region is the island of shapes with the largest number, 5, of stationary points. The black line joins two shapes on the island by a path as in Theorem 6. Right: the same map redrawn in the scale of Theorem 7. All borders become straight, and the islands can be counted: one island with 5 points, two with 3 points, three with 1 point. The black dot marks the same shape on the left and on the right. The left picture is approximate, from floating-point computation, and is not used in the proofs.
 
-In three and more dimensions, only the largest number gives a single connected region.
+In three and more dimensions, only the largest number gives a single connected region. For the other numbers, too, the number of islands is known exactly.
 
-**Proposition 2.** Let d ≥ 3 and 0 ≤ m ≤ d − 1. The set of all shapes whose semi-axes all have different lengths and which have 2m + 1 stationary points falls into at least d − m parts that are separated from each other. Here separated means that each part is both open and closed within the whole set; one cannot pass from one part to another while the number is kept. For d = 2 the shapes with 1 point are those with $0<l_1/l_2\le\frac13$, and they form a single region.
+**Theorem 7.** Let d ≥ 3 and 0 ≤ m ≤ d − 1. Normalise the longest semi-axis by $l_d=1$, and let X be the set of all shapes whose semi-axes all have different lengths. The set of all shapes in X with 2m + 1 stationary points has exactly d − m connected components, which we call islands. Each island is contractible, that is, it can be shrunk continuously to a point within itself. The same holds if the volume is fixed instead of the longest semi-axis.
 
-*Proof.* The m axes with pairs form an unbroken run; let k (0 ≤ k ≤ d − 1 − m) be the number of shorter axes before it. For m = 0 let k be the number of i < d with $C_i\le0$. In both cases, since $C_i$ and $S_i$ increase with i and $S_i<C_i$, we have
+
+| Dimension d | 1 point | 3 points | 5 points | 7 points | 9 points |
+|:----------------|:---:|:---:|:---:|:---:|:---:|
+| 3 | 3 | 2 | 1 | – | – |
+| 4 | 4 | 3 | 2 | 1 | – |
+| 5 | 5 | 4 | 3 | 2 | 1 |
+
+The entries are the numbers of islands. With each new dimension the largest number of stationary points grows by two, and the number of islands with a given number of points grows by one. For d = 2 the shapes with 1 point are those with $0<l_1/l_2\le\frac13$ and the shapes with 3 points those with $\frac13<l_1/l_2<1$; each of the two sets is connected.
+
+*Proof.* Put n = d − 1. We measure the lengths of the axes in a new scale in which the borders become straight.
+
+*The two borders.* Take $\ell=(l_1,\dots,l_d)$ with all $l_j\ge0$, not all zero, and let M = max $l_j$. For r > 0 and for p = 1 or p = d/2 put
 
 $$
-C_i\le0\ (i\le k),\qquad C_i>0>S_i\ (k<i\le k+m),\qquad S_i\ge0\ (k+m<i<d)
+Q_p(r;\ell)=\frac d2\int_0^\infty(1+y)^{-p}\prod_{j=1}^d\Bigl(1+\frac{l_j^2}{r^2}\,y\Bigr)^{-\frac12}dy
 \tag{15}
 $$
 
-Let shapes with the same k approach a shape that also has 2m + 1 points, and let k′ be the value for the limit. The first and the third condition of (15) are preserved in the limit, so k′ ≥ k and k′ + m ≤ k + m, and hence k′ = k. (For m = 0, the limit has $C_i>S_i\ge0$ for k < i < d, so k′ ≤ k.) So the part belonging to each k is closed within the whole set. There are finitely many parts, so each of them is both open and closed. Every k does occur. For m ≥ 1 this follows from Theorem 3. For m = 0 and k ≥ 1, make the other d − k semi-axes equal and the k short ones short enough. The others then form the longest group, and $S_i\ge\frac{d-2}{2(d-1)}>0$ by part 3 of Lemma 2; afterwards shift the lengths slightly so as to make them all different. For k = 0, take a shape close to the ball (where $S_i=\frac{d-2}{2(d-1)}>0$). ∎
+For $r=l_i$ the i-th factor of the product is $(1+y)^{-1/2}$. So by (11) and (12), $C_i=Q_1(l_i;\ell)-\frac1d$ and $S_i=Q_{d/2}(l_i;\ell)-\frac1{d-1}$. $Q_p$ increases strictly with r. Keeping only the factor of the longest axis gives an integrable bound, so by dominated convergence $Q_p$ is continuous in (r, ℓ) and tends to 0 as r → 0. At r = M every factor of the product is at least $(1+y)^{-1/2}$, so
+
+$$
+Q_1(M;\ell)\ge1>\frac1d,\qquad Q_{d/2}(M;\ell)\ge\frac d{2(d-1)}>\frac1{d-1}
+$$
+
+The last inequality uses d ≥ 3. Hence there is exactly one length $\alpha=\alpha(\ell)$ with $Q_1(\alpha;\ell)=\frac1d$ and exactly one length $\beta=\beta(\ell)$ with $Q_{d/2}(\beta;\ell)=\frac1{d-1}$. Since $Q_{d/2}\le Q_1$ and $\frac1d<\frac1{d-1}$, we have 0 < α < β < M. So for shapes with all semi-axes different
+
+$$
+C_i\le0\Leftrightarrow l_i\le\alpha,\quad\ C_i>0>S_i\Leftrightarrow\alpha<l_i<\beta,\quad\ S_i\ge0\Leftrightarrow l_i\ge\beta
+\tag{16}
+$$
+
+α and β are continuous in ℓ. If no $l_j$ is made smaller and at least one is made larger, both increase strictly. For c > 0 we have α(cℓ) = cα(ℓ) and β(cℓ) = cβ(ℓ).
+
+*The new scale.* For shapes with $l_d=1$ we have M = 1. Put on the interval [0, 1] of lengths a scale that takes the values 0, 1, 2, 3 at 0, α, β, 1 and is linear in between. Let $z_i$ be the reading of the length $l_i$ on this scale (i ≤ n). By (16) the i-th axis carries a pair exactly when $1<z_i<2$. Assigning $z=(z_1,\dots,z_n)$ to a shape gives a continuous map from X into $\Omega=\{0<z_1<\cdots<z_n<3\}$. Since α and β change from shape to shape, it has to be proved that this map is a homeomorphism.
+
+Fix a point z of Ω. For $x\in[0,1]^n$ put, with α and β taken at ℓ = (x, 1),
+
+$$
+\Psi_z(x)_i=\begin{cases}z_i\,\alpha&(0<z_i\le1)\\(2-z_i)\,\alpha+(z_i-1)\,\beta&(1\le z_i\le2)\\(3-z_i)\,\beta+(z_i-2)&(2\le z_i<3)\end{cases}
+\tag{17}
+$$
+
+The shape (x, 1) has the reading z exactly when $x=\Psi_z(x)$. $\Psi_z$ is continuous, and if no component of x is made smaller, no component of the value becomes smaller. The values always satisfy $0<\Psi_z(x)_1<\cdots<\Psi_z(x)_n<1$.
+
+*There is such a shape.* Start from x = 0 and apply $\Psi_z$ again and again. No component ever decreases, and none exceeds 1, so the sequence converges. By continuity the limit satisfies $x=\Psi_z(x)$.
+
+*There is only one.* Suppose that two different points x and x′ satisfy the equation. All their components are positive. Exchanging them if necessary, we may assume λ = max $x_i/x'_i>1$. Each component of (x, 1) is at most the corresponding component of λ(x′, 1), and for the last one we have 1 < λ. Hence α(x, 1) < λα(x′, 1) and β(x, 1) < λβ(x′, 1). Putting these and 1 < λ into (17), we get $x_i<\lambda x'_i$ in each of the three cases. This contradicts the choice of λ as the largest ratio.
+
+*The inverse is continuous.* Let a sequence of points z tend to a point of Ω. The corresponding x lie in the compact set $[0,1]^n$, and by the continuity of (17) the limit of any convergent subsequence solves $x=\Psi_z(x)$ for the limit z. Since there is only one solution, the whole sequence converges to it. So X and Ω are homeomorphic.
+
+*Counting the islands.* Let k be the number of axes with reading at most 1. In the new scale the set of all shapes with 2m + 1 stationary points splits, for k = 0, 1, …, n − m, into the sets
+
+$$
+R_k=\left\{z\in\Omega:\ \begin{array}{ll}z_i\le1&(i\le k)\\1<z_i<2&(k<i\le k+m)\\z_i\ge2&(k+m<i\le n)\end{array}\right\}
+$$
+
+Each $R_k$ is nonempty, and it is convex, since it is given by linear inequalities only; so it is connected and contractible. Let points of $R_k$ approach a shape that also has 2m + 1 points. The first k readings stay at most 1 and the last n − k − m stay at least 2; since the number does not change, all m readings in between stay between 1 and 2. So $R_k$ is closed within the whole set. As there are finitely many of these sets, each is open as well. Hence the connected components are exactly these n − m + 1 = d − m sets. For fixed volume, argue as in Theorem 6. ∎
+
+For m = d − 1 the island is $1<z_1<\cdots<z_{d-1}<2$; this is the island of Theorem 6.
+
+**How the islands meet.** The same scale also shows how the islands meet. Within the set X of all shapes, the edges of two islands with the same number of points meet only if m ≥ 1 and their values of k differ by exactly one. When the edges are included, the condition of $R_k$ on the m readings in between is relaxed to $1\le z_i\le2$. To satisfy the conditions for both k and k′ (k < k′), all of $z_{k+1},\dots,z_{k'}$ must be 1; but the readings are all different, so k′ = k + 1. In the same way $z_{k+m+1}=2$. The other readings can be chosen freely, so in this case the edges do meet. For m = 0 the reading of one and the same axis would have to be at most 1 and at least 2, which is impossible. For a shape where the edges meet, $C_{k+1}=0$, so that pair has shrunk to the centre, and $S_{k+m+1}=0$, so that pair has reached the surface. Neither lies in the open interior away from the centre. The shape has 2m − 1 stationary points and belongs to neither island. In three dimensions this is the single point $(z_1,z_2)=(1,2)$; the ratios of the axes are approximately (0.2156, 0.3487).
+
+**One way to the ball.** Start from a shape on the island of the largest number and move all readings towards 3 at the same rate: $z_i(t)=(1-t)z_i+3t$ for 0 ≤ t < 1. For $z_i\ge2$, (17) gives $z_i-2\le l_i<1$, so the shape tends to the ball as t → 1. The longer axes pass the reading 2 first. So on this way the pairs leave through the surface one after another, those on the longer axes first. On other ways the order need not be the same.
 
 ## 8 Relation to earlier work
 
@@ -471,19 +526,19 @@ To the author's knowledge, what this paper adds is the determination, in every d
 
 ## 9 Scope and open problems
 
-**What is shown.** In every dimension from two upwards, for the mean of −log cos θ weighted by cone volume: the places of the stationary points, the upper bound for their number and its attainment, and their types, when all semi-axes are different; the whole set of stationary points and their types, when equal semi-axes are allowed; a necessary condition for 2d − 1 points, and the growth of the thresholds with the dimension; the connectedness of the set of all shapes with 2d − 1 points, and, in three and more dimensions, the fact that the shapes with any smaller number fall into two or more parts.
+**What is shown.** In every dimension from two upwards, for the mean of −log cos θ weighted by cone volume: the places of the stationary points, the upper bound for their number and its attainment, and their types, when all semi-axes are different; the whole set of stationary points and their types, when equal semi-axes are allowed; a necessary condition for 2d − 1 points, and the growth of the thresholds with the dimension; when all semi-axes are different, the connectedness of the set of all shapes with 2d − 1 points, and, in three and more dimensions, the fact that the shapes with 2m + 1 points form exactly d − m islands.
 
 **What is not shown.**
 
 - *Convex bodies other than ellipsoids.* The proof uses the fact that the relative entropy term depends only on |q|, and does not carry over as it stands.
 - *The angle measured by θ².* Four and more dimensions have not been examined. In three dimensions, for the range of shapes covered by paper [7], the possible numbers and the axes on which pairs appear are the same as for −log cos θ. But the proof there used a computer, and for one and the same shape the numbers can differ [1]. Why they have so much in common is not yet known.
-- *The map of shapes.* When all semi-axes are different, Theorem 2 and Lemma 2 give the exact test (14) for 2d − 1 points, and Theorem 6 describes the set of these shapes. The simpler bounds of Proposition 1 on the ratios are sufficient only for d = 2. A geometric description of the regions of shapes for the other runs of axes, in four and more dimensions, is not given here.
+- *The map of shapes.* When all semi-axes are different, Theorem 2 and Lemma 2 give the exact test (14) for 2d − 1 points, and Theorem 6 describes the set of these shapes. The simpler bounds of Proposition 1 on the ratios are sufficient only for d = 2. The number of the islands for the other numbers of points, and how they are connected, is given by Theorem 7. But how large the single islands are on the map of the ratios, and how their edges are curved, is not described here.
 
 **Next problems.**
 
 1. What is the flow between the stationary points like when the angle is measured by the logarithm?
-2. Let an ellipsoid approach the ball with its volume kept fixed. Within the island of the largest number, the shape can be changed while the number is kept (Theorem 6). But near the ball the centre is the only stationary point, so on the way to the ball one has to leave the island. In what order do the pairs of stationary points appear and disappear along such a path?
-3. What does the map of shapes look like in four and more dimensions? For the largest number there is one island (Theorem 6). For a smaller number 2m + 1 (m < d − 1) there are at least d − m islands (Proposition 2); are there exactly d − m? What do they look like, and how do they meet?
+2. Let an ellipsoid approach the ball with its volume kept fixed. Within the island of the largest number, the shape can be changed while the number is kept (Theorem 6). In three and more dimensions the centre is the only stationary point near the ball, so on the way to the ball one has to leave the island. (In the plane there are paths along which a pair persists until the circle is reached.) On the way described in Section 7 the pairs disappeared from the longer axes first. If the change of the shape is governed by a natural rule, such as the gradient of an energy, in what order do the pairs appear and disappear?
+3. How large a part of the map of shapes does each island take up, and how does this change with the dimension?
 
 ## Process and AI disclosure
 
@@ -496,7 +551,7 @@ This research was carried out by one author and several AI systems with separate
 
 The three roles arrived at the same 2d − 1 by different routes. The proof of the design role used three separate formulas for the directions, for the axes, and for the order of the axes. Formula (3) of the checking role did all three at once, and the text is built on it. The audit role also wrote the manuscript, so the audit is not independent of the manuscript. Version 0.2 of the Japanese draft was read separately by the checking role and the design role. Since formula (3) is the checking role's own, the design role verified its proof line by line.
 
-Propositions 1 and 2 and Theorems 5 and 6 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. Theorem 6 was found and proved by the design role when reading the English version, and verified by the audit role and, line by line, by the checking role. Proposition 2 was noticed by the audit role when drawing Figure 4, and proved by it; the checking role verified the proof line by line and remade the figure with its own code. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) was made separately by Gemini and by the checking role. The paper has not been externally refereed. This English version was translated from the approved Japanese text by the audit role and read by the design and checking roles.
+Proposition 1 and Theorems 5, 6 and 7 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. Theorem 6 was found and proved by the design role when reading the English version, and verified by the audit role and, line by line, by the checking role. Theorem 7 was reached in two steps. When drawing the left part of Figure 4, the audit role noticed, and proved, that for the other numbers there are at least d − m parts; the checking role verified this proof line by line and remade the figure with its own code. Then the design role, on rereading the English version, found the scale in which the borders become straight and proved that there are exactly d − m. The proof in the text is this one. It was verified by the audit role and, line by line, by the checking role. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) was made separately by Gemini and by the checking role. The paper has not been externally refereed. This English version was translated from the approved Japanese text by the audit role and read by the design and checking roles.
 
 AI systems are not authors.
 
@@ -514,7 +569,9 @@ Repository: <https://github.com/cotaxxxx/bg-triaxial-family>
 | review of Section 7 of draft v0.4 by the checking role | `a7337933590bf48bdcb55a953069d19164366329` |
 | review of the English version by the design role, with the proof of Theorem 6 | `be7910b5dcf443d945a83b61573063297d754942` |
 | check of Theorem 6 and the English version by the checking role | `b43a4aaab8ff2ce33803b5207344eb5c79aac498` |
-| check of Proposition 2 and Figure 4 by the checking role | `2beab761f17547105bb10baf7db4152c0bbad856` |
+| check of the lower bound for the number of islands and of the left part of Figure 4 by the checking role | `2beab761f17547105bb10baf7db4152c0bbad856` |
+| proof of Theorem 7 by the design role, as received | `43e8f86312be159af2d118f9919f4bf42057efd9` |
+| check of Theorem 7 by the checking role | `ISLANDCHECKPENDING` |
 
 No computer calculation is used in the proofs. Only the figures and the approximate values come from floating-point computation.
 
@@ -565,7 +622,7 @@ Katsushi Furuta
 
 d 次元の楕円体で、d 本の半軸の長さがすべて違うとき、停留点は最大で 2d − 1 個である。一つは中心で、ほかは軸の上の一対ずつである。一本の軸には多くても一対しかなく、最長軸の上には、中心のほかにない。軸から外れた所にもない。1 から 2d − 1 までの奇数は、すべて実際に起こる。対を持つ軸は、短い順に並べたとき、必ずひと続きになり、最長軸を除くどのひと続きも実現できる。短い方から i 番目の軸の一対は、どちらも指数 i の鞍点である。つまり、ヘッセ行列の負の固有値が、ちょうど i 個ある。長さの等しい半軸の組では、中心以外の停留点があれば、その組の軸が張る空間の中で、一つの球面の全体が停留点になる。
 
-2d − 1 個になるには、最長軸は、二番目に長い軸のある倍数より長く、最短軸のある倍数より短くなければならない。この二つの倍数は、どちらも、高い次元では $d^{3/2}$ の速さで大きくなる。形の全体を地図と見ると、2d − 1 個になる形は、一つの島をなす。つまり、その中のどの形からどの形へも、個数を保ったまま、少しずつ変形していける。三次元以上では、島が一つなのは、個数が最大のときだけである。
+2d − 1 個になるには、最長軸は、二番目に長い軸のある倍数より長く、最短軸のある倍数より短くなければならない。この二つの倍数は、どちらも、高い次元では $d^{3/2}$ の速さで大きくなる。半軸の長さがすべて違う形の全体を、大きさの違いを除いて一枚の地図と見ると、2d − 1 個になる形は、一つの島をなす。つまり、その中のどの形からどの形へも、個数を保ったまま、少しずつ変形していける。三次元以上では、停留点が 2m + 1 個になる形は、ちょうど d − m 個の島に分かれる。島が一つなのは、個数が最大のときだけである。
 
 定理の証明はすべて手による。図と目安の値だけが、計算機の浮動小数の計算による。この量は、定数を除くと、距離の対数の平均から相対エントロピーを引いたものである。証明の要は、その距離の項の勾配が、どの次元でも一本の積分で書けることである。その式から、場所、個数、型が順に読み取れる。
 

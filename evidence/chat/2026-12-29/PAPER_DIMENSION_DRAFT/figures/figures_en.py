@@ -77,7 +77,7 @@ if __name__ == "__main__":
         for n, a_ in enumerate(g):
             if a_ <= b_ + .004: c, s_ = CS((a_, b_, 1)); V[:, m, n] = c[0], s_[0], c[1], s_[1]
     N = 1 + 2 * ((V[0] > 0) & (V[1] < 0)) + 2 * ((V[2] > 0) & (V[3] < 0)); N = np.where(np.isnan(V[0]), np.nan, N)
-    fig, a = plt.subplots(figsize=(4.9, 4.3)); a.contourf(g, g, N, levels=[0, 2, 4, 6], colors=["#f3f4f6", "#dbe6f3", "#f6b98a"]); a.plot([0, 1], [0, 1], color=GR, lw=1)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.4, 3.7)); a.contourf(g, g, N, levels=[0, 2, 4, 6], colors=["#f3f4f6", "#dbe6f3", "#f6b98a"]); a.plot([0, 1], [0, 1], color=GR, lw=1)
     def E(a_, h): c, s_ = CS((a_, a_ + h, 1)); return min(c[0], -s_[1])
     lo, hi = .1731, .4142
     def shape(x, t): a_ = lo + (hi - lo) * x; h = t * brentq(lambda h: E(a_, h), 1e-9, hi - a_); return a_, a_ + h
@@ -88,6 +88,12 @@ if __name__ == "__main__":
         elif w: a.text(X, Z, w, ha="center", va="center", fontsize=9.5)
     a.annotate("1 point", (.075, .105), (.26, .075), fontsize=9.5, va="center", arrowprops=dict(arrowstyle="-", color="k", lw=.8))
     a.set_xlim(0, 1); a.set_ylim(0, 1); a.set_aspect("equal"); a.set_xlabel("shortest axis / longest axis"); a.set_ylabel("middle axis / longest axis")
+    a.plot(.21565, .34869, "o", color="k", ms=4); a.set_title("ratios of the axes")
+    for r, c in (((0, 0), (0, 1), (1, 1)), 1), (((1, 1), (1, 2), (2, 2)), 5), (((2, 2), (2, 3), (3, 3)), 1), (((0, 1), (0, 2), (1, 2), (1, 1)), 3), (((1, 2), (1, 3), (2, 3), (2, 2)), 3), (((0, 2), (0, 3), (1, 3), (1, 2)), 1):
+        b.add_patch(plt.Polygon(r, fc={1: "#f3f4f6", 3: "#dbe6f3", 5: "#f6b98a"}[c], ec="white", lw=1.4)); m = np.mean(r, 0)
+        b.text(m[0] - .02 if len(r) == 3 else m[0], m[1], "%d" % c + (" point" if c == 1 else " points"), ha="center", va="center", fontsize=9.5 if len(r) == 4 else 8.5)
+    b.plot([0, 3], [0, 3], color=GR, lw=1); b.plot(1, 2, "o", color="k", ms=4); b.set_xlim(0, 3); b.set_ylim(0, 3); b.set_aspect("equal"); b.set_xticks(range(4)); b.set_yticks(range(4))
+    b.set_xlabel("reading $z_1$ of the shortest axis"); b.set_ylabel("reading $z_2$ of the middle axis"); b.set_title("scale of Theorem 7"); fig.tight_layout(w_pad=2)
     fig.savefig("p7en_fig4_island.pdf"); plt.close(fig)
     for X, Z in ((.10, .30), (.36, .56), (.62, .82), (.12, .72), (.255, .285)): print("count at", X, Z, N[np.abs(g - Z).argmin(), np.abs(g - X).argmin()])
     # rough values: d-1 equal semi-axes 1 and one longer semi-axis T
