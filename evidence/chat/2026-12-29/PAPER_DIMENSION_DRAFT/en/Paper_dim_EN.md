@@ -482,8 +482,8 @@ To the author's knowledge, what this paper adds is the determination, in every d
 **Next problems.**
 
 1. What is the flow between the stationary points like when the angle is measured by the logarithm?
-2. Let an ellipsoid approach the ball with its volume kept fixed. In what order do the stationary points disappear?
-3. What does the map of shapes look like in four and more dimensions? Does the set of shapes with 2m + 1 points consist of exactly d − m islands? What do they look like, and how do they meet?
+2. Let an ellipsoid approach the ball with its volume kept fixed. Within the island of the largest number, the shape can be changed while the number is kept (Theorem 6). But near the ball the centre is the only stationary point, so on the way to the ball one has to leave the island. In what order do the pairs of stationary points appear and disappear along such a path?
+3. What does the map of shapes look like in four and more dimensions? For the largest number there is one island (Theorem 6). For a smaller number 2m + 1 (m < d − 1) there are at least d − m islands (Proposition 2); are there exactly d − m? What do they look like, and how do they meet?
 
 ## Process and AI disclosure
 
