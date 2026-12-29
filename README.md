@@ -19,6 +19,7 @@ None of these has been peer reviewed. / どれも査読を受けていません�
 | **The Ruler That Untangles**<br>ほどける物差し | −log cos θ; all ellipses and all ellipsoids in three dimensions; by hand / −log cos θ、平面と三次元のすべての形、手の証明 | 2026-12-29 | [10.5281/zenodo.25734612](https://doi.org/10.5281/zenodo.25734612) |
 | **Two More Points Each Time, Still One Island**<br>二つずつ増えても、島は一つ | −log cos θ; every dimension d ≥ 2; by hand / −log cos θ、二次元以上のすべての次元、手の証明 | 2026-12-30 | [10.5281/zenodo.25767533](https://doi.org/10.5281/zenodo.25767533) |
 | **The Way Back to the Ball**<br>球への帰り道 | −log cos θ; the shape itself moves, main theorem for d ≥ 3; by hand / −log cos θ、形のほうが動く、主定理は三次元以上、手の証明 | 2026-12-30 | [10.5281/zenodo.25768527](https://doi.org/10.5281/zenodo.25768527) |
+| **Squeeze It, and They Come In from Outside**<br>潰すと、外から中に入ってくる | −log cos θ extended to the outside; three dimensions by hand; for d ≥ 4 stated without proof / 外へ広げた −log cos θ、三次元は手の証明、四次元以上は証明を載せずに述べる | 2026-12-30 | [10.5281/zenodo.25772763](https://doi.org/10.5281/zenodo.25772763) |
 
 Paper I, on spheroids, belongs to [bg-spheroid-family](https://github.com/cotaxxxx/bg-spheroid-family). All records of the project are listed in the [research catalog](https://github.com/cotaxxxx/DAYBREAK-project-research-catalog). / 論文 I（回転楕円体）は bg-spheroid-family に、全体の一覧は研究目録にあります。
 
