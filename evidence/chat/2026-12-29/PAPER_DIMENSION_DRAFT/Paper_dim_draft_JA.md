@@ -2,7 +2,7 @@
 title: "二つずつ増えても、島は一つ"
 subtitle: "すべての次元の楕円体の停留点と、その数が最大になる形"
 author: "古田 勝士（DAYBREAK）· ORCID 0009-0005-3129-8043"
-date: "日本語草稿 v0.23 · 2026年12月29日 · 未公開"
+date: "日本語草稿 v0.24 · 2026年12月30日 · 未公開"
 ---
 
 ## 要旨
@@ -583,15 +583,6 @@ AI は著者ではない。
 
 証明に、計算機の計算は使っていない。図と目安の値だけが、浮動小数の計算による。
 
-## 謝辞
-
-Paul Richard Halmos は、数学の読み方を、こう言い切った。「ただ読むな。闘え」（*Don't just read it; fight it!*）[8]。そして、自分で問い、例を探し、証明を見つけること、仮定、逆、特別な場合、縮退した場合を疑うことを求めた。本論文は、その問いに、一つずつ答えようとしたものである。
-
-- 特別な場合はどうか。平面と三次元では、先の論文の結果に戻る。球では、中心だけが残る。
-- 縮退した場合はどうか。長さの等しい軸の組に中心以外の停留点があれば、それを通る、その組の中の球面の全体が停留点になる（第 6 節）。
-- 逆はいえるか。軸が対を持つのは、両端の符号が正と負のとき、そのときに限る（補題 2）。上限の 2d − 1 も、実際に起こる（定理 3）。
-- 仮定は、どこに使ったか。楕円体であることは、エントロピーの項が中心からの割合だけで決まる所と、距離の項を一本の式にする所に使った（補題 1、定理 1）。仮定を外すとどうなるかは、残る問題である（第 9 節）。
-
 \begin{flushright}
 実験技師\\
 DAYBREAK project\\
@@ -613,5 +604,3 @@ Katsushi Furuta
 [6] G. Di Fratta, The Newtonian potential and the demagnetizing factors of the general ellipsoid, *Proc. R. Soc. A* 472 (2016), 20160197. doi:10.1098/rspa.2016.0197
 
 [7] K. Furuta, *One, Three, Five, and Nothing Outside: Stationary Points of an Angle Energy on Triaxial Ellipsoids*, Version 1.0, Zenodo, 2026. doi:10.5281/zenodo.25695235
-
-[8] P. R. Halmos, *I Want to Be a Mathematician: An Automathography*, Springer-Verlag, New York, 1985.

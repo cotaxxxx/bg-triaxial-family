@@ -2,7 +2,7 @@
 title: "Two More Points Each Time, Still One Island"
 subtitle: "Stationary Points of Ellipsoids in Every Dimension, and the Shapes with the Most of Them"
 author: "Katsushi Furuta (DAYBREAK) · ORCID 0009-0005-3129-8043"
-date: "Draft for checking · 30 December 2026 · unpublished"
+date: "Version 1.0 · 30 December 2026 · DOI to be assigned"
 ---
 
 ## Abstract
@@ -577,15 +577,6 @@ Repository: <https://github.com/cotaxxxx/bg-triaxial-family>
 
 No computer calculation is used in the proofs. Only the figures and the approximate values come from floating-point computation.
 
-## Acknowledgements
-
-Paul Richard Halmos put the way to read mathematics in a few words: "Don't just read it; fight it!" [8]. He asked the reader to raise questions, look for examples and find proofs of one's own, and to be suspicious about hypotheses, converses, special cases and degenerate cases. This paper has tried to answer such questions one by one.
-
-- What about the special cases? In the plane and in three dimensions we are back at the results of the earlier paper. For the ball only the centre remains.
-- What about the degenerate cases? If a group of axes of equal length carries a stationary point other than the centre, the whole sphere through it within that group is stationary (Section 6).
-- Does the converse hold? An axis carries a pair if and only if the signs at the two ends are positive and negative (Lemma 2). The upper bound 2d − 1 is attained (Theorem 3).
-- Where were the hypotheses used? That the body is an ellipsoid was used where the entropy term depends only on the relative displacement, and where the distance term is brought into a single formula (Lemma 1, Theorem 1). What happens without this hypothesis is an open problem (Section 9).
-
 \begin{flushright}
 Experimental Engineer\\
 DAYBREAK project\\
@@ -607,8 +598,6 @@ Katsushi Furuta
 [6] G. Di Fratta, The Newtonian potential and the demagnetizing factors of the general ellipsoid, *Proc. R. Soc. A* 472 (2016), 20160197. doi:\allowbreak{}10.1098/rspa.2016.0197
 
 [7] K. Furuta, *One, Three, Five, and Nothing Outside: Stationary Points of an Angle Energy on Triaxial Ellipsoids*, Version 1.0, Zenodo, 2026. doi:\allowbreak{}10.5281/zenodo.25695235
-
-[8] P. R. Halmos, *I Want to Be a Mathematician: An Automathography*, Springer-Verlag, New York, 1985.
 
 \newpage
 
