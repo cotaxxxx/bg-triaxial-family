@@ -467,22 +467,12 @@ No computer calculation is used in the proofs. Only the figures and the approxim
 
 ## Acknowledgements
 
-Paul Richard Halmos put the way to read mathematics in a few words: "Don't just read it; fight it!" [9]. He asked the reader to raise questions, look for examples and find proofs of one's own, and to be suspicious about hypotheses, converses, special cases and degenerate cases. This paper has tried to answer such questions one by one.
+Paul Richard Halmos put the way to read mathematics in a few words: "Don't just read it; fight it!" [8]. He asked the reader to raise questions, look for examples and find proofs of one's own, and to be suspicious about hypotheses, converses, special cases and degenerate cases. This paper has tried to answer such questions one by one.
 
 - What about the special cases? In the plane and in three dimensions we are back at the results of the earlier paper. For the ball only the centre remains.
 - What about the degenerate cases? On axes of equal length the pair becomes a sphere (Section 6).
 - Does the converse hold? An axis carries a pair if and only if the signs at the two ends are positive and negative (Lemma 2). The upper bound 2d − 1 is attained (Theorem 3).
 - Where were the hypotheses used? That the body is an ellipsoid was used where the entropy term depends only on the relative displacement, and where the distance term is brought into a single formula (Lemma 1, Theorem 1). What happens without this hypothesis is an open problem (Section 9).
-
-The author also records his respect and gratitude to Jonathan Borwein and David Bailey, who showed that experiment with the computer can be a sound way of doing mathematics [8]. The sign ∎ at the end of the proofs is the one Halmos brought into mathematics.
-
-Finally, to each of the AIs: thank you for having reached the same solution, each by its own path.
-
-\begin{flushright}
-Experimental Engineer\\
-DAYBREAK project\\
-Katsushi Furuta
-\end{flushright}
 
 ## References
 
@@ -500,9 +490,7 @@ Katsushi Furuta
 
 [7] K. Furuta, *One, Three, Five, and Nothing Outside: Stationary Points of an Angle Energy on Triaxial Ellipsoids*, Version 1.0, Zenodo, 2026. doi:\allowbreak{}10.5281/zenodo.25695235
 
-[8] J. Borwein, D. Bailey, *Mathematics by Experiment: Plausible Reasoning in the 21st Century*, A K Peters, Natick, MA, 2004.
-
-[9] P. R. Halmos, *I Want to Be a Mathematician: An Automathography*, Springer-Verlag, New York, 1985.
+[8] P. R. Halmos, *I Want to Be a Mathematician: An Automathography*, Springer-Verlag, New York, 1985.
 
 \newpage
 
