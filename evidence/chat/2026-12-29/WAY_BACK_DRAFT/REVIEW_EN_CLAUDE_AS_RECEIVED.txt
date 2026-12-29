@@ -1,0 +1,79 @@
+3節から巻末まで読み比べを終え、数字・番号・commitを機械的に照合しています。次に担当の記述をリポジトリと突き合わせ、PDFの見た目を確認します。
+
+読み比べと照合が終わりました。残る DOI の解決だけ確かめて、報告書を書いて登録します。
+
+英語版の確認を終え、報告書を登録しました。**数学の意味、条件、主張の強さが変わった所は、定理、命題、補題、証明の中には見つかりませんでした。文の抜けも見つかりませんでした。** ただし、図の説明、進め方の節、データの表、1 ページ目の組版に、直しが必要な所が 5 件あります。
+
+- **commit**：`27061075a166bf68b60e358dfc3981ee53b95fe7`
+- **ブランチ**：`claude/way-back-en-review`
+- **ファイル**：`evidence/claude_code/2026-12-30/WAY_BACK_EN_REVIEW/REVIEW.md`
+- **件数**：直しが必要 5、直したほうがよい 11、好み 10
+
+## 直しが必要（5）
+
+**N1. 図 4 の説明の「1、2、3」が、目盛りの 1、2 と衝突している。**
+同じ説明の中で「目盛りが 2 を越えると抜ける」と書いたあとに、"leaves at 1, returns from the surface at 2, and leaves again at 3" とあり、逆の意味に読めます。日本語版は ①②③ で区別していました。
+- 案："The pair on the middle axis leaves at the first marked point, returns from the surface at the second, and leaves again at the third (the numbers beside these points give their order; they are not values of the scale)."
+- 図の中の番号も (i)、(ii)、(iii) などにすると、なおよいです。
+
+**N2. 強めた命題 2 を確かめた担当の書き方が、事実と合わない。**
+本文は "The checking role" と "A Claude in another conversation" を別の担当のように書いていますが、どちらもこの会話です。`bde58e1…` と `fb55a86…` は、commit の末尾の会話の印も同じです。「提案していない」「前の版で読んでいた」という内容は正しいです。
+- 案："The checking role, which had not proposed it, … earlier version." を消し、命題 3 の文の次に置きます。"The same conversation also checked the strengthened Proposition 2, which it had not proposed: it proved the part on the sign by another route and checked the proof in the manuscript line by line. It had, however, read this proof in an earlier version."
+- 表の `bde58e1…` の行も "check of the stronger Proposition 2 by the same Claude in another conversation" とし、`fb55a86…` の行の次に置きます。
+- 日本語版も同じです。
+
+**N3. "in the same version" が、違う版を指してしまう。**
+第 4 節の終わりに誤りがあったのは第 0.2 版ですが、直前に出てくる版は第 0.7 版と "an earlier version" です。
+- 案："The end of Section 4 in version 0.2 contained an error about signs near the ball: …"
+- 日本語版の「同じ版」も「第 0.2 版」に直します。
+
+**N4. データの表の "code of the figures" の commit に、英語版の図のコードがない。**
+`5c66067…` は日本語の図のコードで、図 1 を描く部分もまだありません。
+- 案：`| code of the figures (en/figures_en.py) | fbe80107643892ffe2302974c3c1ba7b5c2a2de0 |`
+- 日本語版は、図 1 のコードが入った `928586631a609f23cad3a96d4d71a2613c332ae2` にします。
+
+**N5. PDF の 1 ページ目で、ページ番号が Note の最後の行に重なっている。**
+- 案：題の上の空きを詰めるか、日付の行を短くして "(reserved)" の折り返しをなくします。いちばん小さな直しは、1 ページ目を `\thispagestyle{empty}` にすることです。
+
+## 直したほうがよい（11）
+
+- **R1.** 第 2 節 (4) の前と第 9 節の "along the gradient of Φ" は、増える向きに読まれやすいです。→ "along the negative gradient of Φ …"
+- **R2.** 1 ページ目の 3 と要旨の "begin with the longer axes" では、最短軸まで順に進むことが伝わりにくいです。→ "Births and exits both proceed in order from the longer axes to the shorter ones."
+- **R3.** 1 ページ目の 2 の "only once" は「多くて一度」とも読めます。→ "a pair is born exactly once and leaves exactly once"（第 1 節の Plan と第 9 節も）
+- **R4.** 1 ページ目の Note の "Everything then makes sense …" は言い過ぎです。日本語版に「すべて」はなく、d ≥ 4 や d = 2 の結果もあります。→ "The text then reads as a story about ordinary ellipsoids."
+- **R5.** 1 ページ目に停留点の説明がなく、学生が最初の問いで止まりやすいです（日本語版も同じ）。N5 の直しと一緒に、最初の段落の終わりに足します。→ "(Give each interior point a number, the average obliqueness of the lines of sight to the surface. The stationary points are the valley floors and passes of the landscape formed by these numbers.)"
+- **R6.** 定理 3 の "The possible orders are as many as stated below, …" が不自然です。→ "The number of possible orders is given below, and every one of them does occur."
+- **R7.** 定理 3 の 2 は「出来事を並び方として数える」と読めます。→ "When orders with simultaneous events are counted as separate orders, there are at most …"
+- **R8.** (13) の前に主語と動詞がなく、式の終わりの句点もありません。→ "From $|\dot D_i|\le2$ and (7) we get" とし、(13) の終わりに "." を付けます。
+- **R9.** 第 7 節の "the island with the largest number" は、何の個数か分かりません。→ "the island (connected region of shapes, in the sense of [1]) with the largest number of stationary points"。[1] での意味と合うかは確かめてください。
+- **R10.** 第 7 節の "Is the rule of this paper the only special one?" は問いがずれています。→ "Is the rule of this paper, then, the only one without return? It is not."
+- **R11.** 進め方の節の最後に、この確認を載せる場合の文です。→ "It was checked against the Japanese text by the Claude in another conversation mentioned above."
+
+## 好み（10）
+
+- **P1.** "That there is no turning back is not a matter of course." → "It is not obvious that there is no turning back."
+- **P2.** "What is proved are …" → "The theorems, propositions and lemmas are proved."
+- **P3.** 図 1 の "The dots" → "The marks"（最短軸の対は四角です）
+- **P4.** "Both sum to 1." → "Each family of shares sums to 1."
+- **P5.** "Take three or more dimensions, and let …" → "In three or more dimensions, suppose that all semi-axes have different lengths."
+- **P6.** 命題 2 の証明の "no other way can arrive at b = 0" → "no other path can reach b = 0"
+- **P7.** "On one and the same shape" → "For any given shape"。"a long, thin spheroid" → "a prolate spheroid"
+- **P8.** "A study of … is Domokos [5]." → "Domokos [5] studied how the number of critical points changes while the shape moves."
+- **P9.** 第 8 節 → "So $\bar\pi_i$ is minus the second derivative of $\mathcal N$ in the direction of the i-th axis."
+- **P10.** 図 1 と図 4 を中央にそろえ、データの表の行間を少し足します。
+
+## 確かめたこと
+
+- **本文**：全文を日本語版と並べて読みました。
+- **式**：別行の式 49 個の違いは、句読点と証明の終わりの印だけです。文中の式と数にも、写し間違いは見つかりませんでした。
+- **番号**：定理、図、節、式、文献の番号に食い違いはなく、commit の番号 13 個も日本語版と同じです。
+- **DOI**：文献の 18 個は解決します。本論文の `10.5281/zenodo.25768527` は予約中のため、まだ解決しません。公開後に確かめてください。
+- **終わりの日本語の要旨**：日本語版と一字も違いません。
+
+## 私の役割についての記述
+
+- 第 0.7 版での提案と、第 0.9 版での飛躍の指摘と命題 3 は、記述のとおりです。違うのは、N2 の担当の呼び方だけです。
+- 設計を開く前の答え、設計の確認、第 0.2 版、第 0.3 版、第 0.6 版第 8 節の確認、定理 6 の「違う道」の証明、[4]、[5]、[13] を読んだことは、別の会話の仕事です。私は内容を請け合えません。
+- それらの commit は、会話の印が二つに分かれています。「確認の担当」が一続きの会話だったかを、確かめてください。
+
+chat_checks、名前に AUDIT のある文書、相手の確認書は、今回の依頼のあと開いていません。ただし、第 0.7 版の査読のとき（禁止の前）に、`chat_checks/NOTE_RHO_RANGE.md` と `JUDGE_DECISIONS.md` を開いています。main、STATE、evidence/triaxial-chat には push していません。

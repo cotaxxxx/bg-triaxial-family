@@ -74,7 +74,7 @@ def fig3():
     t0 = brentq(lambda t: scale(np.array([0, 3, 3 + t]))[1] - 2.03, .05, 5); a = np.array([0, 3, 3 + t0]); a -= a.mean()
     s = solve_ivp(lambda t, x: other(x), (0, 60), a, rtol=1e-9, atol=1e-11, dense_output=True); ts = np.arange(0, 60, .25); k = next(t for t in ts if scale(s.sol(t))[1] < 1.45)
     Z = np.array([scale(z) for z in back(np.exp(s.sol(k)), other, k + 40, 1500)[1]]); way(ax[1], Z, OR, (.07, .24, .42, .75)); print("fig3 start", np.exp(s.sol(k) - s.sol(k).min())); j = np.flatnonzero(np.diff(np.sign(Z[:, 1] - 2))); print("fig3 crossings of z2 = 2 at z1 =", Z[j, 0].round(3))
-    for m, xy, w in zip(j, ((.42, 2.55), (.98, 2.33), (2.42, 1.45)), ("1 leaves", "2 returns", "3 leaves")):
+    for m, xy, w in zip(j, ((.42, 2.55), (.98, 2.33), (2.42, 1.45)), ("(i) leaves", "(ii) returns", "(iii) leaves")):
         ax[1].plot(Z[m, 0], 2, "o", ms=5.5, mfc="white", mec="k", zorder=5); ax[1].annotate(w, (Z[m, 0], 2), xy, ha="center", va="center", fontsize=9.5, arrowprops=dict(arrowstyle="-", lw=.8, shrinkB=4))
     ax[0].set_title("The way back of this paper"); ax[1].set_title("An example with a changed rule"); fig.tight_layout(w_pad=2); fig.savefig("wb_en_fig3_map.pdf"); plt.close(fig)
 
