@@ -164,6 +164,30 @@ Extend the integrand by 0 for v > κ. For κ ≥ 2 it is at most $e^{-v/2}/\sqrt
 
 Together with Proposition 1, this shows what a shape with 2d − 1 points looks like in high dimensions. The longest axis is longer than every other axis by a factor of the order of $d^{3/2}$. Moreover, among the remaining d − 1 axes the ratio of the longest to the shortest is less than $T_C/T_S$, and this bound tends to $\sqrt2$. It is a bundle of axes of similar length, from which a single one sticks out.
 
+Suppose two shapes both have 2d − 1 stationary points. Can one be deformed little by little into the other while this number is kept? It always can.
+
+**Theorem 6.** Order the semi-axes by length and normalise the size by $l_d=1$. The set $\mathcal M_d$ of all shapes with different semi-axes that have 2d − 1 stationary points is homeomorphic to $\mathbb R^{d-1}$. In particular it is connected, and any two shapes in it can be deformed continuously into each other while the number 2d − 1 is kept. The same holds if the volume is normalised instead of the size.
+
+*Proof.* The condition is that $C_i>0>S_i$ on every axis except the longest. By part 2 of Lemma 2, the smallest $C_i$ in this range is $C_1$ and the largest $S_i$ is $S_{d-1}$, so the condition is the same as
+
+@@35
+
+By Proposition 1, $1/T_C<l_1\le l_{d-1}<1/T_S$ on $\mathcal M_d$. For d = 2, $\mathcal M_2$ is the interval (1/3, 1). From now on let d ≥ 3; then $T_S>1$.
+
+*Coordinates.* Choose the length a of the shortest semi-axis with $1/T_C<a<1/T_S$, fix the relative positions $0=\eta_1<\eta_2<\cdots<\eta_{d-1}=1$ of the d − 1 short ones, and put
+
+@@36
+
+Here h is the difference in length between axis d − 1 and the shortest axis. When h increases, the ratios $l_j/l_1$ (1 < j < d) seen from the shortest axis increase, and $l_d/l_1$ does not change; so by part 4 of Lemma 2, $C_1$ decreases strictly. Seen from axis d − 1, the ratios of all the other axes to it decrease, so $S_{d-1}$ increases strictly. Hence the smaller of $C_1$ and $-S_{d-1}$, which we call E, decreases strictly with h.
+
+*A single threshold.* The shape with h = 0 is, after scaling, (1, …, 1, 1/a), and since $T_S<1/a<T_C$ we have E > 0 there. At $h=1/T_S-a$ we have $l_{d-1}=1/T_S$. If $l_1,\dots,l_{d-2}$ had this length too, $S_{d-1}$ would be 0; they are in fact shorter, so $S_{d-1}>0$ and E < 0. So there is exactly one h with E = 0, which we write $H(a,\eta)$. Condition (14) holds with all semi-axes different exactly for $0<h<H(a,\eta)$ (at h = 0 the semi-axes are not all different). Since E is continuous and strictly decreasing in h, H is continuous as well.
+
+*Homeomorphism.* Let Δ be the range of η. With t = h/H(a, η), the triples (a, η, t) correspond one to one to the shapes in $\mathcal M_d$, continuously in both directions. Hence
+
+@@37
+
+Here Δ is described by the d − 2 positive differences $\eta_{i+1}-\eta_i$, whose sum is 1, so it is homeomorphic to $\mathbb R^{d-3}$ (a single point for d = 3). The range of (a, η, t) is convex, so the segment between two shapes gives the path of deformation. Scaling the whole ellipsoid does not change the number of stationary points, so the volume can be kept constant along the path. ∎
+
 ## 8 Relation to earlier work
 
 To the author's knowledge, no earlier work has been found that counts the stationary points of this quantity for ellipsoids in four or more dimensions. The search was limited, and this is not a claim that none exists. Two and three dimensions were treated in the earlier paper [1]. The function −log cos θ, the cone volume measure, and the relation to the entropy of convex bodies were discussed there as well.
@@ -178,19 +202,19 @@ To the author's knowledge, what this paper adds is the determination, in every d
 
 ## 9 Scope and open problems
 
-**What is shown.** In every dimension from two upwards, for the mean of −log cos θ weighted by cone volume: the places of the stationary points, the upper bound for their number and its attainment, and their types, when all semi-axes are different; the whole set of stationary points and their types, when equal semi-axes are allowed; a necessary condition for 2d − 1 points, and the growth of the thresholds with the dimension.
+**What is shown.** In every dimension from two upwards, for the mean of −log cos θ weighted by cone volume: the places of the stationary points, the upper bound for their number and its attainment, and their types, when all semi-axes are different; the whole set of stationary points and their types, when equal semi-axes are allowed; a necessary condition for 2d − 1 points, and the growth of the thresholds with the dimension; the connectedness of the set of all shapes with 2d − 1 points.
 
 **What is not shown.**
 
 - *Convex bodies other than ellipsoids.* The proof uses the fact that the relative entropy term depends only on |q|, and does not carry over as it stands.
 - *The angle measured by θ².* Four and more dimensions have not been examined. In three dimensions, for the range of shapes covered by paper [7], the possible numbers and the axes on which pairs appear are the same as for −log cos θ. But the proof there used a computer, and for one and the same shape the numbers can differ [1]. Why they have so much in common is not yet known.
-- *The map of shapes.* When all semi-axes are different, Theorem 2 and Lemma 2 give an exact test for 2d − 1 points: $C_1>0$ and $S_{d-1}<0$. The simpler bounds of Proposition 1 on the ratios are sufficient only for d = 2. A geometric description of the regions of shapes for all the possible runs of axes, in four and more dimensions, is not given here.
+- *The map of shapes.* When all semi-axes are different, Theorem 2 and Lemma 2 give the exact test (14) for 2d − 1 points, and Theorem 6 describes the set of these shapes. The simpler bounds of Proposition 1 on the ratios are sufficient only for d = 2. A geometric description of the regions of shapes for the other runs of axes, in four and more dimensions, is not given here.
 
 **Next problems.**
 
 1. What is the flow between the stationary points like when the angle is measured by the logarithm?
 2. Let an ellipsoid approach the ball with its volume kept fixed. In what order do the stationary points disappear?
-3. What does the map of shapes look like in four and more dimensions? If it is divided into regions according to the run of axes that carry pairs, how are these regions connected?
+3. What does the map of shapes look like in four and more dimensions? The region with the largest number is connected (Theorem 6). What do the regions for the other runs of axes look like, and how do they meet?
 
 ## Process and AI disclosure
 
@@ -203,7 +227,7 @@ This research was carried out by one author and several AI systems with separate
 
 The three roles arrived at the same 2d − 1 by different routes. The proof of the design role used three separate formulas for the directions, for the axes, and for the order of the axes. Formula (3) of the checking role did all three at once, and the text is built on it. The audit role also wrote the manuscript, so the audit is not independent of the manuscript. Version 0.2 of the Japanese draft was read separately by the checking role and the design role. Since formula (3) is the checking role's own, the design role verified its proof line by line.
 
-Proposition 1 and Theorem 5 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. ENGLISHNOTE
+Proposition 1 and Theorems 5 and 6 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. Theorem 6 was found and proved by the design role when reading the English version, and verified by the audit role. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. ENGLISHNOTE
 
 AI systems are not authors.
 
@@ -219,6 +243,7 @@ Repository: <https://github.com/cotaxxxx/bg-triaxial-family>
 | review of draft v0.2 by the checking role | `ef7cd080509eff2742d3a48973e0741e9a346725` |
 | review of draft v0.2 by the design role, with the proof of Theorem 5 | `a3b73b8b3a1e3f807ee887f002d848b87122d13f` |
 | review of Section 7 of draft v0.4 by the checking role | `a7337933590bf48bdcb55a953069d19164366329` |
+| review of the English version by the design role, with the proof of Theorem 6 | `be7910b5dcf443d945a83b61573063297d754942` |
 
 No computer calculation is used in the proofs. Only the figures and the approximate values come from floating-point computation.
 
