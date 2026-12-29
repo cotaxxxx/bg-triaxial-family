@@ -474,6 +474,12 @@ Paul Richard Halmos put the way to read mathematics in a few words: "Don't just 
 - Does the converse hold? An axis carries a pair if and only if the signs at the two ends are positive and negative (Lemma 2). The upper bound 2d − 1 is attained (Theorem 3).
 - Where were the hypotheses used? That the body is an ellipsoid was used where the entropy term depends only on the relative displacement, and where the distance term is brought into a single formula (Lemma 1, Theorem 1). What happens without this hypothesis is an open problem (Section 9).
 
+\begin{flushright}
+Experimental Engineer\\
+DAYBREAK project\\
+Katsushi Furuta
+\end{flushright}
+
 ## References
 
 [1] K. Furuta, *The Ruler That Untangles: Measure the Angle by a Logarithm, and the Stationary Points of an Ellipsoid Can Be Counted by Hand*, Version 1.0, Zenodo, 2026. doi:\allowbreak{}10.5281/zenodo.25734612
