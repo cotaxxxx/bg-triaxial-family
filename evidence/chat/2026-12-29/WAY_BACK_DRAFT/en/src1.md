@@ -9,19 +9,19 @@ date: "VERSIONPLACEHOLDER · 30 December 2026 · DOIPLACEHOLDER"
 
 A long, thin ellipsoid returns little by little to a ball, without changing its volume. On the way, how do the stationary points inside it move? (Give each interior point a number, the average obliqueness of the lines of sight from it to the surface. The stationary points are the valley floors and passes of the landscape formed by these numbers.)
 
-\begin{center}\includegraphics[width=0.7\linewidth]{wb_en_fig0_story.pdf}\end{center}
+\begin{center}\includegraphics[width=0.66\linewidth]{wb_en_fig0_story.pdf}\end{center}
 
 **Figure 1.** Time runs from left to right. The upper row shows the shape from the side, the lower row the section perpendicular to the longest axis (drawn to the same size, so that it is easy to see). The marks are the stationary points, and the numbers below count them. In the fourth picture the pair on the shortest axis lies just inside the surface. The computation starts from the shape whose semi-axes are in the ratio 1 : 1.4 : 60. The figure is an illustration from floating-point computation and is not used in the proofs.
 
 In three or more dimensions, suppose that all semi-axes have different lengths.
 
-1. The stationary points other than the centre are born at the centre, two at a time. They move outwards, measured as a fraction of the way to the surface, then leave through the surface and vanish. In the text such a couple is called a "pair".
-2. Follow the way into the past as well. Then on every axis but the longest, a pair is born exactly once and leaves exactly once. **Once a pair has vanished, it never returns.**
+1. The stationary points other than the centre are born at the centre, two at a time. They move outwards, measured as a fraction of the way to the surface, then leave through the surface and vanish. In the text, two points born together are called a "pair".
+2. Follow the whole way, including its past. On every axis but the longest, a pair is born exactly once and leaves exactly once. **Once a pair has vanished, it never returns.**
 3. Births and exits both proceed in order from the longer axes to the shorter ones. On the longest axis no pair is ever born.
 
 This does not follow merely from the fact that the shape returns to a ball. If the rule for returning is changed, a pair that has vanished may come back (Figure 4, right).
 
-**Note.** The letter d in the text is the number of dimensions, which is also the number of axes of the ellipsoid. If higher dimensions are unfamiliar, you may read d as 3 throughout. The text then reads as a story about ordinary ellipsoids.
+**Note.** The letter d in the text is the number of dimensions, that is, the number of axes. If higher dimensions are unfamiliar, read d as 3. Unless the plane, or four and more dimensions, are mentioned, the text then reads as a story about ordinary ellipsoids.
 
 ## Abstract
 
@@ -29,7 +29,7 @@ From a point inside an ellipsoid, look around at the surface, measure the angle 
 
 In the present paper it is the shape of the ellipsoid that moves. The value at the centre is 0 only when the shape is a ball, and positive for every other shape. Keep the volume fixed and change the shape in the direction in which this value falls fastest, the distance between shapes being measured by the logarithms of the semi-axes. Then every ellipsoid returns to the ball.
 
-We extend this way both into the past and into the future. In three or more dimensions, when all semi-axes have different lengths, on every axis except the longest a pair is born at the centre exactly once and leaves through the surface exactly once. Once a pair has vanished, it never returns. As long as the pair exists, its distance from the centre, divided by the length of the semi-axis at that moment, keeps increasing. The distance itself can decrease just before the exit for the pair on the middle axis in three dimensions; it does so if and only if the middle semi-axis is longer than the geometric mean of the other two. The order among the axes is determined as well: births and exits both proceed in order from the longer axes to the shorter ones. Start from shapes on which no pair has yet been born on any axis. As the initial shape varies, the number of possible orders of births and exits, simultaneous events aside, is the (d − 1)-th Catalan number: 2 in three dimensions, 5 in four and 14 in five; and all of them do occur.
+We extend this path both into the past and into the future. In three or more dimensions, when all semi-axes have different lengths, on every axis except the longest a pair is born at the centre exactly once and leaves through the surface exactly once. Once a pair has vanished, it never returns. As long as the pair exists, its distance from the centre, divided by the length of the semi-axis at that moment, keeps increasing. The distance itself can decrease just before the exit for the pair on the middle axis in three dimensions; it does so if and only if the middle semi-axis is longer than the geometric mean of the other two. The order among the axes is determined as well: births and exits both proceed in order from the longer axes to the shorter ones. Start from shapes on which no pair has yet been born on any axis. As the initial shape varies, the number of possible orders of births and exits, simultaneous events aside, is the (d − 1)-th Catalan number: 2 in three dimensions, 5 in four and 14 in five; and all of them do occur.
 
 This does not hold for every rule that leads back to the ball. For other rules, even symmetric ones under which every shape returns to the ball, a pair that has left may come back from the surface, and a pair that has been born may turn back to the centre. On the other hand, the rule of this paper is not the only one for which pairs never return; it belongs to a continuous family of such rules. In the plane the pair remains, however close the ellipse comes to a circle. No numerical computation is used in the proofs of the theorems.
 
@@ -126,7 +126,7 @@ Hence, if $l_i<l_d$, then $D_i$ grows without bound as one goes back into the pa
 
 *Proof.* Part 1. The right-hand side of (5) is smooth in a, and $|g_i|\le1$, so the solution exists for all time. The volume is constant because $\sum g_i=0$. If $l_i=l_j$, then $g_i=g_j$; so by uniqueness of solutions equal axes stay equal, and the order of different axes is never exchanged. If $l_i<l_j$, then $g_i<g_j$, so $a_j-a_i$ strictly decreases. Finally $\dot\Phi=-\sum g_i^2$, which is always negative unless the shape is a ball.
 
-Part 2. The width $a_d-a_1$ decreases. Since the sum is 0, a is bounded. Suppose the limit of the width were positive. On the bounded set of shapes whose width is at least this limit, $g_d-g_1$ has a positive lower bound, so the width would decrease without bound, a contradiction. Hence a → 0.
+Part 2. The width $a_d-a_1$ decreases. Since the sum is 0, a is bounded. Suppose the limit of the width were positive. The shapes with ordered semi-axes whose width lies between this limit and the initial width form a compact set, on which $g_d-g_1$ has a positive lower bound. So the width would decrease without bound, a contradiction. Hence a → 0.
 
 The rate is determined by the second derivative of Φ at the ball. With $p_i=l_i^2\xi_i^2/\sum_jl_j^2\xi_j^2$, the Hessian matrix of $\langle\log|L\xi|\rangle$ is $2\langle\mathrm{diag}(p)-pp^{\mathsf T}\rangle$. At the ball $p_i=\xi_i^2$, and $\langle\xi_i^2\rangle=\frac1d$, $\langle\xi_i^2\xi_j^2\rangle=\frac1{d(d+2)}$ for i ≠ j, $\langle\xi_i^4\rangle=\frac3{d(d+2)}$, so on H it is multiplication by 2/(d + 2). The second term of (3) contributes the same, and together they give γ. Since Φ(−a) = Φ(a), there are no cubic terms, and $g(a)=\gamma a+O(|a|^3)$. It follows first that a tends to 0 faster than $e^{-\gamma t/2}$. Next, from $\frac d{dt}\log|a|=-\gamma+O(|a|^2)$, the quantity $e^{\gamma t}|a|$ converges to a positive value. Finally, integrating $\frac d{dt}(e^{\gamma t}a)=O(e^{-2\gamma t})$ gives the formula.
 
@@ -143,7 +143,7 @@ The pair on the i-th axis is born when $C_i$ passes from negative to positive, a
 **Theorem 2.** Let d ≥ 3, and let all semi-axes have different lengths. Extend the way back both into the past and into the future. For every axis i except the longest the following hold.
 
 1. Each of $C_i$ and $S_i$ is 0 exactly once, and there it passes from negative to positive. $C_i$ comes first.
-2. There is a pair on the i-th axis only between these two times. The pair is born at the centre exactly once and leaves through the surface exactly once.
+2. There is a pair on the i-th axis exactly at the times strictly between these two. The pair is born at the centre exactly once and leaves through the surface exactly once.
 3. While the pair exists, its fraction $\sqrt{s_i}$ from the centre strictly increases, running from 0 to 1.
 
 So once a pair has vanished, it never returns. The core is the following proposition.
@@ -164,7 +164,7 @@ The longer the axis, the larger $\widetilde W_j$ (see (9) below) and the smaller
 
 @@14,
 
-which is positive if $\dot a_i>0$. It is also positive when $\dot a_i=0$ and the shape is not a ball. For if the remaining axes all had the same length, their velocities would all be equal, and as the sum is 0, all velocities would be 0. But axes of different lengths have different velocities, so this contradicts the shape not being a ball. So the remaining axes are not all of the same length, and the sum inequality is strict. The shortest axis always grows unless the shape is a ball. This already shows that the pair on the shortest axis never returns.
+and the right-hand side is positive if $\dot a_i>0$. If $\dot a_i=0$ and the shape is not a ball, the inequality is strict, so $\partial_tA_i(s)>0$ in this case too. For if the remaining axes all had the same length, their velocities would all be equal, and as the sum is 0, all velocities would be 0. But axes of different lengths have different velocities, so this contradicts the shape not being a ball. So the remaining axes are not all of the same length, and the sum inequality is strict. The shortest axis always grows unless the shape is a ball. This already shows that the pair on the shortest axis never returns.
 
 What remains is an axis that crosses a threshold while it shrinks. This really happens when there are other, much shorter axes. The short axes grow fast, and so work against the shrinking of the ratios seen from the i-th axis. We show with explicit numbers that this loss is smaller than the gain that comes from the long axes. Two preparations are needed.
 
@@ -312,7 +312,7 @@ That $B'$ grows without bound, which was used in the proof, is special to three 
 
 ## 5 How many ways back are there?
 
-In this section, too, let d ≥ 3 and let all semi-axes have different lengths. Put n = d − 1 and renumber the n axes other than the longest **from the longer side** as j = 1, …, n. This j-th axis is the (d − j)-th in the original numbering. Let $b_j$ be the time at which its pair is born and $e_j$ the time at which it leaves.
+In this section, too, let d ≥ 3 and let all semi-axes have different lengths. Put n = d − 1 and leave out the longest axis and renumber the remaining n axes **in decreasing order of length** as j = 1, …, n. This j-th axis is the (d − j)-th in the original numbering. Let $b_j$ be the time at which its pair is born and $e_j$ the time at which it leaves.
 
 For any given shape, both C and S are larger for longer axes. Each of them passes from negative to positive only once, so the longer axes change first:
 
@@ -333,7 +333,7 @@ The pair that is born first leaves first. The only freedom left is how the birth
 
 ![](wb_en_fig2_orders.pdf){width=100%}
 
-**Figure 3.** The five orders in four dimensions. A horizontal bar shows the period during which the axis has a pair. The horizontal direction gives the order of the six events, not the length of time. The numbers at the top show how the number of stationary points changes. All five are examples obtained by solving the actual way back; they are illustrations. The initial ratios of the semi-axes are, from the left, 1 : 1.152 : 2.009 : 61.947, 1 : 1.745 : 2.726 : 65.49, 1 : 12.467 : 13.907 : 584.861, 1 : 1.09 : 6.896 : 230.377 and 1 : 4.19 : 11.969 : 266.319. Since the pair born first leaves first, the matching of births and exits differs from the matching of opening and closing brackets used in the proof below.
+**Figure 3.** The five orders in four dimensions. A horizontal bar shows the period during which the axis has a pair. The horizontal direction gives the order of the six events, not the length of time. The numbers at the top show how the number of stationary points changes. All five are examples obtained by integrating (4) numerically; they are illustrations. The initial ratios of the semi-axes are, from the left, 1 : 1.152 : 2.009 : 61.947, 1 : 1.745 : 2.726 : 65.49, 1 : 12.467 : 13.907 : 584.861, 1 : 1.09 : 6.896 : 230.377 and 1 : 4.19 : 11.969 : 266.319. Since the pair born first leaves first, the matching of births and exits differs from the matching of opening and closing brackets used in the proof below.
 
 *Proof of 1 and 2.* Write a birth as an opening bracket and an exit as a closing bracket. By (12), at no stage do the closing brackets outnumber the opening ones. The numbers of the axes are fixed by (12), so the order is determined by a correct arrangement of n pairs of brackets. The number of these is the Catalan number.
 
@@ -343,7 +343,7 @@ By (12), the only events that can coincide are $e_h=b_j$ (h < j). Resolve this a
 
 *Estimates of the times.* Let K be a number with $e^K>d^2-1$. Keeping only the factor of the longest axis in the product in (1) gives $\pi_i\le1/(1+e^{D_i})$. So if $D_i\ge K$, then $\pi_i<\frac1{d^2}$, that is, $C_i<0$. Moreover, if δ > 0 is small enough, then $D_i\le\delta$ implies $S_i>0$. Indeed $l_j/l_i\le e^\delta$ for every j, so $A_i(1)$ has a lower bound that tends to $\frac d{2(d-1)}>\frac1{d-1}$ as δ → 0.
 
-Let $x_j=a_{d-j+1}-a_{d-j}\ge0$ be the differences of the logarithms of neighbouring axes of the initial shape (in the original numbering from the shortest). The difference between the longest axis and the j-th from the longer side is $x_1+\cdots+x_j$. Put $x_1=K$. Differences equal to 0 are allowed. Proposition 1 holds also when some axes are equal, so the proof of part 1 of Theorem 2 applies as it stands to every axis shorter than the longest, and $b_j$ and $e_j$ are uniquely determined. Axes of equal length have equal times. Initially all n axes other than the longest have C < 0. The time with $C_i=0$ comes only after $D_i<K$, and $S_i=0$ occurs only while $D_i>\delta$. From $|\dot D_i|\le2$ and (7) we get
+Let $x_j=a_{d-j+1}-a_{d-j}\ge0$ be the differences of the logarithms of neighbouring axes of the initial shape (in the original numbering from the shortest). The difference of the logarithms between the longest axis and the j-th axis is $a_d-a_{d-j}=x_1+\cdots+x_j$. Put $x_1=K$. Differences equal to 0 are allowed. Proposition 1 holds also when some axes are equal, so the proof of part 1 of Theorem 2 applies as it stands to every axis shorter than the longest, and $b_j$ and $e_j$ are uniquely determined. Axes of equal length have equal times. Initially all n axes other than the longest have C < 0. The time with $C_i=0$ comes only after $D_i<K$, and $S_i=0$ occurs only while $D_i>\delta$. From $|\dot D_i|\le2$ and (7) we get
 
 @@35.
 
