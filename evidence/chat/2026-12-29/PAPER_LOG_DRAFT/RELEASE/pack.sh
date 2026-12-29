@@ -13,11 +13,11 @@ get 9633515e 9633515_proof_plane_audit_role $CH/ENTROPY_PREP/NOTE_LITERATURE_AND
 get 354040bd 354040b_review_v0_3_design_role $AS/PAPER_LOG_DRAFT_REVIEW_V0_3
 get 04e2b9e4 04e2b9e_review_v0_3_checking_role $CC/PAPER_LOG_DRAFT_V03_REVIEW
 get 3e1bd59b 3e1bd59_check_v0_4_changes $CC/PAPER_LOG_DRAFT_V04_CHECK
-[ -n "$2" ] && get $2 ${2:0:7}_review_english $AS/PAPER_LOG_EN_REVIEW
+[ -n "$2" ] && get $2 ${2:0:7}_review_english $CC/PAPER_LOG_EN_REVIEW
 H=$(git rev-parse HEAD); get $H ${H:0:7}_audits_rulings_drafts $CH/ENTROPY_PREP $CH/PAPER_LOG_DRAFT
 cp $P/figures/figures.py $P/figures/figures_en.py $A/figures/
 cp $P/en/${N}_EN.{pdf,md,tex} $P/en/header.tex $P/en/p6en_fig*.pdf $A/paper/
-cp $P/${N}_JA.{pdf,md} $P/head.tex $P/paper6_fig*.pdf $A/paper/ja/
+cp $P/${N}_JA.{pdf,md} $P/head.tex $P/nobreak.py $P/paper6_fig*.pdf $A/paper/ja/
 cat > $A/README.md <<M
 # Reproduction archive
 
@@ -35,7 +35,7 @@ Every directory whose name begins with seven hexadecimal digits holds files exac
 | \`8615664_proof_triaxial/\`, \`5e91d66_check_triaxial/\` | proof for triaxial ellipsoids and its independent check |
 | \`94f9163_proof_plane/\`, \`9633515_proof_plane_audit_role/\` | two separate proofs for the ellipse in the plane |
 | \`354040b_...\`, \`04e2b9e_...\`, \`3e1bd59_...\` | reviews of the drafts by the design and checking roles |
-| \`*_review_english/\` | review of the English version, if present |
+| \`*_review_english/\` | review of the English version by the checking role |
 | \`${H:0:7}_audits_rulings_drafts/\` | first trial, audits, rulings, requests, drafts, comments of outside readers |
 
 The \`.py\` files in the check directories are auxiliary floating-point checks; the \`.out\` files are their recorded output.
