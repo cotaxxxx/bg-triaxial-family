@@ -1,0 +1,5 @@
+d=5 equal short axes: r=0.161652 R=22.51024 threshold rho=99.61009
+  equal: C_i=0.00e+00 S_i=-0.1300 dC_i/dt at rho=100.0: -6.801801e-04  at rho=1: 1.7202e-01 min gap 0.0e+00
+  distinct: C_i=2.78e-17 S_i=-0.1300 dC_i/dt at rho=100.0: -6.790602e-04  at rho=1: 1.7202e-01 min gap 2.0e-03
+  mpmath distinct: C_i= -4.93e-32  sum v= 0.0  dC_i/dt= -0.0006790601833
+  ratios ['1.0', '1.002002', '1.004008', '6.198494', '139.52954']

@@ -1,0 +1,5 @@
+d=5 predicted c = 1.5024038
+ r=.16165 R=22.510269 gain=2.7241717 N=0.027348349 threshold rho=99.610095 slope of N/r^2 in ln(1/r^2)=nan
+ r=.001 R=23.999748 gain=2.5477293 N=1.5149892e-5 threshold rho=168168.15 slope of N/r^2 in ln(1/r^2)=1.3866364
+ r=.0001 R=23.999997 gain=2.5476928 N=2.2063301e-7 threshold rho=11547197.0 slope of N/r^2 in ln(1/r^2)=1.5012277
+ r=.00001 R=24.0 gain=2.5476923 N=2.898162e-9 threshold rho=8.7907176e+8 slope of N/r^2 in ln(1/r^2)=1.5022938

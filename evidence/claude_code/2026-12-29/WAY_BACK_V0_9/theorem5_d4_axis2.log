@@ -1,0 +1,7 @@
+d=4 axis=2 lambda=12.0 eps=0.01
+ S_i=0 shape ratios [1.     1.8221 2.117  8.6183] min gap 0.15
+   Phi flow d/dt 0.1885987176898383  Psi flow d/dt -0.025323919022156232  |E g-ghat| 1.1102230246251565e-16  min eig E on H 0.2926592604786175
+ C_i=0 shape ratios [ 1.      1.8221  2.117  17.8997] min gap 0.15
+   Phi flow d/dt 0.21945617237648174  Psi flow d/dt -0.026256597904503562  |E g-ghat| 1.1102230246251565e-16  min eig E on H 0.2235143156627993
+ path through S_i=0 at time 0: events [(-115.9, 'C+'), (-11.25, 'S+'), (0.0, 'S-'), (0.74, 'S+')] | start C,S [-0.174 -0.276] | max S_i for t<=0 0.01291 bound 1/d-1/(d-1)= -0.08333
+ path through C_i=0 at time 0: events [(-11.25, 'C+'), (0.0, 'C-'), (0.74, 'C+'), (2.76, 'S+')] | start C,S [-0.222 -0.312] | max S_i for t<=0 -0.13859 bound 1/d-1/(d-1)= -0.08333

@@ -1,0 +1,8 @@
+d=4 axis=2 on C_i=0, derivative of A_i(0.0): max N/P=-0.000000 threshold rho=inf ratios [ 0.       1.       1.00091 11.27967] starts 187
+d=4 axis=2 on S_i=0, derivative of A_i(1.0): max N/P=-0.000000 threshold rho=inf ratios [0.      1.      1.00091 5.30409] starts 254
+d=4 axis=2 on S_i=0, derivative of A_i(0.0): max N/P=-0.000000 threshold rho=inf ratios [0.      1.      1.00091 5.30409] starts 242
+d=4 axis=2 on S_i=0, derivative of A_i(0.5): max N/P=-0.000000 threshold rho=inf ratios [0.      1.      1.00091 5.30409] starts 253
+d=4 axis=3 on C_i=0, derivative of A_i(0.0): max N/P=0.000006 threshold rho=179628.5 ratios [8.200000e-03 8.200000e-03 1.000000e+00 1.499484e+01] starts 82
+d=4 axis=3 on S_i=0, derivative of A_i(1.0): max N/P=-0.000000 threshold rho=inf ratios [0.     0.     1.     6.4641] starts 134
+d=4 axis=3 on S_i=0, derivative of A_i(0.0): max N/P=0.001130 threshold rho=884.9 ratios [0.06696 0.06702 1.      6.44279] starts 85
+d=4 axis=3 on S_i=0, derivative of A_i(0.5): max N/P=-0.000000 threshold rho=inf ratios [0.     0.     1.     6.4641] starts 139
