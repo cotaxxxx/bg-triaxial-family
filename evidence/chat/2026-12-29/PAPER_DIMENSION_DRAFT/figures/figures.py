@@ -66,6 +66,29 @@ if __name__ == "__main__":
     fig.legend([Line2D([], [], color=BL, lw=2), Line2D([], [], color=OR, lw=2, ls="--"), Line2D([], [], marker="o", ls="none", mec="k", mfc="white", mew=1.4, ms=6.5)],
                ["距離の項 A", "エントロピーの項 B", "交わる所＝停留点の対"], loc="upper center", ncols=3, bbox_to_anchor=(.5, -.1))
     fig.savefig("paper7_fig3_curves.pdf"); fig.savefig("fig2.png", dpi=130); plt.close(fig)
+    # 4  the island in three dimensions
+    U = np.linspace(-34, 34, 681); H = U[1] - U[0]; Y = np.exp(U)
+    def CS(l):
+        l = np.array(l, float); d = len(l); R = (l[None, :] / l[:, None]) ** 2; lg = np.log1p(R[:, :, None] * Y).sum(1)
+        c, s_ = (d / 2 * H * np.exp(U - d / 2 * np.log1p(Y) + (d / 2 - 1) * np.log1p((1 - s) * Y) - .5 * lg).sum(1) for s in (0., 1.))
+        return c - 1 / d, s_ - 1 / (d - 1)
+    g = np.linspace(.004, .996, 300); V = np.full((4, 300, 300), np.nan)
+    for m, b_ in enumerate(g):
+        for n, a_ in enumerate(g):
+            if a_ <= b_ + .004: c, s_ = CS((a_, b_, 1)); V[:, m, n] = c[0], s_[0], c[1], s_[1]
+    N = 1 + 2 * ((V[0] > 0) & (V[1] < 0)) + 2 * ((V[2] > 0) & (V[3] < 0)); N = np.where(np.isnan(V[0]), np.nan, N)
+    fig, a = plt.subplots(figsize=(4.9, 4.3)); a.contourf(g, g, N, levels=[0, 2, 4, 6], colors=["#f3f4f6", "#dbe6f3", "#f6b98a"]); a.plot([0, 1], [0, 1], color=GR, lw=1)
+    def E(a_, h): c, s_ = CS((a_, a_ + h, 1)); return min(c[0], -s_[1])
+    lo, hi = .1731, .4142
+    def shape(x, t): a_ = lo + (hi - lo) * x; h = t * brentq(lambda h: E(a_, h), 1e-9, hi - a_); return a_, a_ + h
+    p = np.array([shape(x, t) for x, t in zip(np.linspace(.1, .85, 40), np.linspace(.8, .35, 40))])
+    a.plot(p[:, 0], p[:, 1], color="k", lw=1.6); a.plot(p[[0, -1], 0], p[[0, -1], 1], "o", color="k", ms=5.5)
+    for X, Z, w in ((.27, .31, "5 個"), (.10, .30, "3 個"), (.36, .56, "3 個"), (.07, .085, ""), (.62, .82, "1 個"), (.12, .72, "1 個")):
+        if w == "5 個": a.annotate("5 個の島", (.255, .285), (.50, .22), color="k", fontsize=10.5, va="center", arrowprops=dict(arrowstyle="-", color="k", lw=.8))
+        elif w: a.text(X, Z, w, ha="center", va="center", fontsize=9.5)
+    a.set_xlim(0, 1); a.set_ylim(0, 1); a.set_aspect("equal"); a.set_xlabel("最短軸 ÷ 最長軸"); a.set_ylabel("中間軸 ÷ 最長軸")
+    fig.savefig("paper7_fig4_island.pdf"); fig.savefig("fig4.png", dpi=150); plt.close(fig)
+    for X, Z in ((.10, .30), (.36, .56), (.62, .82), (.12, .72), (.255, .285)): print("count at", X, Z, N[np.abs(g - Z).argmin(), np.abs(g - X).argmin()])
     # rough values: d-1 equal semi-axes 1 and one longer semi-axis T
     print("d, S=0, C=0 for (1,...,1,T); min and max of examples")
     for d in range(2, 9):

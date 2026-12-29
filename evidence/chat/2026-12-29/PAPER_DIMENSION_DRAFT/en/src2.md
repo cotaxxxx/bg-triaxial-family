@@ -188,6 +188,20 @@ Here h is the difference in length between axis d − 1 and the shortest axis. W
 
 Here Δ is described by the d − 2 positive differences $\eta_{i+1}-\eta_i$, whose sum is 1, so it is homeomorphic to $\mathbb R^{d-3}$ (a single point for d = 3). The range of (a, η, t) is convex, so the segment between two shapes gives the path of deformation. Scaling the whole ellipsoid does not change the number of stationary points, so the volume can be kept constant along the path. ∎
 
+![](p7en_fig4_island.pdf){width=62%}
+
+**Figure 4.** The map of shapes in three dimensions. Each point stands for one shape. The orange region is the island of shapes with the largest number, 5, of stationary points. The black line joins two shapes on the island by a path as in Theorem 6. There is one island, but the shapes with 3 points fall into two regions and those with 1 point into three. The figure is approximate and is not used in the proofs.
+
+Only the largest number gives a single connected region.
+
+**Proposition 2.** Let d ≥ 3 and 0 ≤ m ≤ d − 1. The set of all shapes with different semi-axes that have 2m + 1 stationary points falls into at least d − m parts that are separated from each other.
+
+*Proof.* The m axes with pairs form an unbroken run; let k (0 ≤ k ≤ d − 1 − m) be the number of shorter axes before it. For m = 0 let k be the number of i < d with $C_i\le0$. In both cases, since $C_i$ and $S_i$ increase with i and $S_i<C_i$, we have
+
+@@38
+
+Let shapes with the same k approach a shape that also has 2m + 1 points, and let k′ be the value for the limit. The first and the third condition of (15) are preserved in the limit, so k′ ≥ k and k′ + m ≤ k + m, and hence k′ = k. So the part belonging to each k is closed within the whole set. There are finitely many parts, so they are separated from each other. Every k does occur. For m ≥ 1 this follows from Theorem 3. For m = 0 and k ≥ 1, make k semi-axes short enough and the others of almost equal length; for k = 0, take a shape close to the ball (where $S_i=\frac{d-2}{2(d-1)}>0$). ∎
+
 ## 8 Relation to earlier work
 
 To the author's knowledge, no earlier work has been found that counts the stationary points of this quantity for ellipsoids in four or more dimensions. The search was limited, and this is not a claim that none exists. Two and three dimensions were treated in the earlier paper [1]. The function −log cos θ, the cone volume measure, and the relation to the entropy of convex bodies were discussed there as well.
@@ -202,7 +216,7 @@ To the author's knowledge, what this paper adds is the determination, in every d
 
 ## 9 Scope and open problems
 
-**What is shown.** In every dimension from two upwards, for the mean of −log cos θ weighted by cone volume: the places of the stationary points, the upper bound for their number and its attainment, and their types, when all semi-axes are different; the whole set of stationary points and their types, when equal semi-axes are allowed; a necessary condition for 2d − 1 points, and the growth of the thresholds with the dimension; the connectedness of the set of all shapes with 2d − 1 points.
+**What is shown.** In every dimension from two upwards, for the mean of −log cos θ weighted by cone volume: the places of the stationary points, the upper bound for their number and its attainment, and their types, when all semi-axes are different; the whole set of stationary points and their types, when equal semi-axes are allowed; a necessary condition for 2d − 1 points, and the growth of the thresholds with the dimension; the connectedness of the set of all shapes with 2d − 1 points, and, in three and more dimensions, the fact that the shapes with any smaller number fall into two or more parts.
 
 **What is not shown.**
 
@@ -214,7 +228,7 @@ To the author's knowledge, what this paper adds is the determination, in every d
 
 1. What is the flow between the stationary points like when the angle is measured by the logarithm?
 2. Let an ellipsoid approach the ball with its volume kept fixed. In what order do the stationary points disappear?
-3. What does the map of shapes look like in four and more dimensions? The region with the largest number is connected (Theorem 6). What do the regions for the other runs of axes look like, and how do they meet?
+3. What does the map of shapes look like in four and more dimensions? Does the set of shapes with 2m + 1 points consist of exactly d − m islands? What do they look like, and how do they meet?
 
 ## Process and AI disclosure
 
@@ -227,7 +241,7 @@ This research was carried out by one author and several AI systems with separate
 
 The three roles arrived at the same 2d − 1 by different routes. The proof of the design role used three separate formulas for the directions, for the axes, and for the order of the axes. Formula (3) of the checking role did all three at once, and the text is built on it. The audit role also wrote the manuscript, so the audit is not independent of the manuscript. Version 0.2 of the Japanese draft was read separately by the checking role and the design role. Since formula (3) is the checking role's own, the design role verified its proof line by line.
 
-Proposition 1 and Theorems 5 and 6 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. Theorem 6 was found and proved by the design role when reading the English version, and verified by the audit role. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. ENGLISHNOTE
+Propositions 1 and 2 and Theorems 5 and 6 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. Theorem 6 was found and proved by the design role when reading the English version, and verified by the audit role. Proposition 2 was noticed by the audit role when drawing Figure 4, and proved by it. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. ENGLISHNOTE
 
 AI systems are not authors.
 

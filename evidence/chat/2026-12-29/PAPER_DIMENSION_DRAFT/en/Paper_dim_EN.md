@@ -1,6 +1,6 @@
 ---
-title: "One More Dimension, Two More Points"
-subtitle: "The Angle Measured by a Logarithm, and the Stationary Points of Ellipsoids in Every Dimension"
+title: "Two More Points Each Time, Still One Island"
+subtitle: "Stationary Points of Ellipsoids in Every Dimension, and the Shapes with the Most of Them"
 author: "Katsushi Furuta (DAYBREAK) · ORCID 0009-0005-3129-8043"
 date: "Draft for checking · 30 December 2026 · unpublished"
 ---
@@ -11,7 +11,7 @@ From a point inside an ellipsoid, look around at the surface, and measure the an
 
 For an ellipsoid in d dimensions whose d semi-axes all have different lengths, there are at most 2d − 1 stationary points. One is the centre; the others come in pairs on the axes. An axis carries at most one pair, and the longest axis carries no stationary point besides the centre. Off the axes there is none. Every odd number from 1 to 2d − 1 does occur. When the axes are numbered from the shortest, the axes with pairs always form an unbroken run, and every run that leaves out the longest axis can be realised. Each point of the pair on the i-th shortest axis is a saddle of index i, meaning that its Hessian matrix has exactly i negative eigenvalues. In a group of semi-axes of equal length, if there is a stationary point besides the centre, then a whole sphere, within the space spanned by the axes of the group, is stationary.
 
-For there to be 2d − 1 points, the longest axis must be longer than a certain multiple of the second longest and shorter than a certain multiple of the shortest. In high dimensions both multiples grow like $d^{3/2}$. The shapes with 2d − 1 points form a single connected region: any one of them can be deformed little by little into any other while the number is kept.
+For there to be 2d − 1 points, the longest axis must be longer than a certain multiple of the second longest and shorter than a certain multiple of the shortest. In high dimensions both multiples grow like $d^{3/2}$. If the set of all shapes is seen as a map, the shapes with 2d − 1 points form a single island: any one of them can be deformed little by little into any other while the number is kept. In three and more dimensions this is so only for the largest number.
 
 All theorems are proved by hand; only the figures and the values called approximate come from floating-point computation. The average is the mean logarithm of a distance minus a relative entropy, up to a constant, and the key to the proof is a single integral formula, valid in every dimension, for the gradient of the distance term. The places, the numbers and the types are read off from that formula, one after another.
 
@@ -43,9 +43,11 @@ The answer, too, can be drawn completely, by marking points on d lines. With eac
 
 The earlier paper studied the distance term in three dimensions in polar coordinates around the point. It needed one formula for the question of direction and another for the axes. If this is carried over to four and more dimensions as it stands, a pointwise comparison no longer suffices on the axes. The present paper takes another road. The logarithm of the distance is first cast as a shadow on a single line, and the shadows are then gathered up again. In this way the gradient of the distance term becomes a single integral, of the same form in every dimension (Theorem 1). Directions, numbers and types can all be read off from this formula.
 
+**One island.** If shapes are described by the ratios of their semi-axes, the set of all shapes becomes a map on which each point stands for one ellipsoid. Colour the shapes that have the largest number of stationary points. Does the colour appear on several separate islands? If it did, one could not pass from one island to another without changing the number on the way. The answer is that in every dimension there is one island (Theorem 6). With each new dimension the number of stationary points grows by two, but the shapes with the largest number always hang together. For smaller numbers, in three and more dimensions, the shapes always fall into two or more separate parts (Proposition 2, Figure 4).
+
 **Plan.** Section 2 defines the quantity and splits it in two. Section 3 brings the distance term into a single formula. Section 4 confines the stationary points to the axes and counts them. Section 5 shows that all the numbers do occur. Section 6 treats semi-axes of equal length. Section 7 studies which shapes have 2d − 1 points, and how these shapes hang together. Section 8 discusses earlier work, and Section 9 the scope and the open problems.
 
-What is proved are the theorems, the proposition and the lemmas. The figures, and the values called approximate, come from floating-point computation.
+What is proved are the theorems, propositions and lemmas. The figures, and the values called approximate, come from floating-point computation.
 
 ## 2 The quantity, and how it splits in two
 
@@ -438,6 +440,23 @@ $$
 
 Here Δ is described by the d − 2 positive differences $\eta_{i+1}-\eta_i$, whose sum is 1, so it is homeomorphic to $\mathbb R^{d-3}$ (a single point for d = 3). The range of (a, η, t) is convex, so the segment between two shapes gives the path of deformation. Scaling the whole ellipsoid does not change the number of stationary points, so the volume can be kept constant along the path. ∎
 
+![](p7en_fig4_island.pdf){width=62%}
+
+**Figure 4.** The map of shapes in three dimensions. Each point stands for one shape. The orange region is the island of shapes with the largest number, 5, of stationary points. The black line joins two shapes on the island by a path as in Theorem 6. There is one island, but the shapes with 3 points fall into two regions and those with 1 point into three. The figure is approximate and is not used in the proofs.
+
+Only the largest number gives a single connected region.
+
+**Proposition 2.** Let d ≥ 3 and 0 ≤ m ≤ d − 1. The set of all shapes with different semi-axes that have 2m + 1 stationary points falls into at least d − m parts that are separated from each other.
+
+*Proof.* The m axes with pairs form an unbroken run; let k (0 ≤ k ≤ d − 1 − m) be the number of shorter axes before it. For m = 0 let k be the number of i < d with $C_i\le0$. In both cases, since $C_i$ and $S_i$ increase with i and $S_i<C_i$, we have
+
+$$
+C_i\le0\ (i\le k),\qquad C_i>0>S_i\ (k<i\le k+m),\qquad S_i\ge0\ (k+m<i<d)
+\tag{15}
+$$
+
+Let shapes with the same k approach a shape that also has 2m + 1 points, and let k′ be the value for the limit. The first and the third condition of (15) are preserved in the limit, so k′ ≥ k and k′ + m ≤ k + m, and hence k′ = k. So the part belonging to each k is closed within the whole set. There are finitely many parts, so they are separated from each other. Every k does occur. For m ≥ 1 this follows from Theorem 3. For m = 0 and k ≥ 1, make k semi-axes short enough and the others of almost equal length; for k = 0, take a shape close to the ball (where $S_i=\frac{d-2}{2(d-1)}>0$). ∎
+
 ## 8 Relation to earlier work
 
 To the author's knowledge, no earlier work has been found that counts the stationary points of this quantity for ellipsoids in four or more dimensions. The search was limited, and this is not a claim that none exists. Two and three dimensions were treated in the earlier paper [1]. The function −log cos θ, the cone volume measure, and the relation to the entropy of convex bodies were discussed there as well.
@@ -452,7 +471,7 @@ To the author's knowledge, what this paper adds is the determination, in every d
 
 ## 9 Scope and open problems
 
-**What is shown.** In every dimension from two upwards, for the mean of −log cos θ weighted by cone volume: the places of the stationary points, the upper bound for their number and its attainment, and their types, when all semi-axes are different; the whole set of stationary points and their types, when equal semi-axes are allowed; a necessary condition for 2d − 1 points, and the growth of the thresholds with the dimension; the connectedness of the set of all shapes with 2d − 1 points.
+**What is shown.** In every dimension from two upwards, for the mean of −log cos θ weighted by cone volume: the places of the stationary points, the upper bound for their number and its attainment, and their types, when all semi-axes are different; the whole set of stationary points and their types, when equal semi-axes are allowed; a necessary condition for 2d − 1 points, and the growth of the thresholds with the dimension; the connectedness of the set of all shapes with 2d − 1 points, and, in three and more dimensions, the fact that the shapes with any smaller number fall into two or more parts.
 
 **What is not shown.**
 
@@ -464,7 +483,7 @@ To the author's knowledge, what this paper adds is the determination, in every d
 
 1. What is the flow between the stationary points like when the angle is measured by the logarithm?
 2. Let an ellipsoid approach the ball with its volume kept fixed. In what order do the stationary points disappear?
-3. What does the map of shapes look like in four and more dimensions? The region with the largest number is connected (Theorem 6). What do the regions for the other runs of axes look like, and how do they meet?
+3. What does the map of shapes look like in four and more dimensions? Does the set of shapes with 2m + 1 points consist of exactly d − m islands? What do they look like, and how do they meet?
 
 ## Process and AI disclosure
 
@@ -477,7 +496,7 @@ This research was carried out by one author and several AI systems with separate
 
 The three roles arrived at the same 2d − 1 by different routes. The proof of the design role used three separate formulas for the directions, for the axes, and for the order of the axes. Formula (3) of the checking role did all three at once, and the text is built on it. The audit role also wrote the manuscript, so the audit is not independent of the manuscript. Version 0.2 of the Japanese draft was read separately by the checking role and the design role. Since formula (3) is the checking role's own, the design role verified its proof line by line.
 
-Proposition 1 and Theorems 5 and 6 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. Theorem 6 was found and proved by the design role when reading the English version, and verified by the audit role. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. This English version was translated from the approved Japanese text by the audit role and read by the design and checking roles.
+Propositions 1 and 2 and Theorems 5 and 6 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. Theorem 6 was found and proved by the design role when reading the English version, and verified by the audit role. Proposition 2 was noticed by the audit role when drawing Figure 4, and proved by it. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. This English version was translated from the approved Japanese text by the audit role and read by the design and checking roles.
 
 AI systems are not authors.
 
@@ -536,15 +555,15 @@ Katsushi Furuta
 
 \begingroup\jafont\XeTeXlinebreaklocale "ja"\XeTeXlinebreakskip=0pt plus 1pt
 
-**次元を一つ上げると、二つ増える**
+**二つずつ増えても、島は一つ**
 
-**対数で測った角度と、すべての次元の楕円体の停留点**
+**すべての次元の楕円体の停留点と、その数が最大になる形**
 
 楕円体の内部の点から表面を見回し、視線と表面の法線との角 θ を、関数 −log cos θ で測る。点を頂点として表面へ広がる細い錐の体積を重みにして、これを平均する。先の論文では、平面の楕円と三次元の楕円体について、この量の停留点をすべて決めた。本論文は、二次元以上のすべての次元で、同じ問いに答える。
 
 d 次元の楕円体で、d 本の半軸の長さがすべて違うとき、停留点は最大で 2d − 1 個である。一つは中心で、ほかは軸の上の一対ずつである。一本の軸には多くても一対しかなく、最長軸の上には、中心のほかにない。軸から外れた所にもない。1 から 2d − 1 までの奇数は、すべて実際に起こる。対を持つ軸は、短い順に並べたとき、必ずひと続きになり、最長軸を除くどのひと続きも実現できる。短い方から i 番目の軸の一対は、どちらも指数 i の鞍点である。つまり、ヘッセ行列の負の固有値が、ちょうど i 個ある。長さの等しい半軸の組では、中心以外の停留点があれば、その組の軸が張る空間の中で、一つの球面の全体が停留点になる。
 
-2d − 1 個になるには、最長軸は、二番目に長い軸のある倍数より長く、最短軸のある倍数より短くなければならない。この二つの倍数は、どちらも、高い次元では $d^{3/2}$ の速さで大きくなる。2d − 1 個になる形の全体は、一つにつながった領域をなす。その中のどの形からどの形へも、個数を保ったまま、少しずつ変形していける。
+2d − 1 個になるには、最長軸は、二番目に長い軸のある倍数より長く、最短軸のある倍数より短くなければならない。この二つの倍数は、どちらも、高い次元では $d^{3/2}$ の速さで大きくなる。形の全体を地図と見ると、2d − 1 個になる形は、一つの島をなす。つまり、その中のどの形からどの形へも、個数を保ったまま、少しずつ変形していける。三次元以上では、島が一つなのは、個数が最大のときだけである。
 
 定理の証明はすべて手による。図と目安の値だけが、計算機の浮動小数の計算による。この量は、定数を除くと、距離の対数の平均から相対エントロピーを引いたものである。証明の要は、その距離の項の勾配が、どの次元でも一本の積分で書けることである。その式から、場所、個数、型が順に読み取れる。
 

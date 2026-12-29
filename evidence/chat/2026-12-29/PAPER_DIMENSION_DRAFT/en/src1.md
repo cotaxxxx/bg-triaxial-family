@@ -1,6 +1,6 @@
 ---
-title: "One More Dimension, Two More Points"
-subtitle: "The Angle Measured by a Logarithm, and the Stationary Points of Ellipsoids in Every Dimension"
+title: "Two More Points Each Time, Still One Island"
+subtitle: "Stationary Points of Ellipsoids in Every Dimension, and the Shapes with the Most of Them"
 author: "Katsushi Furuta (DAYBREAK) · ORCID 0009-0005-3129-8043"
 date: "VERSIONPLACEHOLDER · 30 December 2026 · DOIPLACEHOLDER"
 ---
@@ -11,7 +11,7 @@ From a point inside an ellipsoid, look around at the surface, and measure the an
 
 For an ellipsoid in d dimensions whose d semi-axes all have different lengths, there are at most 2d − 1 stationary points. One is the centre; the others come in pairs on the axes. An axis carries at most one pair, and the longest axis carries no stationary point besides the centre. Off the axes there is none. Every odd number from 1 to 2d − 1 does occur. When the axes are numbered from the shortest, the axes with pairs always form an unbroken run, and every run that leaves out the longest axis can be realised. Each point of the pair on the i-th shortest axis is a saddle of index i, meaning that its Hessian matrix has exactly i negative eigenvalues. In a group of semi-axes of equal length, if there is a stationary point besides the centre, then a whole sphere, within the space spanned by the axes of the group, is stationary.
 
-For there to be 2d − 1 points, the longest axis must be longer than a certain multiple of the second longest and shorter than a certain multiple of the shortest. In high dimensions both multiples grow like $d^{3/2}$. The shapes with 2d − 1 points form a single connected region: any one of them can be deformed little by little into any other while the number is kept.
+For there to be 2d − 1 points, the longest axis must be longer than a certain multiple of the second longest and shorter than a certain multiple of the shortest. In high dimensions both multiples grow like $d^{3/2}$. If the set of all shapes is seen as a map, the shapes with 2d − 1 points form a single island: any one of them can be deformed little by little into any other while the number is kept. In three and more dimensions this is so only for the largest number.
 
 All theorems are proved by hand; only the figures and the values called approximate come from floating-point computation. The average is the mean logarithm of a distance minus a relative entropy, up to a constant, and the key to the proof is a single integral formula, valid in every dimension, for the gradient of the distance term. The places, the numbers and the types are read off from that formula, one after another.
 
@@ -43,9 +43,11 @@ The answer, too, can be drawn completely, by marking points on d lines. With eac
 
 The earlier paper studied the distance term in three dimensions in polar coordinates around the point. It needed one formula for the question of direction and another for the axes. If this is carried over to four and more dimensions as it stands, a pointwise comparison no longer suffices on the axes. The present paper takes another road. The logarithm of the distance is first cast as a shadow on a single line, and the shadows are then gathered up again. In this way the gradient of the distance term becomes a single integral, of the same form in every dimension (Theorem 1). Directions, numbers and types can all be read off from this formula.
 
+**One island.** If shapes are described by the ratios of their semi-axes, the set of all shapes becomes a map on which each point stands for one ellipsoid. Colour the shapes that have the largest number of stationary points. Does the colour appear on several separate islands? If it did, one could not pass from one island to another without changing the number on the way. The answer is that in every dimension there is one island (Theorem 6). With each new dimension the number of stationary points grows by two, but the shapes with the largest number always hang together. For smaller numbers, in three and more dimensions, the shapes always fall into two or more separate parts (Proposition 2, Figure 4).
+
 **Plan.** Section 2 defines the quantity and splits it in two. Section 3 brings the distance term into a single formula. Section 4 confines the stationary points to the axes and counts them. Section 5 shows that all the numbers do occur. Section 6 treats semi-axes of equal length. Section 7 studies which shapes have 2d − 1 points, and how these shapes hang together. Section 8 discusses earlier work, and Section 9 the scope and the open problems.
 
-What is proved are the theorems, the proposition and the lemmas. The figures, and the values called approximate, come from floating-point computation.
+What is proved are the theorems, propositions and lemmas. The figures, and the values called approximate, come from floating-point computation.
 
 ## 2 The quantity, and how it splits in two
 
