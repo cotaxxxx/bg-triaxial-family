@@ -1,75 +1,47 @@
-# Volume-preserving triaxial ellipsoid family
+# bg-triaxial-family — stationary points inside ellipsoids
 
-三軸楕円体の停留点構造に関する**専用研究リポジトリ**です。既存の回転楕円体研究 `cotaxxxx/bg-spheroid-family` と分けて管理します。
+Working repository of the **DAYBREAK project** (Katsushi Furuta, [ORCID 0009-0005-3129-8043](https://orcid.org/0009-0005-3129-8043)) for the papers on triaxial ellipsoids and on ellipsoids in every dimension. It holds the drafts, proofs, checks, rulings and computations behind them, including failures and corrections. If this page and a published record disagree, the published record is correct.
 
-> **研究状態（2026-11-21時点のJudge報告による）:** 層IVおよび一部の細い帯はA1で採用済み。主矩形の内陸全域の分類は**未了**です。A1は全領域・全証拠の完全独立検証を意味しません。
+三軸楕円体と、すべての次元の楕円体についての論文の、作業の置き場所です。原稿、証明、確認、裁定、計算を、失敗と訂正も含めて残しています。このページと公開した記録が食い違うときは、公開した記録が正しいものとします。
 
-## 目的と対象
+**The question / 問い。** Look around at the surface from a point inside an ellipsoid and average how obliquely the lines of sight meet it. Where are the stationary points of this average, and how do they change with the shape? / 楕円体の中の点から表面を見回し、視線の斜めの度合いを平均する。その平均の停留点はどこにあり、形とともにどう変わるか。
 
-体積を保存する三軸楕円体を、参照球からの写像
+## Published papers / 公開した論文
 
-$$
-L=\operatorname{diag}(1,s,st),\qquad (s,t)\in R=[1,16/5]\times[1,6]
-$$
-で表します（相似な体積保存正規化の対応は各成果物で明記します）。
+None of these has been peer reviewed. / どれも査読を受けていません。
 
-**目的:** 閉球内の停留点について、内部停留点と境界での**全勾配の内側トレースの零**を区別して、個数・位置・指数を分類すること。
+| Paper / 論文 | Scope and kind of proof / 範囲と証明の種類 | Date | DOI |
+|---|---|---|---|
+| **II. A Map of the Angle Energy on Triaxial Ellipsoids**<br>三軸楕円体の形の地図 | θ²; a stated rectangle of shapes; computer-assisted / θ²、決めた長方形の範囲の形、計算を使う証明 | 2026-11-27 | [10.5281/zenodo.24581453](https://doi.org/10.5281/zenodo.24581453) |
+| **III. One, Three, Five, and Nothing Outside**<br>1個、3個、5個、そして外にはなにもない | θ²; the same rectangle; computer-assisted / θ²、同じ範囲、計算を使う証明 | 2026-12-28 | [10.5281/zenodo.25695235](https://doi.org/10.5281/zenodo.25695235) |
+| **IV. What Stays and What Leaves**<br>とどまるもの、出ていくもの | θ²; the same rectangle; computer-assisted; depends on III / θ²、同じ範囲、計算を使う証明、論文 III に依存 | 2026-12-29 | [10.5281/zenodo.25728481](https://doi.org/10.5281/zenodo.25728481) |
+| **The Sphere and Just One More**<br>球と、もう一つだけ | Spheroids with a tilted density; count by hand, position computer-assisted / 密度を片寄せた回転楕円体、個数は手の証明、位置は計算を使う証明 | 2026-12-29 | [10.5281/zenodo.25729859](https://doi.org/10.5281/zenodo.25729859) |
+| **The Ruler That Untangles**<br>ほどける物差し | −log cos θ; all ellipses and all ellipsoids in three dimensions; by hand / −log cos θ、平面と三次元のすべての形、手の証明 | 2026-12-29 | [10.5281/zenodo.25734612](https://doi.org/10.5281/zenodo.25734612) |
+| **Two More Points Each Time, Still One Island**<br>二つずつ増えても、島は一つ | −log cos θ; every dimension d ≥ 2; by hand / −log cos θ、二次元以上のすべての次元、手の証明 | 2026-12-30 | [10.5281/zenodo.25767533](https://doi.org/10.5281/zenodo.25767533) |
+| **The Way Back to the Ball**<br>球への帰り道 | −log cos θ; the shape itself moves, main theorem for d ≥ 3; by hand / −log cos θ、形のほうが動く、主定理は三次元以上、手の証明 | 2026-12-30 | [10.5281/zenodo.25768527](https://doi.org/10.5281/zenodo.25768527) |
 
-回転楕円体族は2026-11-20にJudgeが完了と裁定していますが、その証拠・正式台帳は元リポジトリを参照し、ここへ無断移植しません。
+Paper I, on spheroids, belongs to [bg-spheroid-family](https://github.com/cotaxxxx/bg-spheroid-family). All records of the project are listed in the [research catalog](https://github.com/cotaxxxx/DAYBREAK-project-research-catalog). / 論文 I（回転楕円体）は bg-spheroid-family に、全体の一覧は研究目録にあります。
 
-## 四つの層
+## Where to find things / どこに何があるか
 
-| 層 | 主張 | 状態 |
-| --- | --- | --- |
-| I | `W₃ = E₃/q₃ > 0`：赤道面以外に零がない。赤道近傍は `H₃₃` を扱う | 未了／V60で計算費用を較正中 |
-| II | `C₁₂ > 0`：赤道円板で軸の零を分離 | 未了／V60で計算費用を較正中 |
-| III | 軸上の根がそれぞれ一対であること | 全域では未着手 |
-| IV | `h₁,h₂,b₁,b₂` の零曲線と交点構造 | V57：A1採用済み |
+The current records are **not on this branch**. / いまの記録は、この `main` ブランチには**ありません**。
 
-**層IV（V57）:** 四本の零曲線は単純なグラフで、三軸内部の交点は `Z₁ ∩ B₂` の一つ（数値位置は `s≈1.567, t≈2.297`）との報告。数値位置とA1の到達範囲は元の証拠で照合してください。
+| Place | Content |
+|---|---|
+| [`evidence/triaxial-chat` → `evidence/chat/`](https://github.com/cotaxxxx/bg-triaxial-family/tree/evidence/triaxial-chat/evidence/chat) | audits, rulings, requests, drafts and publication records, by date / 監査、裁定、依頼書、原稿、公開の記録（日付ごと） |
+| branches `astra/…`, `codex/…`, `evidence/astra-…` | design role: proofs, designs, checks / 設計の担当 |
+| branches `claude/…`, `claude-code/…` | checking role and other readings / 確認の担当と、ほかの読み |
+| branches `evidence/dig/…` | results of the main computations / 本計算の結果 |
+| `main` | this page, and the material imported in November 2026 ([index](EVIDENCE_INDEX.md)) / このページと、2026年11月に取り込んだ資料 |
 
-**条件付き構造定理（V56）:** 層I〜IIIが対象全域で成立すれば、層IVの曲線を使って停留点分類を決められる、という条件付きの枠組みです。前提の成立をこのREADMEで宣言するものではありません。
+The commits cited in each paper identify the exact files. Each paper's record on Zenodo also carries an archive with its papers and records. Most working documents are in Japanese. / 論文に書いた commit の番号で、元のファイルをたどれます。Zenodo の各記録にも、資料をまとめた ZIP があります。
 
-## 現在A1採用済みの部分範囲
+## How the work is done / 進め方
 
-- 明示帯：`1 < s ≤ 1 + 2⁻³⁹, 2 ≤ t ≤ 5`。内部の停留点個数は、tに従って `1→3→5→3→1`。短軸の対は指数1、中間軸の対は指数2。
-- 球の近傍：`log(st) ≤ 10⁻⁵`。中心のみが非退化極小。
-- 回転辺近傍：同様の個数規則が成立する近傍の存在が報告されているが、**幅の数値は未確定**。
-- 付録Cの除外：中心近傍で `W₃>0.51`、赤道近傍で `C₁₂>0.016`、長軸の円筒に零がない。
+One author and several AI systems with separate roles (design, checking, audit, literature). The author poses the questions, decides what to adopt, and is responsible for the content. AI systems are not authors. Each paper states who did what. / 一人の著者と、役割を分けた複数の AI で進めています。問いと採否と責任は著者にあり、AI は著者ではありません。分担は、それぞれの論文に書いてあります。
 
-これらは狭い範囲の結果です。**主矩形Rの全域分類済みという主張ではありません。**
+## Earlier state / 以前の状態
 
-## 現在の計算計画
+The front page of 21 November 2026, written before the papers above, is kept as [README_2026-11-21.md](README_2026-11-21.md). Statements there such as "OPEN" describe that date. / 上の論文より前の、2026-11-21 の表紙を残してあります。そこにある「未了」は、その日の状態です。
 
-- **V58:** 二次の包囲によって較正時の必要箱数がおよそ1/100になったとの報告。
-- **V59-B / Reader 0.4:** 全域予算の下限8.6 CPU年。ただし予算を増やすと下限も増加し、核の過大評価が問題。
-- **V60 / Reader 0.5:** 同じ96組を全件較正し、V59/V59-Bと被覆数・評価回数・秒数を比較して予算を更新する作業（結果は未採用）。
-
-**未解決の難所:** 赤道縁の63セルと、層IIの軸に沿う帯には別の計算核が必要です。
-
-## 証拠と採否の約束
-
-1. **探索・較正**、**区間包囲の数値結果**、**A1で採用された研究成果**、**全域の証明**を混同しません。
-2. SHA-256一致はファイルの同一性を示しますが、数学的正しさを保証しません。
-3. 再現手順、プログラム版、入力、出力、丸め、被覆、独立検査の到達範囲を、可能な限り記録します。
-4. Judgeの正式裁定がないものを `CERTIFIED` / `CLOSED` / `PASS` として研究上の結論にしません。
-5. 現段階の主矩形の内陸分類は **OPEN** です。
-
-## 次の工程
-
-V60の96組を確認後、(a) 層I・IIの本計算設計、(b) 層IIIの一次元解析、(c) 縁63セルと軸帯の専用核、を判断します。
-
-## 関連先
-
-- 回転楕円体族の別リポジトリ：<https://github.com/cotaxxxx/bg-spheroid-family>
-- 本リポジトリは三軸の研究資料・実装・監査の整理用です。2026-11-21にV57〜V59-Bの原本とV60入力一式を追加しました。数学的な独立検証・全域の分類は未完了です。
-
-## 登録済みの資料（2026-11-21）
-
-- [証拠・原本の出典と登録範囲（EVIDENCE_INDEX）](EVIDENCE_INDEX.md)
-- [原本コピー・監査記録](evidence/source-snapshots/)：三軸初期地図、V56独立地図、主矩形の報告・プログラム等
-- [V60入力・Reader 0.5のソース](calibration/V60/input/)：元の実行束、マニフェスト、実行手順
-- [コピーした228ファイルのSHA-256](evidence/SHA256_COPIES.txt)
-- [V57・V58・GeoEnclosure基準・V59・V59-B・V60のchat原本](evidence/chat-originals/)（110原本＋出典記録1ファイル）
-
-**注意:** V57〜V59-Bの原本は元コミットとの同一性を確認して登録済みです。V60の本走結果と検収記録はまだ未登録です。証拠の同一性と数学的採否は区別し、主矩形の全域分類は引き続き未了です。
+*Last updated / 最終更新：2026-12-30*
