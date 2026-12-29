@@ -4,3 +4,5 @@
 
 著者は「このままで　承認」と書いた。対象は `Paper_log_draft_JA_v0_7.md`（commit 1d6ab9928f72dac0feea17d404cbdd54325c0c40、sha256 b690a7b4852a9dfdcfbaadcf4d1290d427cbc7d923e34981fa1a84cda333b6b1）。
 肩書は「実験技師」、英語は Experimental Engineer、置く場所は謝辞の署名だけ。次は英語版。
+
+英語の題名（2026-12-29、カードで裁定）：The Ruler That Untangles: Measure the Angle by a Logarithm, and the Stationary Points of an Ellipsoid Can Be Counted by Hand
