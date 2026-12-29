@@ -7,7 +7,7 @@ date: "Draft for checking · 30 December 2026 · doi:10.5281/zenodo.25768527 (re
 
 ## What this paper shows
 
-A long, thin ellipsoid returns little by little to a ball, without changing its volume. On the way, how do the stationary points inside it move?
+\enlargethispage{3\baselineskip}A long, thin ellipsoid returns little by little to a ball, without changing its volume. On the way, how do the stationary points inside it move?
 
 ![](wb_en_fig0_story.pdf){width=72%}
 
