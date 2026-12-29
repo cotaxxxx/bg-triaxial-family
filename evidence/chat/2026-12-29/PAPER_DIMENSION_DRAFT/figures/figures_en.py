@@ -88,7 +88,7 @@ if __name__ == "__main__":
         elif w: a.text(X, Z, w, ha="center", va="center", fontsize=9.5)
     a.annotate("1 point", (.075, .105), (.26, .075), fontsize=9.5, va="center", arrowprops=dict(arrowstyle="-", color="k", lw=.8))
     a.set_xlim(0, 1); a.set_ylim(0, 1); a.set_aspect("equal"); a.set_xlabel("shortest axis / longest axis"); a.set_ylabel("middle axis / longest axis")
-    a.plot(.21565, .34869, "o", color="k", ms=4); a.set_title("ratios of the axes")
+    a.annotate("corner", (.21565, .34869), (.12, .5), fontsize=9.5, va="center", ha="center", arrowprops=dict(arrowstyle="-", color="k", lw=.8)); b.text(.9, 2.16, "corner", ha="right", va="center", fontsize=9.5); a.plot(.21565, .34869, "o", color="k", ms=4); a.set_title("ratios of the axes")
     for r, c in (((0, 0), (0, 1), (1, 1)), 1), (((1, 1), (1, 2), (2, 2)), 5), (((2, 2), (2, 3), (3, 3)), 1), (((0, 1), (0, 2), (1, 2), (1, 1)), 3), (((1, 2), (1, 3), (2, 3), (2, 2)), 3), (((0, 2), (0, 3), (1, 3), (1, 2)), 1):
         b.add_patch(plt.Polygon(r, fc={1: "#f3f4f6", 3: "#dbe6f3", 5: "#f6b98a"}[c], ec="white", lw=1.4)); m = np.mean(r, 0)
         b.text(m[0] - .02 if len(r) == 3 else m[0], m[1], "%d" % c + (" point" if c == 1 else " points"), ha="center", va="center", fontsize=9.5 if len(r) == 4 else 8.5)

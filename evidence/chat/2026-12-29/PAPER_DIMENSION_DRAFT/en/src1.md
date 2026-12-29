@@ -45,9 +45,9 @@ The earlier paper studied the distance term in three dimensions in polar coordin
 
 **One island.** If shapes are described by the ratios of their semi-axes, the set of all shapes becomes a map on which each point stands for one ellipsoid up to scaling. We consider shapes whose semi-axes all have different lengths. Colour the shapes that have the largest number of stationary points. Does the colour appear on several separate islands? If it did, one could not pass from one island to another without changing the number on the way. The answer is that in every dimension there is one island (Theorem 6). With each new dimension the largest number of stationary points grows by two, but the shapes with the largest number always form one connected set. For smaller numbers, in three and more dimensions, the shapes always fall into two or more separate islands, and their number is known exactly: the shapes with 2m + 1 points form d − m islands (Theorem 7, Figure 4).
 
-**Plan.** Section 2 defines the quantity and splits it in two. Section 3 brings the distance term into a single formula. Section 4 confines the stationary points to the axes and counts them. Section 5 shows that all the numbers do occur. Section 6 treats semi-axes of equal length. Section 7 studies which shapes have 2d − 1 points, and shows that they form a connected set. Section 8 discusses earlier work, and Section 9 the scope and the open problems.
+**Plan.** Section 2 defines the quantity and splits it in two. Section 3 brings the distance term into a single formula. Section 4 confines the stationary points to the axes and counts them. Section 5 shows that all the numbers do occur. Section 6 treats semi-axes of equal length. Section 7 studies which shapes have 2d − 1 points, shows that they form a connected set, and determines the number of islands for the other numbers of points. Section 8 discusses earlier work, and Section 9 the scope and the open problems.
 
-What is proved are the theorems, propositions and lemmas. The figures, and the values called approximate, come from floating-point computation.
+What is proved are the theorems, the proposition and the lemmas. The figures, and the values called approximate, come from floating-point computation.
 
 ## 2 The quantity, and how it splits in two
 
