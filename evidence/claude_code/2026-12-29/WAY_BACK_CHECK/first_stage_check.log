@@ -1,0 +1,101 @@
+== 種 0
+d=3 C_2=0 (40 形) sign 1.87 id -2.22e-16 low 1.88 inf[C] 2.8000
+d=3 S_2=0 (40 形) sign 1.22 id -3.33e-16 low 0.721 inf[A0] -0.6806 inf[S] 1.2371
+d=4 C_2=0 (40 形) sign 2.6 id -1.11e-16 low 2.75 inf[C] 3.3802
+d=4 C_3=0 (40 形) sign 2.32 id -1.67e-16 low 2.5 inf[C] 4.9412
+d=4 S_2=0 (40 形) sign 1.89 id -2.78e-16 low 1.98 inf[A0] -0.4760 inf[S] 1.2892
+d=4 S_3=0 (40 形) sign 2.32 id -2.22e-16 low 2.23 inf[A0] -0.5359 inf[S] 2.3601
+d=5 C_2=0 (40 形) sign 3.46 id -1.11e-16 low 3.66 inf[C] 4.2115
+d=5 C_3=0 (40 形) sign 3.22 id -1.11e-16 low 3.37 inf[C] 5.0167
+d=5 C_4=0 (40 形) sign 2.55 id -1.11e-16 low 2.75 inf[C] 7.0769
+d=5 S_2=0 (40 形) sign 3.1 id -1.11e-16 low 3.41 inf[A0] -0.3610 inf[S] 1.3612
+d=5 S_3=0 (40 形) sign 3.22 id -1.11e-16 low 3.56 inf[A0] -0.3918 inf[S] 1.9029
+d=5 S_4=0 (40 形) sign 3.64 id -1.67e-16 low 3.82 inf[A0] -0.4526 inf[S] 3.4340
+d=6 C_2=0 (40 形) sign 4.49 id -1.11e-16 low 4.64 inf[C] 5.1157
+d=6 C_3=0 (40 形) sign 4.07 id -1.11e-16 low 4.24 inf[C] 5.6734
+d=6 C_4=0 (40 形) sign 3.62 id -1.11e-16 low 3.78 inf[C] 6.6328
+d=6 C_5=0 (40 形) sign 2.8 id -1.11e-16 low 2.96 inf[C] 9.1892
+d=6 S_2=0 (40 形) sign 4.02 id -1.11e-16 low 4.28 inf[A0] -0.2895 inf[S] 1.4406
+d=6 S_3=0 (40 形) sign 4.02 id -1.11e-16 low 4.28 inf[A0] -0.3081 inf[S] 1.8004
+d=6 S_4=0 (40 形) sign 4.72 id -1.11e-16 low 5 inf[A0] -0.3385 inf[S] 2.4878
+d=6 S_5=0 (40 形) sign 4.78 id -1.11e-16 low 5.15 inf[A0] -0.3976 inf[S] 4.4832
+d=8 C_2=0 (40 形) sign 7.33 id -5.55e-17 low 6.82 inf[C] 7.0082
+d=8 C_3=0 (40 形) sign 6.19 id -5.55e-17 low 6.1 inf[C] 7.3641
+d=8 C_4=0 (40 形) sign 5.61 id -5.55e-17 low 5.74 inf[C] 7.8352
+d=8 C_5=0 (40 形) sign 5.27 id -5.55e-17 low 5.39 inf[C] 8.5354
+d=8 C_6=0 (40 形) sign 3.8 id -8.33e-17 low 3.93 inf[C] 9.8061
+d=8 C_7=0 (40 形) sign 3.25 id -8.33e-17 low 3.37 inf[C] 13.3538
+d=8 S_2=0 (40 形) sign 7.59 id -1.11e-16 low 7.73 inf[A0] -0.2065 inf[S] 1.5567
+d=8 S_3=0 (40 形) sign 6.83 id -1.11e-16 low 6.99 inf[A0] -0.2154 inf[S] 1.7710
+d=8 S_4=0 (40 形) sign 7.4 id -8.33e-17 low 7.58 inf[A0] -0.2275 inf[S] 2.0834
+d=8 S_5=0 (40 形) sign 7.76 id -1.11e-16 low 7.94 inf[A0] -0.2451 inf[S] 2.5917
+d=8 S_6=0 (40 形) sign 7.52 id -8.33e-17 low 7.77 inf[A0] -0.2736 inf[S] 3.5895
+d=8 S_7=0 (40 形) sign 7.06 id -1.11e-16 low 7.36 inf[A0] -0.3281 inf[S] 6.5445
+d=3 C_2=0 の曲線 A' の最小 0.23045 A'/K_ii の最小 1.86667 (x=37.3) z の範囲 1.7537..2.0794
+d=3 S_2=0 の曲線 A' の最小 0.19248 A'/K_ii の最小 1.22207 (x=37.3) z の範囲 0.8814..1.2261
+== 種 1
+d=3 C_2=0 (40 形) sign 1.87 id -1.67e-16 low 1.88 inf[C] 2.8000
+d=3 S_2=0 (40 形) sign 1.22 id -2.22e-16 low 0.719 inf[A0] -0.6806 inf[S] 1.0712
+d=4 C_2=0 (40 形) sign 2.66 id -1.67e-16 low 2.73 inf[C] 3.3802
+d=4 C_3=0 (40 形) sign 2.32 id -1.67e-16 low 2.52 inf[C] 4.9412
+d=4 S_2=0 (40 形) sign 2.02 id -1.67e-16 low 2.02 inf[A0] -0.4760 inf[S] 1.2892
+d=4 S_3=0 (40 形) sign 2.29 id -2.22e-16 low 2.21 inf[A0] -0.5359 inf[S] 2.3601
+d=5 C_2=0 (40 形) sign 3.58 id -1.11e-16 low 3.72 inf[C] 4.2115
+d=5 C_3=0 (40 形) sign 3.19 id -1.67e-16 low 3.29 inf[C] 5.0167
+d=5 C_4=0 (40 形) sign 2.59 id -1.11e-16 low 2.79 inf[C] 7.0769
+d=5 S_2=0 (40 形) sign 2.88 id -1.11e-16 low 3.21 inf[A0] -0.3610 inf[S] 1.3612
+d=5 S_3=0 (40 形) sign 3.14 id -1.67e-16 low 3.47 inf[A0] -0.3918 inf[S] 1.9029
+d=5 S_4=0 (40 形) sign 3.63 id -1.67e-16 low 3.82 inf[A0] -0.4526 inf[S] 3.4340
+d=6 C_2=0 (40 形) sign 4.78 id -1.11e-16 low 4.95 inf[C] 5.1157
+d=6 C_3=0 (40 形) sign 4.09 id -1.11e-16 low 4.21 inf[C] 5.6734
+d=6 C_4=0 (40 形) sign 3.56 id -1.11e-16 low 3.73 inf[C] 6.6328
+d=6 C_5=0 (40 形) sign 2.79 id -1.11e-16 low 2.96 inf[C] 9.1892
+d=6 S_2=0 (40 形) sign 4.03 id -1.11e-16 low 4.28 inf[A0] -0.2895 inf[S] 1.4406
+d=6 S_3=0 (40 形) sign 4.11 id -1.11e-16 low 4.36 inf[A0] -0.3081 inf[S] 1.8004
+d=6 S_4=0 (40 形) sign 4.74 id -1.39e-16 low 5.02 inf[A0] -0.3385 inf[S] 2.4878
+d=6 S_5=0 (40 形) sign 4.76 id -1.11e-16 low 5.13 inf[A0] -0.3976 inf[S] 4.4832
+d=8 C_2=0 (40 形) sign 7.13 id -8.33e-17 low 6.71 inf[C] 7.0082
+d=8 C_3=0 (40 形) sign 5.93 id -5.55e-17 low 6.05 inf[C] 7.3641
+d=8 C_4=0 (40 形) sign 5.9 id -8.33e-17 low 5.76 inf[C] 7.8352
+d=8 C_5=0 (40 形) sign 5.16 id -8.33e-17 low 5.28 inf[C] 8.5354
+d=8 C_6=0 (40 形) sign 3.93 id -5.55e-17 low 4.05 inf[C] 9.8061
+d=8 C_7=0 (40 形) sign 3.01 id -8.33e-17 low 3.14 inf[C] 13.3538
+d=8 S_2=0 (40 形) sign 6.73 id -1.11e-16 low 6.89 inf[A0] -0.2065 inf[S] 1.5567
+d=8 S_3=0 (40 形) sign 7.26 id -8.33e-17 low 7.43 inf[A0] -0.2154 inf[S] 1.7710
+d=8 S_4=0 (40 形) sign 7.56 id -1.11e-16 low 7.74 inf[A0] -0.2275 inf[S] 2.0834
+d=8 S_5=0 (40 形) sign 7.69 id -1.11e-16 low 7.88 inf[A0] -0.2451 inf[S] 2.5917
+d=8 S_6=0 (40 形) sign 7.57 id -1.11e-16 low 7.82 inf[A0] -0.2736 inf[S] 3.5895
+d=8 S_7=0 (40 形) sign 7 id -1.11e-16 low 7.31 inf[A0] -0.3281 inf[S] 6.5445
+== 種 2
+d=3 C_2=0 (40 形) sign 1.87 id -1.67e-16 low 1.88 inf[C] 2.8000
+d=3 S_2=0 (40 形) sign 1.22 id -2.22e-16 low 0.762 inf[A0] -0.6806 inf[S] 1.0712
+d=4 C_2=0 (40 形) sign 2.66 id -1.67e-16 low 2.76 inf[C] 3.3802
+d=4 C_3=0 (40 形) sign 2.32 id -1.11e-16 low 2.51 inf[C] 4.9412
+d=4 S_2=0 (40 形) sign 2.1 id -1.11e-16 low 2.05 inf[A0] -0.4760 inf[S] 1.2701
+d=4 S_3=0 (40 形) sign 2.29 id -2.22e-16 low 2.23 inf[A0] -0.5359 inf[S] 2.3601
+d=5 C_2=0 (40 形) sign 3.67 id -1.11e-16 low 3.75 inf[C] 4.2115
+d=5 C_3=0 (40 形) sign 3.12 id -1.67e-16 low 3.31 inf[C] 5.0167
+d=5 C_4=0 (40 形) sign 2.74 id -1.67e-16 low 2.87 inf[C] 7.0769
+d=5 S_2=0 (40 形) sign 3.07 id -2.22e-16 low 3.39 inf[A0] -0.3610 inf[S] 1.4237
+d=5 S_3=0 (40 形) sign 3.21 id -1.11e-16 low 3.55 inf[A0] -0.3918 inf[S] 1.9029
+d=5 S_4=0 (40 形) sign 3.64 id -1.11e-16 low 3.84 inf[A0] -0.4526 inf[S] 3.4340
+d=6 C_2=0 (40 形) sign 4.61 id -1.11e-16 low 4.67 inf[C] 5.1157
+d=6 C_3=0 (40 形) sign 4 id -1.11e-16 low 4.17 inf[C] 5.6734
+d=6 C_4=0 (40 形) sign 3.66 id -1.67e-16 low 3.72 inf[C] 6.6328
+d=6 C_5=0 (40 形) sign 2.69 id -1.11e-16 low 2.85 inf[C] 9.1892
+d=6 S_2=0 (40 形) sign 4.06 id -1.11e-16 low 4.32 inf[A0] -0.2895 inf[S] 1.4406
+d=6 S_3=0 (40 形) sign 4.46 id -1.11e-16 low 4.7 inf[A0] -0.3081 inf[S] 1.8004
+d=6 S_4=0 (40 形) sign 4.7 id -1.11e-16 low 4.98 inf[A0] -0.3385 inf[S] 2.4878
+d=6 S_5=0 (40 形) sign 4.76 id -1.11e-16 low 5.15 inf[A0] -0.3976 inf[S] 4.4832
+d=8 C_2=0 (40 形) sign 7.34 id -8.33e-17 low 7.46 inf[C] 7.0082
+d=8 C_3=0 (40 形) sign 6.29 id -5.55e-17 low 6.2 inf[C] 7.3641
+d=8 C_4=0 (40 形) sign 5.49 id -5.55e-17 low 5.52 inf[C] 7.8352
+d=8 C_5=0 (40 形) sign 4.79 id -8.33e-17 low 4.88 inf[C] 8.5354
+d=8 C_6=0 (40 形) sign 4.43 id -8.33e-17 low 4.55 inf[C] 9.8061
+d=8 C_7=0 (40 形) sign 2.89 id -8.33e-17 low 3.02 inf[C] 13.3538
+d=8 S_2=0 (40 形) sign 7.48 id -1.39e-16 low 7.66 inf[A0] -0.2065 inf[S] 1.5567
+d=8 S_3=0 (40 形) sign 7 id -8.33e-17 low 7.18 inf[A0] -0.2154 inf[S] 1.7710
+d=8 S_4=0 (40 形) sign 7.19 id -1.11e-16 low 7.28 inf[A0] -0.2275 inf[S] 2.0834
+d=8 S_5=0 (40 形) sign 7.61 id -1.11e-16 low 7.79 inf[A0] -0.2451 inf[S] 2.5917
+d=8 S_6=0 (40 形) sign 7.4 id -1.11e-16 low 7.67 inf[A0] -0.2736 inf[S] 3.5895
+d=8 S_7=0 (40 形) sign 7.07 id -8.33e-17 low 7.37 inf[A0] -0.3281 inf[S] 6.5445
