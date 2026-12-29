@@ -74,6 +74,6 @@ def fig2():
             n.append(n[-1] + (2 if k == "b" else -2))
             if k == "e": s = next(q for q, e in enumerate(ev) if e[1:] == ("b", i)); x.plot([s + 1, m + 1], [i, i], color=(OR, GN, BL)[i], lw=5, solid_capstyle="butt")
         x.set_title("–".join(map(str, n)), fontsize=8.5); x.set_xlim(.4, 6.6); x.set_ylim(-.6, 2.6); x.set_xticks(range(1, 7)); x.tick_params(axis="y", length=0)
-    ax[0].set_yticks(range(3)); ax[0].set_yticklabels(["最短軸", "軸 2", "軸 3"]); ax[2].set_xlabel("出来事の順番"); print("fig2 words", seen, len(set(seen))); fig.tight_layout(w_pad=.8); fig.savefig("wb_fig2_orders.pdf"); plt.close(fig)
+    ax[0].set_yticks(range(3)); ax[0].set_yticklabels(["最短軸", "三番目に\n長い軸", "二番目に\n長い軸"]); ax[2].set_xlabel("出来事の順番"); print("fig2 words", seen, len(set(seen))); fig.tight_layout(w_pad=.8); fig.savefig("wb_fig2_orders.pdf"); plt.close(fig)
 
 if __name__ == "__main__": fig1(); fig2(); fig3()
