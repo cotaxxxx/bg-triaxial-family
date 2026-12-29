@@ -2,7 +2,7 @@
 title: "球への帰り道"
 subtitle: "一度消えた停留点の対は、もう戻らない"
 author: "古田 勝士（DAYBREAK）· ORCID 0009-0005-3129-8043"
-date: "日本語草稿 v0.1 · 2026年12月29日 · 未公開"
+date: "日本語草稿 v0.2 · 2026年12月29日 · 未公開"
 ---
 
 ## 要旨
@@ -486,7 +486,19 @@ AI は著者ではない。
 
 ## 謝辞
 
-［著者に聞いてから書く。］
+Jonathan Borwein と David Bailey は、実験数学の目的の一つを、こう書いた。「予想を生み出し、それを確かめ、あるいは、それと向き合うこと」（*to generate and confirm or confront conjectures*）[3]。二人は、計算機を使う実験の役割を、直観を育てることから、証明の道を示すこと、導いた結果を確かめることまで、一つずつ挙げた。証明を提案する AI と一緒に数学をする日が来る前に、その進め方は、もう書かれていた。本論文も、その順に進んだ。
+
+- 予想を生み出す。試し計算では、消えた対が戻る形は、一つも見つからなかった。帰り道の種類は、三次元で 2 通り、四次元で 5 通りに見えた。
+- 証明に値するかを確かめる。戻る形を、わざと探した。見つからなかったので、証明を求めた。
+- 向き合う。規則を替えると、対は戻った。だから、「球へ帰るなら戻らない」という広い予想は、正しくない。
+
+著者は、二人の挙げた役割に、一つを足したい。
+
+> 実験と証明の境界を明示的に管理し、実験結果を認証可能な証拠へ昇格させる。
+
+昇格とは、数値を、そのまま証明とみなすことではない。誤差まで囲った計算でやり直すか、手の証明に置き換えることである。本論文では、手の証明に置き換えた。図は実験のまま残し、そう書いた。
+
+二人の考え方に、深い敬意と感謝を記す。
 
 \begin{flushright}
 実験技師\\
@@ -499,3 +511,5 @@ Katsushi Furuta
 [1] K. Furuta, *Two More Points Each Time, Still One Island: Stationary Points of Ellipsoids in Every Dimension, and the Shapes with the Most of Them*, Version 1.0, Zenodo, 2026.［DOI は公開後に入れる］
 
 [2] K. Furuta, *The Ruler That Untangles: Measure the Angle by a Logarithm, and the Stationary Points of an Ellipsoid Can Be Counted by Hand*, Version 1.0, Zenodo, 2026. doi:10.5281/zenodo.25734612
+
+[3] J. Borwein, D. Bailey, *Mathematics by Experiment: Plausible Reasoning in the 21st Century*, A K Peters, Natick, MA, 2004.
