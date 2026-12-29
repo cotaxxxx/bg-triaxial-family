@@ -9,11 +9,11 @@ date: "VERSIONPLACEHOLDER · 30 December 2026 · DOIPLACEHOLDER"
 
 From a point inside an ellipsoid, look around at the surface, and measure the angle θ between the line of sight and the normal to the surface by the function −log cos θ. Average it, each direction being weighted by the volume of the thin cone that spreads from the point to the surface. An earlier paper determined all stationary points of this average for ellipses in the plane and ellipsoids in three dimensions. The present paper answers the same question in every dimension from two upwards.
 
-For an ellipsoid in d dimensions whose d semi-axes all have different lengths, there are at most 2d − 1 stationary points. One is the centre; the others come in pairs on the axes. An axis carries at most one pair, and the longest axis carries no stationary point besides the centre. Off the axes there is none. Every odd number from 1 to 2d − 1 does occur. When the axes are numbered from the shortest, the axes with pairs always form an unbroken run, and every run that leaves out the longest axis can be realised. The pair on the i-th shortest axis consists of saddles of index i, that is, passes with i independent downhill directions. In a group of semi-axes of equal length, if there is a stationary point besides the centre, then a whole sphere, within the space spanned by the axes of the group, is stationary.
+For an ellipsoid in d dimensions whose d semi-axes all have different lengths, there are at most 2d − 1 stationary points. One is the centre; the others come in pairs on the axes. An axis carries at most one pair, and the longest axis carries no stationary point besides the centre. Off the axes there is none. Every odd number from 1 to 2d − 1 does occur. When the axes are numbered from the shortest, the axes with pairs always form an unbroken run, and every run that leaves out the longest axis can be realised. Each point of the pair on the i-th shortest axis is a saddle of index i, meaning that its Hessian matrix has exactly i negative eigenvalues. In a group of semi-axes of equal length, if there is a stationary point besides the centre, then a whole sphere, within the space spanned by the axes of the group, is stationary.
 
 For there to be 2d − 1 points, the longest axis must be longer than a certain multiple of the second longest and shorter than a certain multiple of the shortest. In high dimensions both multiples grow like $d^{3/2}$.
 
-All theorems are proved by hand; only the figures and the values called approximate come from floating-point computation. The key to the proof is that in every dimension the gradient of the average can be written with a single integral. The places, the numbers and the types are read off from that formula, one after another.
+All theorems are proved by hand; only the figures and the values called approximate come from floating-point computation. The average is the mean logarithm of a distance minus a relative entropy, up to a constant, and the key to the proof is a single integral formula, valid in every dimension, for the gradient of the distance term. The places, the numbers and the types are read off from that formula, one after another.
 
 ## 1 Introduction
 
@@ -21,13 +21,13 @@ All theorems are proved by hand; only the figures and the values called approxim
 
 The earlier paper *The Ruler That Untangles* [1] showed that the question can be solved by hand when the angle θ is measured by −log cos θ. When all semi-axes have different lengths, there are at most 3 stationary points for an ellipse in the plane and at most 5 for an ellipsoid in three dimensions: in the plane the centre and a pair on the short axis, in three dimensions the centre, a pair on the shortest axis and a pair on the middle axis. How many are there in four dimensions? In five? The earlier paper left this as a problem.
 
-**The answer.** When all semi-axes have different lengths, one more dimension means two more stationary points at most (Figure 1).
+**The answer.** When all semi-axes have different lengths, the largest possible number of stationary points increases by exactly two with each additional dimension (Figure 1).
 
 | Dimension d | 2 | 3 | 4 | 5 | general d |
 |:--------------------------------------|:---:|:---:|:---:|:---:|:---:|
 | largest number of stationary points | 3 | 5 | 7 | 9 | 2d − 1 |
 
-**What dimension means here.** The dimension is the number of mutually perpendicular axes. The fourth axis is not time; it is a mere length, like the other three. Three-dimensional space has room for only three mutually perpendicular axes, so an ellipsoid in four dimensions cannot be seen. But it is handled in the same way. Stretch a ball along d mutually perpendicular directions, each by its own factor, and the result is an ellipsoid. Since it is only stretched, it has no dents and no bumps in any dimension. A point inside is a set of d numbers, and distances are measured by the theorem of Pythagoras with d terms. Just as a building is represented by drawings, the cuts along two axes at a time can be drawn on paper. Each of them is an ordinary ellipse (Figure 2).
+**What dimension means here.** The dimension is the number of mutually perpendicular axes. The fourth axis is not time; it is a mere length, like the other three. Three-dimensional space has room for only three mutually perpendicular axes, so an ellipsoid in four dimensions cannot be seen. But it is handled in the same way. Stretch a ball along d mutually perpendicular directions, each by its own factor, and the result is an ellipsoid. Since it is only stretched, it has no dents and no bumps in any dimension. A point inside is given by d numbers in order, and distances are measured by the theorem of Pythagoras with d terms. Just as a building is represented by drawings, the cuts along two axes at a time can be drawn on paper. Each of them is an ordinary ellipse (Figure 2).
 
 The answer, too, can be drawn completely, by marking points on d lines. With each new axis, the number of axes that can carry a pair grows by one. Only the longest axis, in every dimension, carries none. Figure 1 shows examples with the largest number; for other shapes some of the pairs, or all of them, are absent.
 
@@ -53,7 +53,7 @@ Let d ≥ 2. Let the semi-axes be $l_1,\dots,l_d>0$ and L = diag($l_1,\dots,l_d$
 
 @@1
 
-Here θ is the angle between the line of sight from p to Lξ and the outward normal there, and 0 ≤ θ < π/2. We write ⟨·⟩ for the uniform mean over the unit sphere. The function k is the density of the share of the volume of the ellipsoid that is taken by the thin cone in the direction ξ, and ⟨k⟩ = 1. The quantity studied is
+Here θ is the angle between the line of sight from p to Lξ and the outward normal there, and 0 ≤ θ < π/2. We write ⟨·⟩ for the uniform mean over the unit sphere. With respect to the uniform measure on the unit sphere, k(ξ) is the density of the share of the volume of the ellipsoid that is taken by the thin cone from p to the surface around the point Lξ, and ⟨k⟩ = 1. The quantity studied is
 
 @@2
 
@@ -115,7 +115,7 @@ For the disc of radius $\sqrt v$, the derivative divided by y is
 
 @@12
 
-With s = y², both can be written as
+At y = 0 the quotient is read as a limit. With s = y², both can be written as
 
 @@13
 

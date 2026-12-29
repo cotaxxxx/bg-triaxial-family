@@ -2,18 +2,18 @@
 title: "One More Dimension, Two More Points"
 subtitle: "The Angle Measured by a Logarithm, and the Stationary Points of Ellipsoids in Every Dimension"
 author: "Katsushi Furuta (DAYBREAK) · ORCID 0009-0005-3129-8043"
-date: "Draft for checking · 29 December 2026 · unpublished"
+date: "Draft for checking · 30 December 2026 · unpublished"
 ---
 
 ## Abstract
 
 From a point inside an ellipsoid, look around at the surface, and measure the angle θ between the line of sight and the normal to the surface by the function −log cos θ. Average it, each direction being weighted by the volume of the thin cone that spreads from the point to the surface. An earlier paper determined all stationary points of this average for ellipses in the plane and ellipsoids in three dimensions. The present paper answers the same question in every dimension from two upwards.
 
-For an ellipsoid in d dimensions whose d semi-axes all have different lengths, there are at most 2d − 1 stationary points. One is the centre; the others come in pairs on the axes. An axis carries at most one pair, and the longest axis carries no stationary point besides the centre. Off the axes there is none. Every odd number from 1 to 2d − 1 does occur. When the axes are numbered from the shortest, the axes with pairs always form an unbroken run, and every run that leaves out the longest axis can be realised. The pair on the i-th shortest axis consists of saddles of index i, that is, passes with i independent downhill directions. In a group of semi-axes of equal length, if there is a stationary point besides the centre, then a whole sphere, within the space spanned by the axes of the group, is stationary.
+For an ellipsoid in d dimensions whose d semi-axes all have different lengths, there are at most 2d − 1 stationary points. One is the centre; the others come in pairs on the axes. An axis carries at most one pair, and the longest axis carries no stationary point besides the centre. Off the axes there is none. Every odd number from 1 to 2d − 1 does occur. When the axes are numbered from the shortest, the axes with pairs always form an unbroken run, and every run that leaves out the longest axis can be realised. Each point of the pair on the i-th shortest axis is a saddle of index i, meaning that its Hessian matrix has exactly i negative eigenvalues. In a group of semi-axes of equal length, if there is a stationary point besides the centre, then a whole sphere, within the space spanned by the axes of the group, is stationary.
 
 For there to be 2d − 1 points, the longest axis must be longer than a certain multiple of the second longest and shorter than a certain multiple of the shortest. In high dimensions both multiples grow like $d^{3/2}$.
 
-All theorems are proved by hand; only the figures and the values called approximate come from floating-point computation. The key to the proof is that in every dimension the gradient of the average can be written with a single integral. The places, the numbers and the types are read off from that formula, one after another.
+All theorems are proved by hand; only the figures and the values called approximate come from floating-point computation. The average is the mean logarithm of a distance minus a relative entropy, up to a constant, and the key to the proof is a single integral formula, valid in every dimension, for the gradient of the distance term. The places, the numbers and the types are read off from that formula, one after another.
 
 ## 1 Introduction
 
@@ -21,13 +21,13 @@ All theorems are proved by hand; only the figures and the values called approxim
 
 The earlier paper *The Ruler That Untangles* [1] showed that the question can be solved by hand when the angle θ is measured by −log cos θ. When all semi-axes have different lengths, there are at most 3 stationary points for an ellipse in the plane and at most 5 for an ellipsoid in three dimensions: in the plane the centre and a pair on the short axis, in three dimensions the centre, a pair on the shortest axis and a pair on the middle axis. How many are there in four dimensions? In five? The earlier paper left this as a problem.
 
-**The answer.** When all semi-axes have different lengths, one more dimension means two more stationary points at most (Figure 1).
+**The answer.** When all semi-axes have different lengths, the largest possible number of stationary points increases by exactly two with each additional dimension (Figure 1).
 
 | Dimension d | 2 | 3 | 4 | 5 | general d |
 |:--------------------------------------|:---:|:---:|:---:|:---:|:---:|
 | largest number of stationary points | 3 | 5 | 7 | 9 | 2d − 1 |
 
-**What dimension means here.** The dimension is the number of mutually perpendicular axes. The fourth axis is not time; it is a mere length, like the other three. Three-dimensional space has room for only three mutually perpendicular axes, so an ellipsoid in four dimensions cannot be seen. But it is handled in the same way. Stretch a ball along d mutually perpendicular directions, each by its own factor, and the result is an ellipsoid. Since it is only stretched, it has no dents and no bumps in any dimension. A point inside is a set of d numbers, and distances are measured by the theorem of Pythagoras with d terms. Just as a building is represented by drawings, the cuts along two axes at a time can be drawn on paper. Each of them is an ordinary ellipse (Figure 2).
+**What dimension means here.** The dimension is the number of mutually perpendicular axes. The fourth axis is not time; it is a mere length, like the other three. Three-dimensional space has room for only three mutually perpendicular axes, so an ellipsoid in four dimensions cannot be seen. But it is handled in the same way. Stretch a ball along d mutually perpendicular directions, each by its own factor, and the result is an ellipsoid. Since it is only stretched, it has no dents and no bumps in any dimension. A point inside is given by d numbers in order, and distances are measured by the theorem of Pythagoras with d terms. Just as a building is represented by drawings, the cuts along two axes at a time can be drawn on paper. Each of them is an ordinary ellipse (Figure 2).
 
 The answer, too, can be drawn completely, by marking points on d lines. With each new axis, the number of axes that can carry a pair grows by one. Only the longest axis, in every dimension, carries none. Figure 1 shows examples with the largest number; for other shapes some of the pairs, or all of them, are absent.
 
@@ -55,7 +55,7 @@ $$
 k=1-q\cdot\xi,\qquad \cos\theta=\frac{k}{|L(\xi-q)|\,|L^{-1}\xi|}
 $$
 
-Here θ is the angle between the line of sight from p to Lξ and the outward normal there, and 0 ≤ θ < π/2. We write ⟨·⟩ for the uniform mean over the unit sphere. The function k is the density of the share of the volume of the ellipsoid that is taken by the thin cone in the direction ξ, and ⟨k⟩ = 1. The quantity studied is
+Here θ is the angle between the line of sight from p to Lξ and the outward normal there, and 0 ≤ θ < π/2. We write ⟨·⟩ for the uniform mean over the unit sphere. With respect to the uniform measure on the unit sphere, k(ξ) is the density of the share of the volume of the ellipsoid that is taken by the thin cone from p to the surface around the point Lξ, and ⟨k⟩ = 1. The quantity studied is
 
 $$
 F(q)=\langle k\,(-\log\cos\theta)\rangle
@@ -145,7 +145,7 @@ $$
 \frac2v\ \ (y^2\le v),\qquad\frac2v\Bigl(1-\sqrt{1-\frac v{y^2}}\Bigr)\ \ (y^2>v)
 $$
 
-With s = y², both can be written as
+At y = 0 the quotient is read as a limit. With s = y², both can be written as
 
 $$
 \frac2v\int_0^1\mathbf 1\{s(1-t^2)<v\}\,dt
@@ -218,7 +218,7 @@ For d = 2 the exponent of $(1-x_\tau)$ is 0, and $c_i$ does not depend on the po
 
 From now on the axes are numbered from the shortest: $l_1\le l_2\le\cdots\le l_d$.
 
-**None off the axes.** In (3), only $l_i^2/(1+\tau l_i^2)$ depends on i, and for τ > 0 it increases strictly with $l_i$. The other factors are positive. So at every point with $|q|<1$
+**No stationary point has nonzero coordinates on axes of different lengths.** In (3), only $l_i^2/(1+\tau l_i^2)$ depends on i, and for τ > 0 it increases strictly with $l_i$. The other factors are positive. So at every point with $|q|<1$
 
 $$
 l_i<l_j\ \Longrightarrow\ c_i(q)<c_j(q).
@@ -281,7 +281,7 @@ Here a degenerate saddle is a stationary point whose Hessian matrix has the eige
 
 2: Let $i<j<m$, and let the i-th and m-th axes carry pairs. By part 2 of Lemma 2, $C_j>C_i>0$ and $S_j<S_m<0$. So the j-th axis carries a pair as well.
 
-3: Let $s_i$ be the place of the pair. Differentiate the gradient (4) on the axis. The second derivative along the axis is $2s_iG_i'(s_i)<0$ (for s < 1 we may differentiate inside (11) and (2), and $A_i'\le0<B'$). In a perpendicular direction j we have $q_j=0$, so
+3: Let $s_i$ be the unique zero of $G_i$ in (0, 1), so that the pair lies at $q=\pm\sqrt{s_i}\,e_i$. Differentiate the gradient (4) on the axis. The second derivative along the axis is $2s_iG_i'(s_i)<0$ (for s < 1 we may differentiate inside (11) and (2), and $A_i'\le0<B'$). In a perpendicular direction j we have $q_j=0$, so
 
 $$
 \partial_{jj}F=c_j(q)-B(s_i)=c_j(q)-c_i(q)
@@ -341,15 +341,15 @@ $$
 \{\,q\in W_j:\ |q|=\sqrt{s_{(j)}}\,\},\qquad G_{(j)}(s_{(j)})=0
 $$
 
-(j is the number of the group). The longest group has none. The dimension of the sphere is $\nu_j-1$ (a pair of points if $\nu_j=1$, a circle if $\nu_j=2$). At each point of the sphere the Hessian matrix vanishes only in the $\nu_j-1$ directions along the sphere; it has $1+\nu_1+\cdots+\nu_{j-1}$ negative and $\nu_{j+1}+\cdots+\nu_M$ positive eigenvalues.
+(j is the number of the group). The longest group has none. The dimension of the sphere is $\nu_j-1$ (a pair of points if $\nu_j=1$, a circle if $\nu_j=2$). At each point of the sphere the kernel of the Hessian matrix is exactly the tangent space of the sphere, of dimension $\nu_j-1$; the matrix has $1+\nu_1+\cdots+\nu_{j-1}$ negative and $\nu_{j+1}+\cdots+\nu_M$ positive eigenvalues.
 
-*Proof.* By (10) the nonzero coordinates of a stationary point belong to a single group. F does not change under rotations within $W_j$, so it suffices to look at one axis, where Lemma 2 applies. The types follow by the computation in part 3 of Theorem 2; in the directions along the sphere $c_j-c_i=0$. ∎
+*Proof.* By (10) the nonzero coordinates of a stationary point belong to a single group. F does not change under rotations within $W_j$, so it suffices to look at one axis, where Lemma 2 applies. For the types, rotate the point within $W_j$ to $\sqrt{s_{(j)}}\,e_i$, where $l_i=a_j$, and compute as in part 3 of Theorem 2. For every other axis $e_m$ in $W_j$ we have $c_m(q)-c_i(q)=0$, and these axes span the tangent space. The eigenvalue along the i-th axis is negative, and the signs for the other groups follow from (10). ∎
 
-The type of the centre is as in part 4 of Theorem 2, and for the same reason, by parts 2 and 3 of Lemma 2. If there is a group with value 0, the value of F goes down to fourth order in every direction of that group. (A group with $C_{(j)}<0$ counts $\nu_j$ times; at most one group has the value 0.)
+The type of the centre is as in part 4 of Theorem 2, and for the same reason, by parts 2 and 3 of Lemma 2. If there is a group with $C_{(j)}=0$, the value of F goes down to fourth order in every direction of that group. (A group with $C_{(j)}<0$ counts $\nu_j$ times; at most one group has $C_{(j)}=0$.)
 
 Whatever the multiplicities, the groups with stationary points other than the centre form an unbroken run when numbered from the shortest. Every run within 1, …, M − 1, which leaves out the longest group, does occur, and so does the empty case. The proof is that of part 2 of Theorem 2 and of Theorem 3, with the numbers of axes read as numbers of groups; the lengths within a group are kept equal, and the lengths are shifted group by group. For the shape (1, …, 1, T), for example, a whole sphere of dimension d − 2 is stationary when T lies in a certain range. For the ball there is only the centre, which is then a nondegenerate global minimum.
 
-Spheres of dimension two or more appear first in four dimensions. For spheroids in three dimensions it was the circle of the equator. In four dimensions, a set of stationary points in the form of the surface of a ball floats inside the ellipsoid.
+Spheres of dimension two or more appear first in four dimensions. For spheroids in three dimensions, the corresponding set was a circle in the equatorial plane, strictly inside the body. In four dimensions, a set of stationary points in the form of the surface of a ball floats inside the ellipsoid.
 
 ## 7 Where the thresholds lie
 
@@ -370,7 +370,7 @@ $$
 
 *Proof.* All axes except the longest carry pairs, so $S_{d-1}<0<C_1$. Lengthen $l_1,\dots,l_{d-2}$ to $l_{d-1}$: by part 4 of Lemma 2, $S_{d-1}$ does not increase, and it stays negative. This says that S < 0 for the shape with T = $l_d/l_{d-1}$, so T > $T_S$. In the same way, when $l_2,\dots,l_{d-1}$ are shortened to $l_1$, $C_1$ does not decrease, and it stays positive; so $l_d/l_1<T_C$. ∎
 
-In three and more dimensions the converse fails. Take the shape with T = $T_S$ and shorten $l_1,\dots,l_{d-2}$ very slightly, each by a different factor. Then $S_{d-1}$ increases strictly and becomes positive, the semi-axes are all different, and $l_d/l_1<T_C$ still holds. If T is then increased by a very small amount, $S_{d-1}$ stays positive. Both inequalities are satisfied, but axis d − 1 carries no pair.
+For d = 2 the condition is also sufficient. In three and more dimensions the converse fails. Take the shape with T = $T_S$ and shorten $l_1,\dots,l_{d-2}$ very slightly, each by a different factor. Then $S_{d-1}$ increases strictly and becomes positive, the semi-axes are all different, and $l_d/l_1<T_C$ still holds. If T is then increased by a very small amount, $S_{d-1}$ stays positive. Both inequalities are satisfied, but axis d − 1 carries no pair.
 
 Taken together, the two inequalities say that the ratio of the longest semi-axis to any other lies in the range $T_S<l_d/l_j<T_C$ (j < d), and that $l_{d-1}/l_1<T_C/T_S$. The d − 1 axes other than the longest must be of roughly similar length.
 
@@ -403,7 +403,7 @@ $$
 \frac T{\sqrt\kappa}\,I_\kappa(T)=\int_0^\kappa\frac{(1-v/\kappa)^{\kappa-1}}{\sqrt{v+(\kappa-v)/T^2}}\,dv
 $$
 
-For κ ≥ 2 the integrand is at most $e^{-v/2}/\sqrt v$, and since $\kappa/T^2\to0$ it tends to $e^{-v}/\sqrt v$ for each v. By dominated convergence the right-hand side tends to $\Gamma(\frac12)=\sqrt\pi$. So the left-hand sides of (13) tend to $\frac{\sqrt\pi}{2\alpha}$ and $\frac1\alpha\sqrt{\frac\pi2}$ respectively. Take α slightly below and slightly above the value for which the limit is 1: for d large enough the left-hand side is then above 1 and below 1. Since it decreases strictly in T, the root lies in between. ∎
+Extend the integrand by 0 for v > κ. For κ ≥ 2 it is at most $e^{-v/2}/\sqrt v$, which is integrable on (0, ∞), and since $\kappa/T^2\to0$ it tends to $e^{-v}/\sqrt v$ for each v > 0. By dominated convergence the right-hand side tends to $\Gamma(\frac12)=\sqrt\pi$. So the left-hand sides of (13) tend to $\frac{\sqrt\pi}{2\alpha}$ and $\frac1\alpha\sqrt{\frac\pi2}$ respectively. Take α slightly below and slightly above the value for which the limit is 1: for d large enough the left-hand side is then above 1 and below 1. Since it decreases strictly in T, the root lies in between. ∎
 
 Together with Proposition 1, this shows what a shape with 2d − 1 points looks like in high dimensions. The longest axis is longer than every other axis by a factor of the order of $d^{3/2}$. Moreover, among the remaining d − 1 axes the ratio of the longest to the shortest is less than $T_C/T_S$, and this bound tends to $\sqrt2$. It is a bundle of axes of similar length, from which a single one sticks out.
 
@@ -427,7 +427,7 @@ To the author's knowledge, what this paper adds is the determination, in every d
 
 - *Convex bodies other than ellipsoids.* The proof uses the fact that the relative entropy term depends only on |q|, and does not carry over as it stands.
 - *The angle measured by θ².* Four and more dimensions have not been examined. In three dimensions, for the range of shapes covered by paper [7], the possible numbers and the axes on which pairs appear are the same as for −log cos θ. But the proof there used a computer, and for one and the same shape the numbers can differ [1]. Why they have so much in common is not yet known.
-- *The full set of shapes with 2d − 1 points.* Proposition 1 is only a necessary condition. For four and more dimensions the map of shapes has not been drawn.
+- *The map of shapes.* When all semi-axes are different, Theorem 2 and Lemma 2 give an exact test for 2d − 1 points: $C_1>0$ and $S_{d-1}<0$. The simpler bounds of Proposition 1 on the ratios are sufficient only for d = 2. A geometric description of the regions of shapes for all the possible runs of axes, in four and more dimensions, is not given here.
 
 **Next problems.**
 
@@ -446,7 +446,7 @@ This research was carried out by one author and several AI systems with separate
 
 The three roles arrived at the same 2d − 1 by different routes. The proof of the design role used three separate formulas for the directions, for the axes, and for the order of the axes. Formula (3) of the checking role did all three at once, and the text is built on it. The audit role also wrote the manuscript, so the audit is not independent of the manuscript. Version 0.2 of the Japanese draft was read separately by the checking role and the design role. Since formula (3) is the checking role's own, the design role verified its proof line by line.
 
-Section 7 was added after the first draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. This English version was translated from the approved Japanese text by the audit role and read by the design and checking roles.
+Proposition 1 and Theorem 5 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. This English version was translated from the approved Japanese text by the audit role and read by the design and checking roles.
 
 AI systems are not authors.
 
@@ -470,7 +470,7 @@ No computer calculation is used in the proofs. Only the figures and the approxim
 Paul Richard Halmos put the way to read mathematics in a few words: "Don't just read it; fight it!" [8]. He asked the reader to raise questions, look for examples and find proofs of one's own, and to be suspicious about hypotheses, converses, special cases and degenerate cases. This paper has tried to answer such questions one by one.
 
 - What about the special cases? In the plane and in three dimensions we are back at the results of the earlier paper. For the ball only the centre remains.
-- What about the degenerate cases? On axes of equal length the pair becomes a sphere (Section 6).
+- What about the degenerate cases? If a group of axes of equal length carries a stationary point other than the centre, the whole sphere through it within that group is stationary (Section 6).
 - Does the converse hold? An axis carries a pair if and only if the signs at the two ends are positive and negative (Lemma 2). The upper bound 2d − 1 is attained (Theorem 3).
 - Where were the hypotheses used? That the body is an ellipsoid was used where the entropy term depends only on the relative displacement, and where the distance term is brought into a single formula (Lemma 1, Theorem 1). What happens without this hypothesis is an open problem (Section 9).
 
@@ -510,10 +510,10 @@ Katsushi Furuta
 
 楕円体の内部の点から表面を見回し、視線と表面の法線との角 θ を、関数 −log cos θ で測る。点を頂点として表面へ広がる細い錐の体積を重みにして、これを平均する。先の論文では、平面の楕円と三次元の楕円体について、この量の停留点をすべて決めた。本論文は、二次元以上のすべての次元で、同じ問いに答える。
 
-d 次元の楕円体で、d 本の半軸の長さがすべて違うとき、停留点は最大で 2d − 1 個である。一つは中心で、ほかは軸の上の一対ずつである。一本の軸には多くても一対しかなく、最長軸の上には、中心のほかにない。軸から外れた所にもない。1 から 2d − 1 までの奇数は、すべて実際に起こる。対を持つ軸は、短い順に並べたとき、必ずひと続きになり、最長軸を除くどのひと続きも実現できる。短い方から i 番目の軸の対は、指数 i の鞍点、つまり、下る方向が i 個ある峠である。長さの等しい半軸の組では、中心以外の停留点があれば、その組の軸が張る空間の中で、一つの球面の全体が停留点になる。
+d 次元の楕円体で、d 本の半軸の長さがすべて違うとき、停留点は最大で 2d − 1 個である。一つは中心で、ほかは軸の上の一対ずつである。一本の軸には多くても一対しかなく、最長軸の上には、中心のほかにない。軸から外れた所にもない。1 から 2d − 1 までの奇数は、すべて実際に起こる。対を持つ軸は、短い順に並べたとき、必ずひと続きになり、最長軸を除くどのひと続きも実現できる。短い方から i 番目の軸の一対は、どちらも指数 i の鞍点である。つまり、ヘッセ行列の負の固有値が、ちょうど i 個ある。長さの等しい半軸の組では、中心以外の停留点があれば、その組の軸が張る空間の中で、一つの球面の全体が停留点になる。
 
 2d − 1 個になるには、最長軸は、二番目に長い軸のある倍数より長く、最短軸のある倍数より短くなければならない。この二つの倍数は、どちらも、高い次元では $d^{3/2}$ の速さで大きくなる。
 
-定理の証明はすべて手による。図と目安の値だけが、計算機の浮動小数の計算による。証明の要は、この量の勾配が、どの次元でも一本の積分で書けることである。その式から、場所、個数、型が順に読み取れる。
+定理の証明はすべて手による。図と目安の値だけが、計算機の浮動小数の計算による。この量は、定数を除くと、距離の対数の平均から相対エントロピーを引いたものである。証明の要は、その距離の項の勾配が、どの次元でも一本の積分で書けることである。その式から、場所、個数、型が順に読み取れる。
 
 \endgroup

@@ -3,7 +3,7 @@
 
 From now on the axes are numbered from the shortest: $l_1\le l_2\le\cdots\le l_d$.
 
-**None off the axes.** In (3), only $l_i^2/(1+\tau l_i^2)$ depends on i, and for τ > 0 it increases strictly with $l_i$. The other factors are positive. So at every point with $|q|<1$
+**No stationary point has nonzero coordinates on axes of different lengths.** In (3), only $l_i^2/(1+\tau l_i^2)$ depends on i, and for τ > 0 it increases strictly with $l_i$. The other factors are positive. So at every point with $|q|<1$
 
 @@23
 
@@ -55,7 +55,7 @@ Here a degenerate saddle is a stationary point whose Hessian matrix has the eige
 
 2: Let $i<j<m$, and let the i-th and m-th axes carry pairs. By part 2 of Lemma 2, $C_j>C_i>0$ and $S_j<S_m<0$. So the j-th axis carries a pair as well.
 
-3: Let $s_i$ be the place of the pair. Differentiate the gradient (4) on the axis. The second derivative along the axis is $2s_iG_i'(s_i)<0$ (for s < 1 we may differentiate inside (11) and (2), and $A_i'\le0<B'$). In a perpendicular direction j we have $q_j=0$, so
+3: Let $s_i$ be the unique zero of $G_i$ in (0, 1), so that the pair lies at $q=\pm\sqrt{s_i}\,e_i$. Differentiate the gradient (4) on the axis. The second derivative along the axis is $2s_iG_i'(s_i)<0$ (for s < 1 we may differentiate inside (11) and (2), and $A_i'\le0<B'$). In a perpendicular direction j we have $q_j=0$, so
 
 @@27
 
@@ -109,15 +109,15 @@ Let the different lengths be $a_1<\cdots<a_M$, let $W_j$ be the space spanned by
 
 @@29
 
-(j is the number of the group). The longest group has none. The dimension of the sphere is $\nu_j-1$ (a pair of points if $\nu_j=1$, a circle if $\nu_j=2$). At each point of the sphere the Hessian matrix vanishes only in the $\nu_j-1$ directions along the sphere; it has $1+\nu_1+\cdots+\nu_{j-1}$ negative and $\nu_{j+1}+\cdots+\nu_M$ positive eigenvalues.
+(j is the number of the group). The longest group has none. The dimension of the sphere is $\nu_j-1$ (a pair of points if $\nu_j=1$, a circle if $\nu_j=2$). At each point of the sphere the kernel of the Hessian matrix is exactly the tangent space of the sphere, of dimension $\nu_j-1$; the matrix has $1+\nu_1+\cdots+\nu_{j-1}$ negative and $\nu_{j+1}+\cdots+\nu_M$ positive eigenvalues.
 
-*Proof.* By (10) the nonzero coordinates of a stationary point belong to a single group. F does not change under rotations within $W_j$, so it suffices to look at one axis, where Lemma 2 applies. The types follow by the computation in part 3 of Theorem 2; in the directions along the sphere $c_j-c_i=0$. ∎
+*Proof.* By (10) the nonzero coordinates of a stationary point belong to a single group. F does not change under rotations within $W_j$, so it suffices to look at one axis, where Lemma 2 applies. For the types, rotate the point within $W_j$ to $\sqrt{s_{(j)}}\,e_i$, where $l_i=a_j$, and compute as in part 3 of Theorem 2. For every other axis $e_m$ in $W_j$ we have $c_m(q)-c_i(q)=0$, and these axes span the tangent space. The eigenvalue along the i-th axis is negative, and the signs for the other groups follow from (10). ∎
 
-The type of the centre is as in part 4 of Theorem 2, and for the same reason, by parts 2 and 3 of Lemma 2. If there is a group with value 0, the value of F goes down to fourth order in every direction of that group. (A group with $C_{(j)}<0$ counts $\nu_j$ times; at most one group has the value 0.)
+The type of the centre is as in part 4 of Theorem 2, and for the same reason, by parts 2 and 3 of Lemma 2. If there is a group with $C_{(j)}=0$, the value of F goes down to fourth order in every direction of that group. (A group with $C_{(j)}<0$ counts $\nu_j$ times; at most one group has $C_{(j)}=0$.)
 
 Whatever the multiplicities, the groups with stationary points other than the centre form an unbroken run when numbered from the shortest. Every run within 1, …, M − 1, which leaves out the longest group, does occur, and so does the empty case. The proof is that of part 2 of Theorem 2 and of Theorem 3, with the numbers of axes read as numbers of groups; the lengths within a group are kept equal, and the lengths are shifted group by group. For the shape (1, …, 1, T), for example, a whole sphere of dimension d − 2 is stationary when T lies in a certain range. For the ball there is only the centre, which is then a nondegenerate global minimum.
 
-Spheres of dimension two or more appear first in four dimensions. For spheroids in three dimensions it was the circle of the equator. In four dimensions, a set of stationary points in the form of the surface of a ball floats inside the ellipsoid.
+Spheres of dimension two or more appear first in four dimensions. For spheroids in three dimensions, the corresponding set was a circle in the equatorial plane, strictly inside the body. In four dimensions, a set of stationary points in the form of the surface of a ball floats inside the ellipsoid.
 
 ## 7 Where the thresholds lie
 
@@ -136,7 +136,7 @@ The values 1 and 3 for d = 2, and $T_S=1+\sqrt2$ for d = 3, were proved in the e
 
 *Proof.* All axes except the longest carry pairs, so $S_{d-1}<0<C_1$. Lengthen $l_1,\dots,l_{d-2}$ to $l_{d-1}$: by part 4 of Lemma 2, $S_{d-1}$ does not increase, and it stays negative. This says that S < 0 for the shape with T = $l_d/l_{d-1}$, so T > $T_S$. In the same way, when $l_2,\dots,l_{d-1}$ are shortened to $l_1$, $C_1$ does not decrease, and it stays positive; so $l_d/l_1<T_C$. ∎
 
-In three and more dimensions the converse fails. Take the shape with T = $T_S$ and shorten $l_1,\dots,l_{d-2}$ very slightly, each by a different factor. Then $S_{d-1}$ increases strictly and becomes positive, the semi-axes are all different, and $l_d/l_1<T_C$ still holds. If T is then increased by a very small amount, $S_{d-1}$ stays positive. Both inequalities are satisfied, but axis d − 1 carries no pair.
+For d = 2 the condition is also sufficient. In three and more dimensions the converse fails. Take the shape with T = $T_S$ and shorten $l_1,\dots,l_{d-2}$ very slightly, each by a different factor. Then $S_{d-1}$ increases strictly and becomes positive, the semi-axes are all different, and $l_d/l_1<T_C$ still holds. If T is then increased by a very small amount, $S_{d-1}$ stays positive. Both inequalities are satisfied, but axis d − 1 carries no pair.
 
 Taken together, the two inequalities say that the ratio of the longest semi-axis to any other lies in the range $T_S<l_d/l_j<T_C$ (j < d), and that $l_{d-1}/l_1<T_C/T_S$. The d − 1 axes other than the longest must be of roughly similar length.
 
@@ -160,7 +160,7 @@ How do these two numbers grow with the dimension?
 
 @@34
 
-For κ ≥ 2 the integrand is at most $e^{-v/2}/\sqrt v$, and since $\kappa/T^2\to0$ it tends to $e^{-v}/\sqrt v$ for each v. By dominated convergence the right-hand side tends to $\Gamma(\frac12)=\sqrt\pi$. So the left-hand sides of (13) tend to $\frac{\sqrt\pi}{2\alpha}$ and $\frac1\alpha\sqrt{\frac\pi2}$ respectively. Take α slightly below and slightly above the value for which the limit is 1: for d large enough the left-hand side is then above 1 and below 1. Since it decreases strictly in T, the root lies in between. ∎
+Extend the integrand by 0 for v > κ. For κ ≥ 2 it is at most $e^{-v/2}/\sqrt v$, which is integrable on (0, ∞), and since $\kappa/T^2\to0$ it tends to $e^{-v}/\sqrt v$ for each v > 0. By dominated convergence the right-hand side tends to $\Gamma(\frac12)=\sqrt\pi$. So the left-hand sides of (13) tend to $\frac{\sqrt\pi}{2\alpha}$ and $\frac1\alpha\sqrt{\frac\pi2}$ respectively. Take α slightly below and slightly above the value for which the limit is 1: for d large enough the left-hand side is then above 1 and below 1. Since it decreases strictly in T, the root lies in between. ∎
 
 Together with Proposition 1, this shows what a shape with 2d − 1 points looks like in high dimensions. The longest axis is longer than every other axis by a factor of the order of $d^{3/2}$. Moreover, among the remaining d − 1 axes the ratio of the longest to the shortest is less than $T_C/T_S$, and this bound tends to $\sqrt2$. It is a bundle of axes of similar length, from which a single one sticks out.
 
@@ -184,7 +184,7 @@ To the author's knowledge, what this paper adds is the determination, in every d
 
 - *Convex bodies other than ellipsoids.* The proof uses the fact that the relative entropy term depends only on |q|, and does not carry over as it stands.
 - *The angle measured by θ².* Four and more dimensions have not been examined. In three dimensions, for the range of shapes covered by paper [7], the possible numbers and the axes on which pairs appear are the same as for −log cos θ. But the proof there used a computer, and for one and the same shape the numbers can differ [1]. Why they have so much in common is not yet known.
-- *The full set of shapes with 2d − 1 points.* Proposition 1 is only a necessary condition. For four and more dimensions the map of shapes has not been drawn.
+- *The map of shapes.* When all semi-axes are different, Theorem 2 and Lemma 2 give an exact test for 2d − 1 points: $C_1>0$ and $S_{d-1}<0$. The simpler bounds of Proposition 1 on the ratios are sufficient only for d = 2. A geometric description of the regions of shapes for all the possible runs of axes, in four and more dimensions, is not given here.
 
 **Next problems.**
 
@@ -203,7 +203,7 @@ This research was carried out by one author and several AI systems with separate
 
 The three roles arrived at the same 2d − 1 by different routes. The proof of the design role used three separate formulas for the directions, for the axes, and for the order of the axes. Formula (3) of the checking role did all three at once, and the text is built on it. The audit role also wrote the manuscript, so the audit is not independent of the manuscript. Version 0.2 of the Japanese draft was read separately by the checking role and the design role. Since formula (3) is the checking role's own, the design role verified its proof line by line.
 
-Section 7 was added after the first draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. ENGLISHNOTE
+Proposition 1 and Theorem 5 were added in later versions of the draft. Proposition 1 goes back to a remark of the checking role and was verified by the audit role. For Theorem 5, the checking role computed the limits and conjectured them, and the design role found them separately and proved them. The audit role also wrote another proof, but the text uses the design role's proof, which shows the increase as well. That proof was verified line by line by the checking role. The content of the earlier work and the bibliographic data were examined by the audit role. The draft was also read by Muse (Meta), Gemini (Google) and Copilot (Microsoft), which took no part in the design or the writing, and their comments were taken into account. The remark that the axes other than the longest must be of similar length (Section 7) is due to Gemini. The paper has not been externally refereed. ENGLISHNOTE
 
 AI systems are not authors.
 
@@ -227,7 +227,7 @@ No computer calculation is used in the proofs. Only the figures and the approxim
 Paul Richard Halmos put the way to read mathematics in a few words: "Don't just read it; fight it!" [8]. He asked the reader to raise questions, look for examples and find proofs of one's own, and to be suspicious about hypotheses, converses, special cases and degenerate cases. This paper has tried to answer such questions one by one.
 
 - What about the special cases? In the plane and in three dimensions we are back at the results of the earlier paper. For the ball only the centre remains.
-- What about the degenerate cases? On axes of equal length the pair becomes a sphere (Section 6).
+- What about the degenerate cases? If a group of axes of equal length carries a stationary point other than the centre, the whole sphere through it within that group is stationary (Section 6).
 - Does the converse hold? An axis carries a pair if and only if the signs at the two ends are positive and negative (Lemma 2). The upper bound 2d − 1 is attained (Theorem 3).
 - Where were the hypotheses used? That the body is an ellipsoid was used where the entropy term depends only on the relative displacement, and where the distance term is brought into a single formula (Lemma 1, Theorem 1). What happens without this hypothesis is an open problem (Section 9).
 
