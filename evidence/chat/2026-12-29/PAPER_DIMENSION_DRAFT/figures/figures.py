@@ -86,6 +86,7 @@ if __name__ == "__main__":
     for X, Z, w in ((.27, .31, "5 個"), (.10, .30, "3 個"), (.36, .56, "3 個"), (.07, .085, ""), (.62, .82, "1 個"), (.12, .72, "1 個")):
         if w == "5 個": a.annotate("5 個の島", (.255, .285), (.50, .22), color="k", fontsize=10.5, va="center", arrowprops=dict(arrowstyle="-", color="k", lw=.8))
         elif w: a.text(X, Z, w, ha="center", va="center", fontsize=9.5)
+    a.annotate("1 個", (.075, .105), (.26, .075), fontsize=9.5, va="center", arrowprops=dict(arrowstyle="-", color="k", lw=.8))
     a.set_xlim(0, 1); a.set_ylim(0, 1); a.set_aspect("equal"); a.set_xlabel("最短軸 ÷ 最長軸"); a.set_ylabel("中間軸 ÷ 最長軸")
     fig.savefig("paper7_fig4_island.pdf"); fig.savefig("fig4.png", dpi=150); plt.close(fig)
     for X, Z in ((.10, .30), (.36, .56), (.62, .82), (.12, .72), (.255, .285)): print("count at", X, Z, N[np.abs(g - Z).argmin(), np.abs(g - X).argmin()])
