@@ -2,7 +2,7 @@
 title: "球への帰り道"
 subtitle: "楕円体の停留点の対は、一度消えたら、もう戻らない"
 author: "古田 勝士（DAYBREAK）· ORCID 0009-0005-3129-8043"
-date: "日本語草稿 v0.20 · 2026年12月29日 · 未公開"
+date: "日本語草稿 v0.21 · 2026年12月30日 · 未公開"
 ---
 
 ## この論文で分かること
@@ -714,7 +714,7 @@ Katsushi Furuta
 
 ## 文献
 
-[1] K. Furuta, *Two More Points Each Time, Still One Island: Stationary Points of Ellipsoids in Every Dimension, and the Shapes with the Most of Them*, Version 1.0, Zenodo, 2026.［DOI は公開後に入れる］
+[1] K. Furuta, *Two More Points Each Time, Still One Island: Stationary Points of Ellipsoids in Every Dimension, and the Shapes with the Most of Them*, Version 1.0, Zenodo, 2026. doi:10.5281/zenodo.25767533
 
 [2] K. Furuta, *The Ruler That Untangles: Measure the Angle by a Logarithm, and the Stationary Points of an Ellipsoid Can Be Counted by Hand*, Version 1.0, Zenodo, 2026. doi:10.5281/zenodo.25734612
 
