@@ -1,0 +1,11 @@
+\newfontfamily\jafont[Ligatures=TeX]{Noto Serif CJK JP}
+\usepackage{newunicodechar}\newunicodechar{∎}{\rule{0.55em}{0.55em}}\newunicodechar{⟨}{\ensuremath{\langle}}\newunicodechar{⟩}{\ensuremath{\rangle}}
+\usepackage{booktabs,longtable}\usepackage{xurl}\renewcommand{\texttt}[1]{{\footnotesize\ttfamily #1}}
+\setlength{\emergencystretch}{3em}
+\usepackage{float}\floatplacement{figure}{H}
+\usepackage{needspace}\let\oldlt\longtable\def\longtable{\Needspace{12\baselineskip}\oldlt}
+\usepackage{fancyhdr}\pagestyle{plain}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\AtBeginDocument{\relpenalty=9000\binoppenalty=9500}
+\usepackage{titling}\setlength{\droptitle}{-6.5em}
+\renewcommand{\arraystretch}{1.2}\setlength{\extrarowheight}{2pt}
