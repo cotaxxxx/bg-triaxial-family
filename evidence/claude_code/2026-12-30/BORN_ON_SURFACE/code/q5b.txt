@@ -1,0 +1,16 @@
+p* = 5.263431028756785 coarse 5.263431028756797
+f(0;p) on a grid (p, f0):
+[(2, np.float64(0.25)), (2.5, np.float64(0.227337)), (3, np.float64(0.18962)), (3.5, np.float64(0.148372)), (4, np.float64(0.106306)), (4.5, np.float64(0.064151)), (5, np.float64(0.0221)), (5.25, np.float64(0.001126)), (5.5, np.float64(-0.019814)), (6, np.float64(-0.061604)), (7, np.float64(-0.144903)), (8, np.float64(-0.227964)), (10, np.float64(-0.393776)), (20, np.float64(-1.223031)), (50, np.float64(-3.718444)), (100, np.float64(-7.882714))]
+2 zeros on zeta>0: [] diff to finer rule: []
+3 zeros on zeta>0: [] diff to finer rule: []
+4 zeros on zeta>0: [] diff to finer rule: []
+5 zeros on zeta>0: [] diff to finer rule: []
+5.2 zeros on zeta>0: [] diff to finer rule: []
+5.3 zeros on zeta>0: ['0.9999993556971', '1.0000085855378'] diff to finer rule: ['7.7e-20', '3.0e-20']
+5.5 zeros on zeta>0: ['0.9999373116764', '1.0006708580436'] diff to finer rule: ['3.1e-19', '1.0e-17']
+6 zeros on zeta>0: ['0.9992693016175', '1.0052009074740'] diff to finer rule: ['9.3e-18', '4.1e-17']
+8 zeros on zeta>0: ['0.9930326039484', '1.0237358398037'] diff to finer rule: ['1.0e-17', '1.4e-17']
+20 zeros on zeta>0: ['0.9634000509445', '1.0529496336281'] diff to finer rule: ['-1.6e-12', '2.1e-12']
+100 zeros on zeta>0: ['0.9355257032121', '1.0631522806863'] diff to finer rule: ['-6.5e-09', '5.8e-09']
+cube ['0.9269191352134', '1.0649879820100'] ['-2.8e-17', '-1.1e-16']
+large p vs cube at .5,.9,1.2,2: [(400, 0.5, np.float64(0.02358696567404417)), (400, 0.9, np.float64(0.08919810524556726)), (400, 1.2, np.float64(-0.017007819060607332)), (400, 2, np.float64(-0.03269051148426172)), (4000, 0.5, np.float64(0.0023751825285125427)), (4000, 0.9, np.float64(0.008985719403164616)), (4000, 1.2, np.float64(-0.0017256248628330084)), (4000, 2, np.float64(-0.0032685744128446714))]

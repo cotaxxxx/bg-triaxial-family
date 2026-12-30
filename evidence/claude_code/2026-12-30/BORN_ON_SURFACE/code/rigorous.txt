@@ -1,0 +1,12 @@
+G<0 certified on [3,4], dp=1/200, cells=300, largest upper bound -0.1119 at p=3.0
+G<0 certified on [4,5], dp=1/200, cells=300, largest upper bound -0.3135 at p=4.0
+G<0 certified on [5,6], dp=1/200, cells=300, largest upper bound -0.3918 at p=5.0
+G<0 certified on [6,73/10], dp=1/200, cells=300, largest upper bound -0.4287 at p=6.0
+Phi(3) in [0.90283, 0.93154]
+Phi(4) in [0.54422, 0.57080]
+Phi(5) in [0.10827, 0.13359]
+Phi(5.2) in [0.01674, 0.04186]
+Phi(5.25) in [-0.00630, 0.01877]
+Phi(5.28) in [-0.02015, 0.00490]
+Phi(5.33) in [-0.04328, -0.01828]
+Phi(5.5) in [-0.12232, -0.09746]
