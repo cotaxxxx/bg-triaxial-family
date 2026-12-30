@@ -3,3 +3,4 @@
 - `far.py`, `far2.py` → `far.txt`, `far2.txt` 遠方の展開の検算
 - `num.py 部分名` → `num_部分名.txt`（inout：p<2 の停留点、big：p≥2 の外の点、mono：単調性の格子、return：p→2⁻、cross：p_c と傾き）
 - `rigorous.py`, `run_rigorous.sh` → `rigorous.txt` Arb の区間計算（数秒）
+- `compare.py` → `compare.txt` NOTE_FAR_FIELD.md の数の検算（COMPARE.md 用）
