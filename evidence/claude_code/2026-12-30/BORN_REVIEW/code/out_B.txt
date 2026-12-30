@@ -1,0 +1,2 @@
+p 1.25 dG/dzeta at 1 (numeric) -11.748015397298682 hand bound: <=3 - 6.325212471657253
+p 1.262 dG/dzeta at 1 (numeric) -11.549990580141806 hand bound: <=3 - 6.256626752070879

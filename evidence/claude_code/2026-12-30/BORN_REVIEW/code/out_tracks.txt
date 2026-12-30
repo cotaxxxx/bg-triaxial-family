@@ -1,0 +1,18 @@
+p  d_in d_out | gap   (values: vals.py)
+5.2634310288  | gap 0.00000 wider
+5.35 f at csv heights -8.1e-06 3.2e-07 | gap 0.00008 wider
+5.5 f at csv heights 1.1e-06 1.2e-07 | gap 0.00073 wider
+5.75 f at csv heights -1.1e-06 8.5e-08 | gap 0.00297 wider
+6.0 f at csv heights 2.5e-07 5.9e-08 | gap 0.00593 wider
+6.5 f at csv heights -3.6e-07 1.5e-08 | gap 0.01252 wider
+7.0 f at csv heights 6.6e-08 5.7e-08 | gap 0.01903 wider
+8.0 f at csv heights 1.8e-07 2.9e-09 | gap 0.03070 wider
+10.0 f at csv heights 1.6e-08 -4.8e-08 | gap 0.04868 wider
+12.0 f at csv heights -3.6e-08 3.2e-08 | gap 0.06157 wider
+14.0 f at csv heights 8.3e-08 5.0e-09 | gap 0.07122 wider
+17.0 f at csv heights -6.6e-08 -6.1e-08 | gap 0.08184 wider
+20.0 f at csv heights 1.7e-08 -5.1e-08 | gap 0.08955 wider
+30.0 f at csv heights 6.0e-08 1.3e-08 | gap 0.10475 wider
+50.0 f at csv heights 1.8e-08 -1.5e-08 | gap 0.11758 wider
+100.0 f at csv heights 4.2e-08 1.4e-07 | gap 0.12763 wider
+300.0 f at csv heights -1.7e-06 -1.8e-06 | gap 0.13454 wider

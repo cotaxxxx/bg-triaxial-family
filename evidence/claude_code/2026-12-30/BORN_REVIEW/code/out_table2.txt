@@ -1,0 +1,8 @@
+box 0.6 draft 2.24 recomputed 2.2394
+cyl 0.6 draft 2.65 recomputed 2.6499
+box 0.8 draft 4.06 recomputed 4.0556
+cyl 0.8 draft 4.57 recomputed 4.5672
+box 1.0 draft 5.26 recomputed 5.2634
+cyl 1.0 draft 5.85 recomputed 5.8521
+box 1.5 draft 7.53 recomputed 7.5261
+cyl 1.5 draft 8.2 recomputed 8.2029
