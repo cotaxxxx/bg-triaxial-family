@@ -1,0 +1,16 @@
+ball: slope at the surface (exact 1/4), volume (exact 4.18879) (np.float64(0.24999999999995962), np.float64(4.18879020478639)) outside 1.5: 0.04607139460207939
+birth on the surface: p = 3.754700549581401
+birth on the surface: p = 3.754700057037504
+p 3 zeros on the face side []
+p 4 zeros on the face side [0.99815, 1.05037]
+p 6 zeros on the face side [0.95009, 1.16639]
+p 8 zeros on the face side [0.90033, 1.20379]
+p 12 zeros on the face side [0.82816, 1.22967]
+p 20 zeros on the face side [0.75039, 1.24093]
+regular tetrahedron, whole axis (corner -3, face 1): [-1.46894, 0.0, 0.59324, 1.239] [-1.46894, 0.0, 0.59324, 1.239]
+pair is born outside at p = 3.74298, height 1.00232, lowest slope 2.23e-08
+p 3.7 zeros near the face []
+p 3.74 zeros near the face []
+p 3.75 zeros near the face [1.00014, 1.00673]
+p 3.76 zeros near the face [1.0, 1.01002]
+p 3.8 zeros near the face [0.99991, 1.01948]
