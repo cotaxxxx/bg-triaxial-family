@@ -1,0 +1,36 @@
+surface-heavy d 0.25 ball balance 1.1 flattened surface R 1.8434 inner point born: 1.3247 just before: [0.9913, 1.0007]
+surface-heavy d 0.25 ball balance 1.1 stretched surface R 1.4076 inner point born: 1.1602 just before: [0.9857, 1.0011]
+surface-heavy d 0.25 ball balance 1.3 flattened surface R 3.9893 inner point born: 3.0928 just before: [0.989, 1.0005]
+surface-heavy d 0.25 ball balance 1.3 stretched surface R 2.3151 inner point born: 1.9485 just before: [0.9839, 1.0008]
+surface-heavy d 0.25 ball balance 1.6 flattened surface R 8.6475 inner point born: 6.9137 just before: [0.9875, 1.0003]
+surface-heavy d 0.25 ball balance 1.6 stretched surface R 3.8954 inner point born: 3.3231 just before: [0.9825, 1.0005]
+surface-heavy d 0.5 ball balance 1.1 flattened surface R 1.8793 inner point born: already in the ball just before: [0.9957, 1.0007]
+surface-heavy d 0.5 ball balance 1.1 stretched surface R 1.4262 inner point born: already in the ball just before: [0.993, 1.0011]
+surface-heavy d 0.5 ball balance 1.3 flattened surface R 4.1067 inner point born: 2.3067 just before: [0.9944, 1.0005]
+surface-heavy d 0.5 ball balance 1.3 stretched surface R 2.3731 inner point born: 1.6146 just before: [0.9919, 1.0008]
+surface-heavy d 0.5 ball balance 1.6 flattened surface R 8.9355 inner point born: 5.4620 just before: [0.9936, 1.0003]
+surface-heavy d 0.5 ball balance 1.6 stretched surface R 4.0197 inner point born: 2.8389 just before: [0.991, 1.0005]
+surface-heavy d 0.75 ball balance 1.1 flattened surface R 1.9172 inner point born: already in the ball just before: [0.9972, 1.0006]
+surface-heavy d 0.75 ball balance 1.1 stretched surface R 1.4461 inner point born: already in the ball just before: [0.9955, 1.001]
+surface-heavy d 0.75 ball balance 1.3 flattened surface R 4.2277 inner point born: 1.5126 just before: [0.9962, 1.0005]
+surface-heavy d 0.75 ball balance 1.3 stretched surface R 2.4333 inner point born: 1.2507 just before: [0.9946, 1.0007]
+surface-heavy d 0.75 ball balance 1.6 flattened surface R 9.2276 inner point born: 4.0078 just before: [0.9957, 1.0003]
+surface-heavy d 0.75 ball balance 1.6 stretched surface R 4.1462 inner point born: 2.3102 just before: [0.9938, 1.0004]
+densest in between: centre R 1.4072 surface R 3.7438
+   R 2.5 [0.3899, 1.0688]
+   R 3.7 [0.6184, 1.0015]
+   R 3.8 [0.6401, 0.9916]
+   R 4.1 [0.7181, 0.9337]
+   R 4.28 [0.8063, 0.8569]
+   R 4.3 []
+pointed tip: length/width 1.67995  slope per decade, cone formula 1.73665
+   distance 1e-2 inside slope -2.33483 speed 0.343
+   distance 1e-2 outside slope -3.52922 speed 0.234
+   distance 1e-4 inside slope -5.74683 speed 0.143
+   distance 1e-4 outside slope -6.94138 speed 0.118
+   distance 1e-6 inside slope -9.21939 speed 0.089
+   distance 1e-6 outside slope -10.4129 speed 0.0788
+   distance 1e-8 inside slope -12.6927 speed 0.0646
+   distance 1e-8 outside slope -13.8862 speed 0.0591
+direct sum uniform 0.375882 +- 0.000159 integral 0.375961
+direct sum centre 5 x surface 0.365719 +- 0.000132 integral 0.365737
