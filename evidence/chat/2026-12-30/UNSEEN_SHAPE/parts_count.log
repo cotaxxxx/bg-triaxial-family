@@ -1,0 +1,9 @@
+tetrahedron               points by directions going up (3,2,1,0) [1, 4, 6, 4] total 15 | centre, faces, edges, corners (1, 4, 6, 4) total 15 | alternating sum 1
+cube                      points by directions going up (3,2,1,0) [1, 6, 12, 8] total 27 | centre, faces, edges, corners (1, 6, 12, 8) total 27 | alternating sum 1
+octahedron                points by directions going up (3,2,1,0) [1, 8, 12, 6] total 27 | centre, faces, edges, corners (1, 8, 12, 6) total 27 | alternating sum 1
+dodecahedron              points by directions going up (3,2,1,0) [1, 12, 30, 20] total 63 | centre, faces, edges, corners (1, 12, 30, 20) total 63 | alternating sum 1
+icosahedron               points by directions going up (3,2,1,0) [1, 20, 30, 12] total 63 | centre, faces, edges, corners (1, 20, 30, 12) total 63 | alternating sum 1
+house                     points by directions going up (3,2,1,0) [1, 3, 3, 2] total 9 | centre, faces, edges, corners (1, 7, 15, 10) total 33 | alternating sum 1
+square pyramid            points by directions going up (3,2,1,0) [0, 1, 4, 4] total 9 | centre, faces, edges, corners (1, 5, 8, 5) total 19 | alternating sum 1
+flat box 3x3x1            points by directions going up (3,2,1,0) [0, 1, 4, 4] total 9 | centre, faces, edges, corners (1, 6, 12, 8) total 27 | alternating sum 1
+tetrahedron stretched x3  points by directions going up (3,2,1,0) [0, 0, 1, 2] total 3 | centre, faces, edges, corners (1, 4, 6, 4) total 15 | alternating sum 1

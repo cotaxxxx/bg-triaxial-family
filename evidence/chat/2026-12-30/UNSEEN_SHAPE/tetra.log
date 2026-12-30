@@ -1,0 +1,127 @@
+regular tetrahedron volume 2.6666666657908222 gradient check 5.445963513484031e-09
+  at [ 0.197748  0.197748 -0.197748] | faces seen from behind: 0 | directions going up: 2 | nearest plane/L: 0.169
+  at [-0.197748  0.197748  0.197748] | faces seen from behind: 0 | directions going up: 2 | nearest plane/L: 0.169
+  at [-0.197748 -0.197748 -0.197748] | faces seen from behind: 0 | directions going up: 2 | nearest plane/L: 0.169
+  at [ 0.197748 -0.197748  0.197748] | faces seen from behind: 0 | directions going up: 2 | nearest plane/L: 0.169
+  at [0.       0.550936 0.      ] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.187
+  at [ 0.        0.       -0.550936] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.187
+  at [ 0.550936  0.       -0.      ] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.187
+  at [-0.       -0.        0.550936] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.187
+  at [-0.550936 -0.        0.      ] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.187
+  at [ 0.       -0.550936  0.      ] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.187
+  at [-0.489647 -0.489647  0.489647] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.212
+  at [ 0.489647 -0.489647 -0.489647] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.212
+  at [-0.489647  0.489647 -0.489647] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.212
+  at [0.489647 0.489647 0.489647] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.212
+  at [-0.413001  0.413001  0.413001] | faces seen from behind: 1 | directions going up: 3 | nearest plane/L: 0.100
+  at [ 0.413001 -0.413001  0.413001] | faces seen from behind: 1 | directions going up: 3 | nearest plane/L: 0.100
+  at [ 0.413001  0.413001 -0.413001] | faces seen from behind: 1 | directions going up: 3 | nearest plane/L: 0.100
+  at [-0.413001 -0.413001 -0.413001] | faces seen from behind: 1 | directions going up: 3 | nearest plane/L: 0.100
+  at [-0.294844  0.294844  0.662088] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [-0.662088  0.294844  0.294844] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [-0.294844 -0.662088 -0.294844] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [ 0.294844 -0.294844  0.662088] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [-0.662088 -0.294844 -0.294844] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [ 0.294844 -0.662088  0.294844] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [ 0.294844  0.294844 -0.662088] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [ 0.662088  0.294844 -0.294844] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [-0.294844 -0.294844 -0.662088] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [ 0.662088 -0.294844  0.294844] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [ 0.294844  0.662088 -0.294844] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [-0.294844  0.662088  0.294844] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.105
+  at [ 0.674132 -0.674132 -0.064094] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [ 0.064094 -0.674132 -0.674132] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [-0.674132  0.064094 -0.674132] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [0.674132 0.674132 0.064094] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [-0.064094  0.674132 -0.674132] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [-0.674132  0.674132 -0.064094] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [0.064094 0.674132 0.674132] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [0.674132 0.064094 0.674132] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [-0.674132 -0.064094  0.674132] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [-0.674132 -0.674132  0.064094] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [-0.064094 -0.674132  0.674132] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+  at [ 0.674132 -0.064094 -0.674132] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.118
+cube volume 8.0 gradient check 2.6718072199116705e-12
+  at [-0. -0.  0.] | faces seen from behind: 0 | directions going up: 3 | nearest plane/L: 0.500
+  at [ 0.926918 -0.       -0.      ] | faces seen from behind: 0 | directions going up: 2 | nearest plane/L: 0.037
+  at [-0.926918  0.        0.      ] | faces seen from behind: 0 | directions going up: 2 | nearest plane/L: 0.037
+  at [-0.        0.926918  0.      ] | faces seen from behind: 0 | directions going up: 2 | nearest plane/L: 0.037
+  at [-0.        0.       -0.926918] | faces seen from behind: 0 | directions going up: 2 | nearest plane/L: 0.037
+  at [ 0.       -0.926918  0.      ] | faces seen from behind: 0 | directions going up: 2 | nearest plane/L: 0.037
+  at [-0.        0.        0.926918] | faces seen from behind: 0 | directions going up: 2 | nearest plane/L: 0.037
+  at [ 0.837777 -0.837777 -0.      ] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [-0.837777  0.837777  0.      ] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [-0.837777  0.        0.837777] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [-0.        0.837777  0.837777] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [ 0.837777 -0.       -0.837777] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [ 0.       -0.837777  0.837777] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [-0.        0.837777 -0.837777] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [ 0.837777 -0.        0.837777] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [-0.837777 -0.       -0.837777] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [ 0.       -0.837777 -0.837777] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [-0.837777 -0.837777  0.      ] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [ 0.837777  0.837777 -0.      ] | faces seen from behind: 0 | directions going up: 1 | nearest plane/L: 0.081
+  at [-0.754751  0.754751  0.754751] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.123
+  at [ 0.754751 -0.754751  0.754751] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.123
+  at [ 0.754751 -0.754751 -0.754751] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.123
+  at [-0.754751 -0.754751  0.754751] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.123
+  at [-0.754751  0.754751 -0.754751] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.123
+  at [0.754751 0.754751 0.754751] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.123
+  at [ 0.754751  0.754751 -0.754751] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.123
+  at [-0.754751 -0.754751 -0.754751] | faces seen from behind: 0 | directions going up: 0 | nearest plane/L: 0.123
+  at [ 1.064989 -0.        0.      ] | faces seen from behind: 1 | directions going up: 3 | nearest plane/L: 0.032
+  at [0.       0.       1.064989] | faces seen from behind: 1 | directions going up: 3 | nearest plane/L: 0.032
+  at [ 0.       -1.064989  0.      ] | faces seen from behind: 1 | directions going up: 3 | nearest plane/L: 0.032
+  at [ 0.        0.       -1.064989] | faces seen from behind: 1 | directions going up: 3 | nearest plane/L: 0.032
+  at [-0.        1.064989 -0.      ] | faces seen from behind: 1 | directions going up: 3 | nearest plane/L: 0.032
+  at [-1.064989  0.        0.      ] | faces seen from behind: 1 | directions going up: 3 | nearest plane/L: 0.032
+  at [ 1.103126 -0.       -0.693608] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-0.        1.103126 -0.693608] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [ 0.693608 -0.        1.103126] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-0.       -1.103126 -0.693608] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [ 0.       -0.693608 -1.103126] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-0.693608  0.       -1.103126] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-1.103126  0.       -0.693608] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [ 1.103126  0.693608 -0.      ] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-0.693608 -1.103126  0.      ] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [ 0.693608  1.103126 -0.      ] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-0.693608  1.103126  0.      ] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [ 0.693608 -1.103126 -0.      ] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-1.103126  0.693608  0.      ] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [ 0.693608 -0.       -1.103126] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-0.693608  0.        1.103126] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-0.        0.693608 -1.103126] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-0.        1.103126  0.693608] | faces seen from behind: 1 | directions going up: 2 | nearest plane/L: 0.052
+  at [-0.575439  1.117721  0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [-0.575439  0.575439  1.117721] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [-1.117721  0.575439  0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [ 0.575439  0.575439 -1.117721] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [ 0.575439 -1.117721  0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [ 1.117721 -0.575439 -0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [ 0.575439 -1.117721 -0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [-0.575439  0.575439 -1.117721] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [-1.117721 -0.575439  0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [ 0.575439 -0.575439 -1.117721] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [-1.117721  0.575439 -0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [0.575439 0.575439 1.117721] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [-0.575439 -0.575439  1.117721] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [0.575439 1.117721 0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [1.117721 0.575439 0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [ 0.575439 -0.575439  1.117722] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [ 1.117722  0.575439 -0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [ 0.575439  1.117722 -0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [-0.575439 -0.575439 -1.117722] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [-1.117722 -0.575439 -0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [-0.575439 -1.117722 -0.575439] | faces seen from behind: 1 | directions going up: 1 | nearest plane/L: 0.059
+  at [1.283556 1.283556 0.      ] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [-1.283556 -1.283556 -0.      ] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [-1.283556 -0.       -1.283556] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [0.       1.283556 1.283556] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [-0.       -1.283556 -1.283556] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [1.283556 0.       1.283556] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [ 0.        1.283556 -1.283556] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [-0.       -1.283556  1.283556] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [ 1.283556  0.       -1.283556] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [ 1.283556 -1.283556  0.      ] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [-1.283556  1.283556  0.      ] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
+  at [-1.283556 -0.        1.283556] | faces seen from behind: 2 | directions going up: 2 | nearest plane/L: 0.142
