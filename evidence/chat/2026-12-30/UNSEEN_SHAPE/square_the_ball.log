@@ -1,0 +1,17 @@
+birth on the surface: p = 5.263431832244106
+p 3 stationary points []
+p 4 stationary points []
+p 5 stationary points []
+p 5.5 stationary points [0.99994 1.00061]
+p 6 stationary points [0.99927 1.00511]
+p 8 stationary points [0.99303 1.02551]
+p 20 stationary points [0.9634 1.0524]
+p 80 stationary points [0.93757 1.06249]
+p 1000 stationary points [0.92781 1.0648 ]
+p 3 change of slope, outside / inside, at distance 1e-4: -0.469  cos(2 pi/p) = -0.5
+p 3.5 change of slope, outside / inside, at distance 1e-4: -0.2215  cos(2 pi/p) = -0.2225
+p 4 change of slope, outside / inside, at distance 1e-4: 0.0108  cos(2 pi/p) = 0.0
+p 4.5 change of slope, outside / inside, at distance 1e-4: 0.1905  cos(2 pi/p) = 0.1736
+p 5 change of slope, outside / inside, at distance 1e-4: 0.3292  cos(2 pi/p) = 0.309
+p 6 change of slope, outside / inside, at distance 1e-4: 0.514  cos(2 pi/p) = 0.5
+p 8 change of slope, outside / inside, at distance 1e-4: 0.7056  cos(2 pi/p) = 0.7071
