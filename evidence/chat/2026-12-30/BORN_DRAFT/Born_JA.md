@@ -2,14 +2,14 @@
 title: "表面で生まれて、中と外に分かれる"
 subtitle: "つり合う所が表面で何をするかは、表面の平らさで決まる"
 author: "古田 勝士（DAYBREAK）· ORCID 0009-0005-3129-8043"
-date: "下書き 0.4 · 2026年12月30日"
+date: "下書き 0.5 · 2026年12月30日"
 ---
 
 ## この論文で分かること
 
 球を、少しずつ四角くしていく。ある所まで来ると、六つの面の真ん中に、それぞれ二つの点が、表面のちょうど上で同時に生まれる。一つは少し中へ、一つは少し外へ離れていく。反対に、球をとがらせていくと、点は一つだけ、はるか遠くから来て、表面を通り抜ける。
 
-![](figures/born_on_surface.png){width=88%}
+![](figures/fig1_JA.png){width=88%}
 
 **図 1.** 同じ球を、左へとがらせ、右へ四角くする。上は、中心を通る断面と、軸の上のつり合う所。下は、その高さで、中心を 0、表面を 1 とする。p は、軸の先の平らさを表す（本文）。停留点は、中心から外へ向かう半分の軸の上だけを数え、中心は除く。曲線は浮動小数の計算による。
 
@@ -21,7 +21,7 @@ date: "下書き 0.4 · 2026年12月30日"
 
 面の真ん中を通って、中心から外へまっすぐ歩いてみる（図 2）。球では、値はずっと上っていく。四角くしていくと、ちょうど表面の所で坂がゆるみ、一瞬だけ平らになる。さらに四角くすると、そこが下り坂に変わり、物の中に山が、物の外に谷が、一つずつ残る。
 
-![](figures/slope_hill_valley.png){width=78%}
+![](figures/fig2_JA.png){width=78%}
 
 **図 2.** 面の真ん中を通る軸に沿った、値の変わり方（中心を 0 とした差、浮動小数の計算）。球ではずっと上り。生まれる形では、表面で一瞬だけ平らになる。立方体では、表面をはさんで下り坂になり、山と谷が一つずつできる。
 
@@ -165,7 +165,7 @@ $$\Phi(p)=\tfrac32E\log\frac{\rho^2+(1+w)^2}{\rho^2+(1-w)^2}-E\log\frac{1+v}{1-v
 
 図 3 は、二つの点の道を、高さと値の両方で描いたものである。縦は、中心の値との差 F(ζ) − F(0) である。この図の範囲では、四角くするほど値の線は下がり、表面のそばでは、中よりも外のほうが大きく下がる。だから、間が下り坂に変わる。二つの点は、生まれるとまず、そろって真下へ落ちる。同時に表面を離れるが、はじめは外の点のほうが大きく離れ、中の点があとから追いつく。（図の外の、ずっと遠くでは、四角くすると値が上がる所もある。）
 
-![](figures/birth_triangle.png){width=78%}
+![](figures/fig3_JA.png){width=78%}
 
 **図 3.** 生まれる所と、立方体で行き着く二つの所を結ぶ三角形。太い線は、二つの点が下りていく道で、三角形の辺とは違う（浮動小数の計算）。
 
@@ -329,26 +329,32 @@ $$\frac{1-y}{2}\,\frac{\partial\mathcal G}{\partial\zeta}=3E\Bigl[\frac{1-y}{D-y
 | 同じく、確認の担当の査読 | `43bb1f137569b9c99c15cf44ea353ef3f6c8034f` |
 | 先行研究の調査 | `5856250d7badcccb9ff1f2c3c8709870bf0390d2` |
 
+\begin{flushright}
+実験技師\\
+DAYBREAK project\\
+Katsushi Furuta
+\end{flushright}
+
 ## 参考文献
 
 [1] 古田勝士, 「潰すと、外から中に入ってくる」, Zenodo (2026), doi:10.5281/zenodo.25772763.
 
-[2] M. di Bernardo, A. Nordmark, G. Olivar, *Physica D* **237** (2008), 119–136, doi:10.1016/j.physd.2007.08.008.
+[2] M. di Bernardo, A. Nordmark, G. Olivar, Discontinuity-induced bifurcations of equilibria in piecewise-smooth and impacting dynamical systems, *Physica D* **237** (2008), 119–136, doi:10.1016/j.physd.2007.08.008.
 
-[3] D. J. W. Simpson, *Chaos* **28** (2018), 103114, doi:10.1063/1.5037947.
+[3] D. J. W. Simpson, A general framework for boundary equilibrium bifurcations of Filippov systems, *Chaos* **28** (2018), 103114, doi:10.1063/1.5037947.
 
-[4] D. J. W. Simpson, *Chaos* **35** (2025), 023125, doi:10.1063/5.0222291.
+[4] D. J. W. Simpson, Nonsmooth folds as tipping points, *Chaos* **35** (2025), 023125, doi:10.1063/5.0222291.
 
-[5] Y. Jiang, H. Baoyin, *Planetary and Space Science* **161** (2018), 107–136, doi:10.1016/j.pss.2018.06.017.
+[5] Y. Jiang, H. Baoyin, Annihilation of relative equilibria in the gravitational field of irregular-shaped minor celestial bodies, *Planetary and Space Science* **161** (2018), 107–136, doi:10.1016/j.pss.2018.06.017.
 
-[6] A. Amarante, O. C. Winter, *Mon. Not. R. Astron. Soc.* **496** (2020), 4154–4173, doi:10.1093/mnras/staa1732.
+[6] A. Amarante, O. C. Winter, Surface dynamics, equilibrium points and individual lobes of the Kuiper Belt object (486958) Arrokoth, *Mon. Not. R. Astron. Soc.* **496** (2020), 4154–4173, doi:10.1093/mnras/staa1732.
 
-[7] *NIST Digital Library of Mathematical Functions*, Table 1.14.5, https://dlmf.nist.gov/1.14.
+[7] *NIST Digital Library of Mathematical Functions*, Table 1.14.5, <https://dlmf.nist.gov/1.14>.
 
-[8] V. Guillemin, *J. Differential Geometry* **40** (1994), 285–309, doi:10.4310/jdg/1214455538.
+[8] V. Guillemin, Kaehler structures on toric varieties, *J. Differential Geometry* **40** (1994), 285–309, doi:10.4310/jdg/1214455538.
 
 [9] M. Abreu, Kähler geometry of toric manifolds in symplectic coordinates, arXiv:math/0004122.
 
-[10] L. Brandolini, L. Colzani, B. Gariboldi, G. Gigante, G. Travaglini, *Rev. Mat. Iberoam.* **36** (2020), 1597–1626, doi:10.4171/RMI/1177.
+[10] L. Brandolini, L. Colzani, B. Gariboldi, G. Gigante, G. Travaglini, Discrepancy for convex bodies with isolated flat points, *Rev. Mat. Iberoam.* **36** (2020), 1597–1626, doi:10.4171/RMI/1177.
 
-[11] Z. Tang, J. Li, G. Leng, *Adv. Appl. Math.* **157** (2024), 102693, doi:10.1016/j.aam.2024.102693.
+[11] Z. Tang, J. Li, G. Leng, SL(n) contravariant function-valued valuations on polytopes, *Adv. Appl. Math.* **157** (2024), 102693, doi:10.1016/j.aam.2024.102693.
