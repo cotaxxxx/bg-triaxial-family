@@ -21,7 +21,7 @@
 ANSWER.md とプログラムを push し、コミット番号を記録する。
 
 ## 第二段：草稿と比べる
-  git fetch origin && git show COMMIT:evidence/chat/2026-12-30/RESEARCH_NOTE_01_GRAVITY/v0_1/Note01_JA.md
+  git fetch origin && git show 9b5967c:evidence/chat/2026-12-30/RESEARCH_NOTE_01_GRAVITY/v0_1/Note01_JA.md
 数、式 (1)〜(4)、「三種類」「一様な楕円体は境目」の言い方、限りの書き方、先行研究の書き方を見る。REVIEW.md に「必ず直す」「直すとよい」と、置き換える文を書いて push する。
 
 ## 報告（日本語で、短く）
