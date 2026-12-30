@@ -26,6 +26,12 @@ def tip(p, ks=(2, 3, 4, 5, 6, 7)):
             hs = sg * (h(u + d, sg, L) - h(u - d, sg, L)) / (2 * d); hR = (h(u, sg, L * (1 + e)) - h(u, sg, L * (1 - e))) / (2 * e) / mp.mpf("1.5")
             sl.append(mp.nstr(hs, 5)); sp.append(mp.nstr(abs(hR / hs), 3) if abs(hs) > 1e-9 else "flat")
         print("  ", nm, "slope", sl, "speed", sp)
+def speeds(p, x):                                       # outside speeds at distances x from the tip; also half length and middle radius
+    h, q2 = make(p); Lt = mp.findroot(lambda L: h(mp.mpf(10) ** -14, 1, L) - W, (mp.mpf("1.4"), mp.mpf("1.7"))); out = []
+    for u in map(mp.mpf, x):
+        L = mp.findroot(lambda L: h(u, 1, L) - W, (Lt * mp.mpf("0.98"), Lt * mp.mpf("1.02"))); d = u / 100; e = mp.mpf("1e-4")
+        out.append(float(abs((h(u, 1, L * (1 + e)) - h(u, 1, L * (1 - e))) / (2 * e) / mp.mpf("1.5") / ((h(u + d, 1, L) - h(u - d, 1, L)) / (2 * d)))))
+    return float(Lt), float(mp.sqrt(q2(Lt))), np.array(out)
 def single():                                           # h of similar layers, one integral, against pull()
     m = 0
     for R in (1.5, 4.):

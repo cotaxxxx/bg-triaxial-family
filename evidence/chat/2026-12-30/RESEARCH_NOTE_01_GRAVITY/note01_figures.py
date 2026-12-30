@@ -10,6 +10,7 @@ from scipy.optimize import brentq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gravity_note01 import pull, flat, long
 from note01_tables import W, S, dn, prof, hrev
+from note01_tips import speeds
 JA, OUT = sys.argv[1] == "ja", sys.argv[2]
 t = lambda ja, en: ja if JA else en
 plt.rcParams.update({"font.family": ["Noto Sans CJK JP", "DejaVu Sans"] if JA else ["DejaVu Sans"], "font.size": 12 if JA else 11, "axes.titlesize": 12 if JA else 11, "axes.labelsize": 12 if JA else 11,
@@ -85,29 +86,24 @@ def fig4():
     sv = np.r_[np.linspace(.8, .95, 16), 1 - np.geomspace(.04, 1e-5, 30)]; va = lambda s: (lambda e: 2 * e / np.log(aR(s - e) / aR(s + e)))(min(1e-3, abs(s - 1) * .05)); lo, hi = [va(s) for s in sv], [va(2 - s) for s in sv[::-1]]
     ax.plot(np.r_[sv, 1, (2 - sv)[::-1]], np.r_[lo, 0, hi], color=DK, lw=2, ls=":"); ax.set(xlim=(.8, 1.28), ylim=(0, 1.8), xlabel=t("つり合う所の位置（表面 = 1）", "balance position (surface = 1)"), ylabel=t("動く速さ", "speed")); ax.set_xticks([.8, .9, 1, 1.1, 1.2])
     ax.text(.99, 1.67, IN, ha="right"); ax.text(1.01, 1.67, EX); ax.text(.885, 1.38, TYPES[0][1], color=OR); ax.text(.81 if JA else .885, 1.23 if JA else 1.0, TYPES[2][1], color=GN); ax.text(1.275, .38, t("重力：三本は、ほぼ同じ", "gravity: all three nearly equal"), ha="right"); ax.text(1.115, 1.12 if JA else 1.0, t("論文の角エネルギー", "angle energy of\nthe earlier paper"), color=DK)
-    ax.annotate(t("角エネルギーだけ\n0 になる", "only the angle\nenergy reaches 0"), (1, .005), (.87, .2), color=DK, ha="center", arrowprops=dict(arrowstyle="-", color=DK, lw=1)); save(fig, "fig3_speed")
+    ax.annotate(t("角エネルギーだけ\n速さが 0 になる", "only this speed\nreaches 0"), (1, .005), (.87, .2), color=DK, ha="center", arrowprops=dict(arrowstyle="-", color=DK, lw=1)); save(fig, "fig3_speed")
 
 def fig5():
-    mp.mp.dps = 20; w = mp.mpf(4) / 3 / mp.mpf("1.3") ** 3; q2 = lambda L: mp.mpf(4) / 3 / (L * mp.mpf(16) / 15)
-    def H(s, L):                                           # pointed body, outside only
-        f = lambda y: 1 - (s - y) * L / mp.sqrt(((s - y) * L) ** 2 + q2(L) * (1 - y * y) ** 2 + mp.mpf(10) ** -70); return 2 * L * mp.quad(f, [-1, 0, mp.mpf(".9")] + [1 - mp.mpf(10) ** -k for k in range(2, 14)] + [1]) / (s * L)
-    Lt = mp.findroot(lambda L: H(mp.mpf(1) + mp.mpf(10) ** -15, L) - w, (1.5, 1.7)); x = [10. ** -k for k in np.arange(1, 8.01, .5)]
-    def pt(e):
-        s, d, k = 1 + mp.mpf(e), mp.mpf(e) / 100, mp.mpf("1e-4"); L = mp.findroot(lambda L: H(s, L) - w, (Lt * mp.mpf(".99"), Lt * mp.mpf("1.01"))); return float(abs((H(s, L * (1 + k)) - H(s, L * (1 - k))) / (2 * k) / mp.mpf(1.5) / ((H(s + d, L) - H(s - d, L)) / (2 * d))))
-    def el(e):
-        s = 1 + e; g = lambda s, R: pull(s * long(R)[0], long(R), dn(0)); R = brentq(lambda R: g(s, R) - W, 1, 10); d = min(e * .05, 1e-3); hs = (g(s + d, R) - g(s - d, R)) / (2 * d) if e > 1e-4 else -4.
-        return abs((g(s, R * np.exp(1e-4)) - g(s, R * np.exp(-1e-4))) / 2e-4 / hs)
+    x = [10. ** -k for k in np.arange(1, 8.01, .5)]; bodies = (("0.5", BL, t("先が丸い（楕円体）", "round tip (ellipsoid)"), "-"), ("1", PU, t("先端が円すい", "conical tip"), "--"), ("1.5", GN, t("円すいより鋭い", "sharper than a cone"), (0, (6, 2, 1, 2))))
     def an(e):
         s, R, c = 1 + e, aR(1 + e) if e > 1e-4 else 1.6783803310, 1 + max(e, 1e-3 if e <= 1e-4 else e); E2 = -1 / (2 * s * s) + np.log((1 + s) / e) / (2 * s ** 3) + (s * s - 1) / (4 * s * s) / (1 + s) - (1 + s) / (4 * s * s)
         return abs((aD(c, R * np.exp(1e-3)) - aD(c, R * np.exp(-1e-3))) / 2e-3 / ((aD(c + 5e-4, R) - aD(c - 5e-4, R)) / 1e-3 - E2))
-    fig = plt.figure(figsize=(9.6, 4.3)); gs = fig.add_gridspec(2, 2, width_ratios=[.62, 1], wspace=.2, hspace=.1); z = np.linspace(-1, 1, 600)
-    for j, (n, c, nm, L) in enumerate(((0, BL, t("楕円体：先が丸い", "ellipsoid: round tip"), long(2.25949)[0]), (-1, PU, t("紡錘：先がとがる", "spindle: pointed tip"), float(Lt)))):
-        ax = fig.add_subplot(gs[j, 0]); r = np.sqrt(4 / 3 / (L * quad(prof(n), -1, 1)[0]) * prof(n)(z)); ax.fill_between(z * L, -r, r, color=FC)
-        for q in (r, -r): ax.plot(z * L, q, color=GY, lw=1.2)
-        ax.plot([0, 0], [-1.05, 1.05], color=GY, lw=.8, ls=(0, (4, 3))); ax.plot([-L, L], [0, 0], "o", color=c, ms=7, mec="white", zorder=5); ax.set(xlim=(-1.95, 1.95), ylim=(-1.2, 1.2), aspect="equal"); ax.axis("off"); ax.set_title(nm, loc="center", color=c, fontsize=11)
-    ax = fig.add_subplot(gs[:, 1]); ve, vp, va = [el(e) for e in x], [pt(e) for e in x], [an(e) for e in x]; print("ellipsoid", np.round(ve, 4)); print("pointed", np.round(vp, 4)); print("angle", np.round(va, 4))
-    ax.plot(x, ve, color=BL, lw=2.4); ax.plot(x, vp, color=PU, lw=2.4, ls="--"); ax.plot(x, va, color=DK, lw=2, ls=":"); ax.set_xscale("log"); ax.set(xlim=(1e-1, 1e-8), ylim=(0, .9), ylabel=t("外から近づく速さ", "speed, coming from outside"), xlabel=t("表面までの残りの隔たり（右へ行くほど近い）", "remaining distance to the surface (closer to the right)"))
+    fig = plt.figure(figsize=(9.6, 4.9)); gs = fig.add_gridspec(3, 2, width_ratios=[.5, 1], wspace=.2, hspace=.28); z = np.linspace(-1, 1, 1201); V = {}
+    for j, (p, c, nm, ls) in enumerate(bodies):
+        Lt, q, V[p] = speeds(p, x); r = q * (1 - z * z) ** float(p); ax = fig.add_subplot(gs[j, 0]); ax.fill_between(z * Lt, -r, r, color=FC)
+        for u in (r, -r): ax.plot(z * Lt, u, color=GY, lw=1.2)
+        ax.plot([0, 0], [-1.12, 1.12], color=GY, lw=.8, ls=(0, (4, 3))); ax.plot([-Lt, Lt], [0, 0], "o", color=c, ms=6, mec="white", zorder=5); ax.set(xlim=(-1.95, 1.95), ylim=(-1.15, 1.15), aspect="equal"); ax.axis("off"); ax.set_title(nm, loc="center", color=c, fontsize=11, pad=3)
+        print(p, np.round(V[p], 4))
+    ax = fig.add_subplot(gs[:, 1]); va = [an(e) for e in x]; print("angle", np.round(va, 4))
+    for p, c, nm, ls in bodies: ax.plot(x, V[p], color=c, lw=2.4, ls=ls)
+    ax.plot(x, va, color=DK, lw=2, ls=":"); ax.set_xscale("log"); ax.set(xlim=(1e-1, 1e-8), ylim=(0, .9), ylabel=t("外から近づく速さ", "speed, coming from outside"), xlabel=t("表面までの残りの隔たり（右へ行くほど近い）", "remaining distance to the surface (closer to the right)"))
     ax.set_xticks([1e-1, 1e-2, 1e-4, 1e-6, 1e-8]); ax.set_xticklabels(["0.1", "$10^{-2}$", "$10^{-4}$", "$10^{-6}$", "$10^{-8}$"])
-    ax.text(1.2e-8, .2, t("重力、丸い先：0 にならない", "gravity, round tip: not 0"), color=BL, ha="right"); ax.text(1.2e-8, .015, t("重力、とがった先：0 へ", "gravity, pointed tip: towards 0"), color=PU, ha="right"); ax.text(2.5e-3, .5, t("論文の角エネルギー：0 へ", "angle energy (earlier paper): towards 0"), color=DK); save(fig, "fig4_tip")
+    for y, c, m in ((.31, GN, t("重力、円すいより鋭い先：0 にならない", "gravity, sharper than a cone: not 0")), (.19, BL, t("重力、丸い先：0 にならない", "gravity, round tip: not 0")), (.012, PU, t("重力、円すいの先：0 へ", "gravity, conical tip: towards 0"))): ax.text(1.2e-8, y, m, color=c, ha="right")
+    ax.text(2.5e-3, .55, t("論文の角エネルギー：0 へ", "angle energy (earlier paper): towards 0"), color=DK); save(fig, "fig4_tip")
 
 if __name__ == "__main__": fig1(); fig2(); fig3(); fig4(); fig5()
