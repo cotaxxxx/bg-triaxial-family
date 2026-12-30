@@ -2,7 +2,7 @@
 title: "Born on the Surface, Parting Inside and Out"
 subtitle: "What a Stationary Point Does at the Surface Is Decided by How Flat the Surface Is"
 author: "Katsushi Furuta (DAYBREAK) · ORCID 0009-0005-3129-8043"
-date: "Draft 0.6 · 30 December 2026 · unpublished"
+date: "Draft 0.7 · 30 December 2026 · unpublished"
 ---
 
 ## What this paper shows
@@ -11,13 +11,13 @@ Make a ball squarer, little by little. At a certain moment two points are born a
 
 ![](figures/fig1_EN.png){width=88%}
 
-**Figure 1.** The same ball, sharpened towards the left and squared towards the right. Above: sections through the centre, with the stationary points on the axes. Below: their height, with the centre at 0 and the surface at 1. The number p says how flat the tip of the axis is (see the text); the horizontal position is 1 − 1/p. Stationary points are counted only on the half-axis from the centre outward, and the centre is left out. The curves are floating-point computations.
+**Figure 1.** The same ball, sharpened towards the left and squared towards the right. Above: sections through the centre, with the stationary points on the axes. An axis is a line through the middle of a face of the cube; in the octahedron the same line passes through a corner. Below: the distance of the stationary points from the centre, with the surface at 1. The number p says how flat the tip of the axis is: 1 for the octahedron, 2 for the ball and ∞ for the cube; the horizontal position is 1 − 1/p. The values 1.26 and 5.26 belong to this way of changing the shape (Section 5) and are different for others. Stationary points are counted only on the half-axis from the centre outward, and the centre is left out. The curves are floating-point computations.
 
-Look around at the surface of a body from a point, and average how obliquely the line of sight meets the surface: this gives the point a value. Read the value as a height, and there is a landscape both inside and outside the body. A stationary point is a point where the slope is 0.
+Look around at the surface of a body from a point, and average how obliquely the line of sight meets the surface: this gives the point a value. The obliqueness is measured by a logarithm, and when the point is outside the body, faces seen from behind are counted with a minus sign (Section 2). Read the value as the height of land, and there is a landscape both inside and outside the body. A stationary point is a point where the slope is 0.
 
-1. **Squared: born on the surface.** Stationary points appear as a pair; one goes a little way in, the other a little way out. Both stay at a finite place.
+1. **Squared: born on the surface.** Stationary points appear as a pair; one goes a little way in, the other a little way out. Neither goes off to infinity.
 2. **Sharpened: passing through.** In the computation there is one stationary point. It comes from far away, passes through the surface and moves towards the centre, but does not reach it.
-3. **What decides is how flat the surface is.** Suppose that the surface leaves its tangent plane like the p-th power of the distance. From a round point (p = 2) up to just before p = 4, a stationary point passes through as one. If p is larger than 4, a pair is born (or, when the change is run backwards, the two meet and vanish).
+3. **What decides is how flat the surface is.** Suppose that the surface leaves its tangent plane like the p-th power of the distance from the point of contact. Change the shape in such a way that the flatness varies without jumps, and look on the axis, close to the surface. From a round point (p = 2) up to just before p = 4, a stationary point passes through as one. If p is larger than 4, a pair is born (or, when the change is run backwards, the two meet and vanish).
 
 Walk straight out from the centre through the middle of a face (Figure 2). In the ball the value rises all the way. As the ball is made squarer, the slope weakens exactly at the surface and for one moment is flat. Make it squarer still, and that place turns into a descent: a hill is left inside the body, and a valley outside it.
 
@@ -25,13 +25,13 @@ Walk straight out from the centre through the middle of a face (Figure 2). In th
 
 **Figure 2.** The value along the axis through the middle of a face (difference from the centre, floating-point computation). For the ball it rises all the way. At the birth it is flat for a moment at the surface. For the cube there is a descent across the surface, with one hill and one valley.
 
-That a stationary point comes from far away when the ball is sharpened can be read from the slope far away. Sharpen the ball however little, and the slope far away becomes negative; square it however little, and it becomes positive. The ball is exactly at the border. That the curves in Figure 1 are connected from end to end is something seen by computation. What is proved concerns the immediate neighbourhood of the ball, the passage through the surface, and the cube. Section 9 lists what is proved and what is computed.
+That a stationary point comes from far away when the ball is sharpened can be read from the slope far away, taken as positive when the value rises outward. Sharpen the ball however little, and the slope far away becomes negative; square it however little, and it becomes positive. The ball is exactly at the border. That the curves in Figure 1 are connected from end to end is something seen by computation. What is proved concerns the ball and the ball very slightly sharpened, the passage through the surface, and the cube. It is also proved that after the birth of the pair every shape has at least one stationary point inside and at least one outside. Section 9 lists what is proved and what is computed.
 
 ## 1 Introduction
 
 **Question.** What happens when a stationary point arrives at the surface of a body?
 
-The earlier paper [1] showed that when an ellipsoid is flattened, a pair of stationary points comes from outside, through the surface, into the inside. The surface of an ellipsoid is round everywhere. What if a face becomes flatter and flatter? At a truly flat face, like that of a cube, the slope becomes infinite at the surface, and a stationary point cannot even come near the face. Between the round surface, which can be crossed, and the flat face, which cannot be approached, there must be a border.
+The earlier paper [1] showed that when an ellipsoid is flattened, two stationary points on opposite sides of the centre each come from outside, through the surface, into the inside. (In the present paper a "pair" means something else: two points at the same face, one inside and one outside.) The surface of an ellipsoid is round everywhere. What if a face becomes flatter and flatter? At a truly flat face, like that of a cube, the slope becomes infinite at the surface, and a stationary point cannot even come near the face. Between the round surface, which can be crossed, and the flat face, which cannot be approached, there must be a border.
 
 **Answer.** The border is at flatness 4. Beyond it the surface is no longer a way through but a place where stationary points are born.
 
@@ -43,7 +43,7 @@ Let K be a convex body in three dimensions, V its volume, ∂K its surface and n
 
 $$F(q)=\frac{1}{3V}\int_{\partial K}h\,\Bigl(-\log\frac{|h|}{|x-q|}\Bigr)\,dS \tag{1}$$
 
-(where h = 0 the integrand is taken to be 0). Here |h|/|x − q| is |cos θ|, where θ is the angle between the line of sight and the normal, and h dS/3 is the signed volume of the cone with apex at the base point. For ellipsoids, paper [1] showed that when the base point is outside, two conventions fix this way of measuring uniquely among averages of a product of a continuous weight, which depends only on the share of the cone, and a function of the angle alone. Here we use the same way of measuring for convex bodies.
+(where h = 0 the integrand is taken to be 0). Here |h|/|x − q| is |cos θ|, where θ is the angle between the line of sight and the normal, and h dS/3 is the signed volume of the cone with apex at the base point. For ellipsoids, paper [1] showed that when the base point is outside, two conventions fix this way of measuring uniquely among averages of a product of a continuous weight, which depends only on the share of the cone, and a function of the angle alone. One convention is that the signed volumes of the cones always add up to the volume of the body; the other is that an angle seen from behind is read like the same angle seen from the front. Here we use the same way of measuring for convex bodies.
 
 The divergence theorem gives $\int_{\partial K}h\log|x-q|\,dS=3\int_K\log|x-q|\,dx+V$, and $\int_{\partial K}n\,dS=0$. Hence at every q for which log|h| is integrable on ∂K,
 
@@ -67,7 +67,7 @@ $$\begin{aligned}f(e)&=f(0)+C\,e^{2/p}+o(e^{2/p})&&(e\downarrow0),\\ f(e)&=f(0)+
 
 $$C=\frac{\pi m}{3V\sin(2\pi/p)}>0. \tag{4}$$
 
-*Proof.* Near x₀ we have n·n₀ dS = dy, and with G(y) = y·∇g(y) − g(y), h equals G + e times a positive number independent of e. The supporting plane at x₀ touches the body at no other point, so h has a positive lower bound away from x₀. Hence (2) gives
+*Proof.* Near x₀ we have n·n₀ dS = dy, and with G(y) = y·∇g(y) − g(y), h equals G + e times a positive number independent of e. Since K is convex and g(y) > 0 for y ≠ 0, the supporting plane at x₀ touches the body at no other point, so h has a positive lower bound away from x₀. Hence (2) gives
 
 $$3V\,(f(e)-f(0))=\int_{|y|<\delta}\log\Bigl|1+\frac{e}{G(y)}\Bigr|\,dy+O(|e|). \tag{5}$$
 
@@ -75,7 +75,7 @@ Put $y=|e|^{1/p}s$. By (3), $G(y)/|e|\to(p-1)g_p(s)$, so the integral on the rig
 
 $$|e|^{2/p}\Bigl(\int_{\mathbb R^2}\log\Bigl|1\pm\frac{1}{(p-1)g_p(s)}\Bigr|\,ds+o(1)\Bigr)$$
 
-(+ inside, − outside). Inside, the integrand is bounded by a constant times $\log(1+c|s|^{-p})$, so the limit may be taken under the integral. Outside, the logarithm is infinite on the ring where G = |e|. Along a ray, $\partial_rG=r\,\partial_r^2g$, which by $\partial_r^2g_p=p(p-1)g_p/r^2$ and (3) is at least $c\,r^{p-1}$. So after rescaling, the set where |G/|e| − 1| < η has width at most a constant times η, and the integral near the ring is uniformly small. Again the limit may be taken.
+(+ inside, − outside). Inside, the integrand is bounded by a constant times $\log(1+c|s|^{-p})$, so the limit may be taken under the integral. Outside, the logarithm is infinite on the ring where G = |e|. Along a ray, $\partial_rG=r\,\partial_r^2g$, which by $\partial_r^2g_p=p(p-1)g_p/r^2$, by (3) and because $g_p$ has a positive lower bound on the unit circle, is at least $c\,r^{p-1}$. So after rescaling, the set where |G/|e| − 1| < η has width at most a constant times η, and the integral near the ring is uniformly small. Again the limit may be taken.
 
 By homogeneity the area of the region $\{(p-1)g_p<v\}$ is $m v^{\alpha}$ with α = 2/p. The remaining integrals are therefore m times
 
@@ -91,9 +91,9 @@ If condition (3) is weakened to a condition on the values alone (k = 0), the out
 
 Consider a family of convex bodies $K_t$; as t moves, the shape changes. Let every $K_t$ have, about the same axis, either a rotational symmetry of order at least three or two perpendicular planes of reflection. Then on the axis the slope has only the component along the axis. The axis meets the surface at two points. Choose one of them, continuously in t, call it x₀(t), and write a(t) = f(0; t) for the slope there.
 
-**Assumption (H).** The $K_t$ are convex bodies with interior points and move continuously with t (in the Hausdorff distance). The function a(t) is continuous and a(0) = 0. Near t = 0 the point x₀(t) has constant flatness p > 2, and (3) holds uniformly in t. The function $g_p$ moves continuously with t, uniformly on the unit circle. Moreover, for some γ > 0, the Hölder seminorms of order γ of the second derivatives of the rescaled functions $R^{-p}g(R\,\cdot)$ on the ring 1/2 ≤ |s| ≤ 2 are bounded uniformly for small R and for t.
+**Assumption (H).** The $K_t$ are convex bodies with interior points and move continuously with t (in the Hausdorff distance). The function a(t) is continuous and a(0) = 0. Near t = 0 the flatness p(t) of x₀(t) is continuous in t, with p = p(0) > 2, and (3) holds uniformly in t. The function $g_p$ moves continuously with t, uniformly on the unit circle. Moreover, for some γ > 0, the Hölder seminorms of order γ of the second derivatives of the rescaled functions $R^{-p(t)}g(R\,\cdot)$ on the ring 1/2 ≤ |s| ≤ 2 are bounded uniformly for small R and for t.
 
-If the flatness moves continuously with t and the estimates are uniform, the same conclusions hold. The example in Section 5 is of this kind. If (p(t) − p(0)) log|t| → 0, then (7) below also holds, with p the flatness at t = 0.
+The $K_p$ of Section 5 satisfy (H) with t = p − p\*. There the depth of the surface is $g=1-(1-s)^{1/p}$ with $s=|y_1|^p+|y_2|^p$, and $g_p=s/p$. Since g is an analytic function of s, (3) holds uniformly in p; for p near 5 the second derivatives of $|y_i|^p$ are Hölder continuous, with uniform estimates.
 
 **Theorem 2.** Assume (H), and let a(t) change sign at t = 0. There are positive numbers e₀ and t₀ such that for |t| < t₀, at the points x₀(t) − e n₀(t) of the axis with |e| < e₀:
 
@@ -102,15 +102,15 @@ If the flatness moves continuously with t and the estimates are uniform, the sam
 
 Hence, if p > 4 and a goes from positive to negative, a pair of stationary points is **born on the surface** and parts inside and out. If the change runs the other way, the two meet on the surface and vanish.
 
-*Proof.* Differentiate (5) with respect to e: $3V f'(e)$ is the sum of $\int_{|y|<\delta}dy/(G+e)$ (a principal value outside) and a bounded term. Rescale in the same way. By (H) the density of area with respect to G/|e| is uniformly Hölder continuous near the ring G = |e|, so the principal value too converges uniformly, and
+*Proof.* Differentiate (5) with respect to e: $3V f'(e)$ is the sum of $\int_{|y|<\delta}dy/(G+e)$ (a principal value outside) and a term bounded uniformly in t (since $K_t$ moves continuously, the lower bound of h for |y| ≥ δ and the derivative of the second term of (2) are controlled uniformly in t). Rescale in the same way. By (H) the density of area with respect to G/|e| is uniformly Hölder continuous near the ring G = |e|, so the principal value too converges uniformly, and
 
 $$f'(e)=\frac2p\,C_\pm\,|e|^{2/p-1}\,\mathrm{sgn}(e)\,(1+o(1)),\qquad C_+=C,\quad C_-=C\cos\frac{2\pi}{p}$$
 
-holds uniformly in t for p ≠ 4. Since 2/p − 1 < 0, the bounded term does not matter if e₀ is small. Inside, f increases as we leave the surface. Outside, it also increases as we leave the surface if p > 4, and decreases if p < 4. So for p < 4, f is an increasing function of e and has at most one zero. For p > 4, f is smallest at the surface and increases on both sides, so there is one zero on each side if the minimum a is negative, and none if it is positive. The zeros exist because a is small and by the intermediate value theorem. ∎
+holds uniformly in t if p(0) ≠ 4 (here p and C are the values at t). Since 2/p − 1 < 0, the bounded term does not matter if e₀ is small. Inside, f increases as we leave the surface. Outside, it also increases as we leave the surface if p > 4, and decreases if p < 4. So for p < 4, f is an increasing function of e and has at most one zero. For p > 4, f is smallest at the surface and increases on both sides, so there is one zero on each side if the minimum a is negative, and none if it is positive. The zeros exist because a is small and by the intermediate value theorem. ∎
 
 Figure 2 draws this as a hillside. The slope is weakest at the surface; when it turns into a descent there, a hill appears before it and a valley after it. After the birth, the two stationary points lie where rising changes to falling and falling to rising. At the moment of the birth there is no such change, only a single point of the surface where the slope is 0. That one point splits, and a descent opens in between.
 
-**Corollary (just after the birth).** Let p > 4 and a(t) = −a₁t + o(t) with a₁ > 0. For t > 0 the distances of the two stationary points from the surface satisfy
+**Corollary (just after the birth).** Let p > 4, a(t) = −a₁t + o(t) with a₁ > 0, and (p(t) − p(0)) log|t| → 0. For t > 0 the distances of the two stationary points from the surface satisfy
 
 $$d_{\text{in}}\sim\Bigl(\frac{a_1t}{C}\Bigr)^{p/2},\qquad d_{\text{out}}\sim\Bigl(\frac{a_1t}{C\cos(2\pi/p)}\Bigr)^{p/2},\qquad \frac{d_{\text{out}}}{d_{\text{in}}}\to\Bigl(\cos\frac{2\pi}{p}\Bigr)^{-p/2}>1. \tag{7}$$
 
@@ -136,9 +136,9 @@ $$\Phi(p)=\tfrac32E\log\frac{\rho^2+(1+w)^2}{\rho^2+(1-w)^2}-E\log\frac{1+v}{1-v
 
 Under E, $U=(|x|^p+|y|^p)^{2/p}$ is uniformly distributed on [0, 1]. With $S=U^{p/2}$ we have $v=(1-S)^a$, a = 1 − 1/p.
 
-(i) *Φ > 0 for 2 ≤ p ≤ 3.* We can write ρ² = U/N² with $N=(\cos^p\varphi+\sin^p\varphi)^{1/p}$, where φ runs from 0 to π/4 with weight proportional to $N^{-2}$. Using $w\ge\omega:=\sqrt{1-U}$, U + w² ≥ 1, v ≤ w, (1 − v)/S ≥ a, E log(1 + ω) = 1/2 and −E log S = p/2, we get Φ ≥ 5/2 − p/2 + 3E log N + log a. Since E log N decreases with p and $-E\log N\le2^{1/3}\log2/(3\pi)<0.0927$ at p = 3, the right-hand side is larger than 0.028.
+(i) *Φ > 0 for 2 ≤ p ≤ 3.* We can write ρ² = U/N² with $N=(\cos^p\varphi+\sin^p\varphi)^{1/p}$, where φ runs from 0 to π/4 with weight proportional to $N^{-2}$. Using $w\ge\omega:=\sqrt{1-U}$, U + w² ≥ 1, v ≤ w, (1 − v)/S ≥ a, E log(1 + ω) = 1/2 and −E log S = p/2, we get Φ ≥ 5/2 − p/2 + 3E log N + log a. Since E log N decreases with p and $-E\log N\le2^{1/3}\log2/(3\pi)<0.0927$ at p = 3, taking the values at p = 3 for −p/2 and 3E log N and the value −log 2 at p = 2 for log a, we see that the right-hand side is larger than 0.028.
 
-(ii) *Φ′ < 0 for 3 ≤ p ≤ 7.3.* The first term of (8) decreases with ρ, and as p grows the changes of ρ and of the weights of the average act to decrease it. Estimating from above only the remaining changes, those of w and v, we find that Φ′(p) is at most the integral in the single variable U
+(ii) *Φ′ < 0 for 3 ≤ p ≤ 7.3.* The quantity averaged in the first term of (8) decreases when the horizontal distance ρ increases. As the exponent p grows, the changes of ρ and of the weights of the average act to decrease this term, and the change of w acts to increase it. Estimating from above only the remaining changes, those of w and v, we find that Φ′(p) is at most the integral in the single variable U
 $$\Gamma(p)=E\Bigl[\tfrac32\Bigl(\frac{2}{1+w}+\frac{2(1-w)}{U+(1-w)^2}\Bigr)\partial_pw-\frac{2\,\partial_pv}{1-v^2}\Bigr].$$
 We divided [3, 7.3] into intervals of width 1/200 and checked by interval arithmetic, which encloses the rounding errors as well, that Γ < −0.111 on each of them.
 
@@ -150,9 +150,9 @@ By (i)–(iv) there is exactly one zero, and it lies in (5.2, 5.33). ∎
 
 Parts (ii) and (iv) are proofs by computer; the programs are in the records. The checking role wrote them, and the audit role ran them in another environment with the same result.
 
-**What follows.** Table 1 gives the heights of the stationary points after the birth (floating-point computations; two separately written programs agree to all digits shown).
+**What follows.** Table 1 gives the positions of the stationary points after the birth (floating-point computations; ratios and gaps are computed from the values before rounding; two separately written programs agree to all digits shown).
 
-**Table 1.** Heights of the stationary points on the axis through the middle of a face (centre 0, surface 1).
+**Table 1.** Distance from the centre of the stationary points on the axis through the middle of a face (surface = 1).
 
 | p | inner point | outer point | distance ratio (outer ÷ inner) | gap |
 |:---------|:--------|:--------|:-----------------------|:--------|
@@ -165,21 +165,21 @@ Parts (ii) and (iv) are proofs by computer; the programs are in the records. The
 
 At first the outer point is far ahead. As the body becomes squarer the inner point catches up; at about p = 82 the two points are equally far from the surface, and for the cube the inner point is the farther from the surface. The ratio of the distances just after the birth is decided by the flatness of the surface alone; what happens later is decided by the shape of the whole body. In the range computed, the gap only widens.
 
-Figure 3 shows the paths of the two points, with both height and value. The vertical axis is the difference F(ζ) − F(0) from the value at the centre. Within the range of the figure the curve sinks as the body becomes squarer, and near the surface it sinks more outside than inside. That is why the part in between turns into a descent. Once born, the two points first fall straight down together. They leave the surface at the same time, but at first the outer point moves away more, and the inner point catches up later. (Far beyond the range of the figure there are places where the value rises as the body becomes squarer.)
+Figure 3 shows the paths of the two points, with both distance from the centre and value. The vertical axis is the difference F(ζ) − F(0) from the value at the centre. Within the range of the figure the curve sinks as the body becomes squarer, and near the surface it sinks more outside than inside. That is why the part in between turns into a descent. Once born, the two points first fall straight down together. They leave the surface at the same time, but at first the outer point moves away more, and the inner point catches up later. (Far beyond the range of the figure there are places where the value rises as the body becomes squarer.)
 
 ![](figures/fig3_EN.png){width=78%}
 
-**Figure 3.** The triangle joining the birth to the two final places in the cube. The thick lines are the paths along which the two points descend; they are not the sides of the triangle (floating-point computation).
+**Figure 3.** The place of the birth and the two final places in the cube. The thick lines are the paths along which the two points descend. The triangle only joins the three places as a guide to the eye and is not the path (floating-point computation).
 
-Why the triangle has this shape is not known (Section 8).
+Why the two paths bend in this way, and why they end at these two places, is not known (Section 8).
 
 ## 6 Other shapes, other flatness
 
 **Other shapes.** Theorems 1 and 2 are not limited to the cube. Table 2 gives computations in which a ball or a spheroid is changed into a box, a cylinder or a regular tetrahedron. For every shape, if p is smaller than 4 when a stationary point arrives at the surface, it passes through; if p is larger, a pair is born.
 
-**Table 2.** The p at which a stationary point is on the surface, and what happens (floating-point computations). Heights of boxes and cylinders are relative to a width of 1. The final heights take the centre as 0 and the face as 1.
+**Table 2.** The p at which a stationary point is on the surface, and what happens (floating-point computations). Heights of boxes and cylinders are relative to a width of 1. The last column gives, for the final shape (p → ∞), the distances of the inner and the outer stationary point from the centre, with the face at 1.
 
-| final shape | p at the surface | what happens | final (inner / outer) |
+| final shape | p at the surface | what happens | final position (inner / outer) |
 |:----------------------|:------------|:-----------------------|:--------------------|
 | box, height 0.6 | 2.24 | passes through | 0.669 / 1.220 |
 | cylinder, height 0.6 | 2.65 | passes through | 0.779 / 1.164 |
@@ -201,9 +201,9 @@ In every case p equals the flatness of the tip of the axis. The boxes are $|x|^p
 
 **Other flatness.** Here we assume that at the chosen end of the axis the type of flatness and the estimates are kept uniformly in the family, and that a(t) is continuous and changes sign at t = 0. Speeds are relative to the moving surface.
 
-- *1 < p < 2 (a somewhat pointed tip).* In a section through the axis the second derivative blows up like $r^{p-2}$. Here flatness is defined by requiring (3) only for derivatives along each ray from x₀, uniformly in the direction, and requiring that the Hölder seminorms on 1/2 ≤ s ≤ 2 of the second derivatives in s of the rescaled functions $R^{-p}g(Rs\,\omega)$ be bounded uniformly in R and in the direction ω ($K_p$ satisfies this). Then f is differentiable across the surface. If its derivative B is not 0, a stationary point on the axis passes through as one, and if a′(0) ≠ 0 its speed is not 0. The special case B = 0 requires a look at the term $|e|^{2/p}$ and is not treated here.
+- *1 < p < 2 (a somewhat pointed tip).* In a section through the axis the second derivative blows up like $r^{p-2}$. Here flatness is defined by requiring (3) only for derivatives along each ray from x₀, uniformly in the direction, and requiring that the Hölder seminorms on 1/2 ≤ s ≤ 2 of the second derivatives in s of the rescaled functions $R^{-p}g(Rs\,\omega)$ be bounded uniformly in R and in the direction ω ($K_p$ satisfies this). Then f is differentiable across the surface, and its derivative is continuous in (e, t). If its derivative B is not 0, a stationary point on the axis passes through as one, and if a′(0) ≠ 0 its speed is not 0. The special case B = 0 requires a look at the term $|e|^{2/p}$ and is not treated here.
 - *p = 2 (a round point).* Let κ > 0 be the Gaussian curvature. If the surface is a little smoother (for instance, if its second derivatives are Hölder continuous), the derivative of f with respect to e is $\frac{2\pi}{3V\sqrt{\kappa}}\log\frac{1}{|e|}+O(1)$ both inside and outside. A stationary point passes through as one, and if a(t) = O(t), its speed perpendicular to the surface is 0 at the moment of passing. This concerns the direction perpendicular to the surface, on the axis. What was seen on the axes of ellipsoids [1] always happens at a round point. **On an axis of an ellipsoid no stationary points are ever born on the surface, because the surface is round.**
-- *p = 4 (the border).* The leading term outside vanishes, and the next term decides. If g = g₄ + g₆ + … (g₆ homogeneous of degree six, no term of degree five, the rest of higher degree, with estimates for the derivatives as well), a pair is born when $K_4=\frac{5}{108V}\int g_6/g_4^2\,d\omega$ is positive, and a point passes through when it is negative. Both cases occur for actual convex bodies (the construction is in the records).
+- *p = 4 (the border).* The leading term outside vanishes, and the next term decides. If g = g₄ + g₆ + … (g₆ homogeneous of degree six, no term of degree five, the rest of higher degree, with estimates for the derivatives as well), a pair is born when $K_4=\frac{5}{108V}\int_0^{2\pi}g_6/g_4^2\,d\omega$ (an integral over the unit circle) is positive, and a point passes through when it is negative. Both cases occur for actual convex bodies (the construction is in the records).
 - *p = ∞ (a flat face).* For a polyhedron, |∇F| becomes infinite as q approaches any point of the plane that extends a face, not only points of the face itself, and on that plane F is not differentiable. Let q₀ be such a point, x₁ an interior point of K, and w = q₀ − x₁. For every face plane through q₀ we have $n_i\cdot w>0$, so w·∇F → −∞. Hence stationary points cannot cross a face. This is why, in the cube, the inner and the outer point stay away from the surface.
 - *Smooth shapes.* On a surface that can be differentiated any number of times, the flatness in the sense of (3) is an even number. At flatness 4, if there is no term of degree five and K₄ ≠ 0, the sign of K₄ decides, and a pair may be born. The smallest flatness for which Theorem 2 always gives a pair is 6.
 
@@ -213,7 +213,7 @@ For certain polyhedra, the function ½ Σ ℓ log ℓ, built inside the polyhedr
 
 In the same $K_p$, lower p from 2 to 1 (the regular octahedron). This time the stationary point is not born on the surface but comes from far away. The sign of the slope far away tells whether there is a stationary point far away.
 
-**The formula on the axis.** In the notation of Section 5, 3Vf/A at height ζ > 0 is
+**The formula on the axis.** In the notation of Section 5, 3Vf/A at the point (0, 0, ζ) with ζ > 0 is
 
 $$\mathcal G(\zeta;p)=\tfrac32E\log\frac{\rho^2+(\zeta+w)^2}{\rho^2+(\zeta-w)^2}+E\log\Bigl|\frac{1-\zeta v}{1+\zeta v}\Bigr| \tag{9}$$
 
@@ -244,18 +244,18 @@ $$\mathcal G(\zeta;2)=\frac{1}{4\zeta^2}\Bigl\{6\zeta^3-2\zeta-(\zeta^2-1)(3\zet
 
 **Theorem 5.** For the stationary points on the axis with ζ > 0, the following hold.
 
-(a) If p > p\* (including the cube), there is at least one stationary point outside the body, at a finite place. For the cube there is exactly one stationary point inside and exactly one outside.
+(a) If p > p\* (including the cube), there is at least one stationary point inside, and at least one outside at a finite place. For the cube there is exactly one stationary point inside and exactly one outside.
 
 (b) If 1 ≤ p < 2, there is at least one stationary point.
 
-(c) As p tends to 2 from below, the stationary points of (b) go away to infinity. If p is close enough to 2 there is exactly one, and its height is
+(c) As p tends to 2 from below, the stationary points of (b) go away to infinity. If p is close enough to 2 there is exactly one, and its distance from the centre is
 $$\zeta\sim\frac{16}{15\pi^2}\cdot\frac{1}{2-p}. \tag{11}$$
 
 (d) For 1 < p < 2 there is only one p at which the slope at the surface is 0. Call it p₁; then 1.25 < p₁ < 1.262. For 1 < p < p₁ there is at least one stationary point inside, and for p₁ < p < 2 at least one outside. When p passes p₁, a stationary point passes through the surface as one, and **its speed is not 0**.
 
 Numerically, p₁ = 1.2553520171524, and the speed there is dζ/dp = 0.334.
 
-*Proof.* (a) The slope is negative at the surface (Theorem 3; for the cube it tends to −∞ at the surface) and positive far away (Theorem 4), so the intermediate value theorem applies.
+*Proof.* (a) The slope is negative at the surface (Theorem 3; for the cube it tends to −∞ at the surface) and positive far away (Theorem 4), so for the outside the intermediate value theorem applies. For the inside, look at the slope near the centre. There 3Vf is proportional to ζ, with the factor $\int_K|x|^{-2}dx-2\int v\,dx\,dy$. For p ≥ 2, $K_p$ contains the unit ball, so the first term is at least 4π > 12.5; the area of the section is at most 4, so the second is at most 8 in size. Hence the slope is positive near the centre, and it is negative at the surface.
 
 *The inside of the cube.* Let 0 < ζ < 1 and put y = ζ², D = 1 + ρ². Then
 
@@ -265,19 +265,23 @@ The right-hand side decreases with y; it is positive at y = 0, because D < 3, an
 
 *The outside of the cube.* For 1 < ζ ≤ 4/3 put t = ζ − 1. Covering the square by a disc of radius $\sqrt2$ gives $\frac{\partial\mathcal G}{\partial\zeta}\ge\frac{2}{\zeta^2-1}-\frac{3\pi}{4}\,t\log\bigl(1+\frac{2}{t^2}\bigr)>0$. For ζ ≥ 4/3 put x = 1/ζ: the first term of $\mathcal G/x$ is at least 6/(1 + 5x²/3), and the second is at most (4/3) log 7 in size, so $\mathcal G>0$. Hence there is only one zero.
 
-(b) Near the centre the slope is proportional to ζ, and for 3Vf the factor is $\int_K|x|^{-2}dx-2\int v\,dx\,dy$. For 1 ≤ p < 2, $K_p$ contains the ball of radius $1/\sqrt3$, so the first term is at least $4\pi/\sqrt3>7.25$; the area of the section is at most π, so the second is at most 2π < 6.29 in size. Hence the slope is positive near the centre, and it is negative far away (Theorem 4). For p = 1 the slope tends to −∞ as the surface is approached from inside, so there is a stationary point inside.
+(b) The factor near the centre is the same as in (a). For 1 ≤ p < 2, $K_p$ contains the ball of radius $1/\sqrt3$, so the first term is at least $4\pi/\sqrt3>7.25$; the area of the section is at most π, so the second is at most 2π < 6.29 in size. Hence the slope is positive near the centre, and it is negative far away (Theorem 4). For p = 1 the slope tends to −∞ as the surface is approached from inside, so there is a stationary point inside.
 
-(c) For the ball, (10) shows that the slope is positive for all ζ > 0. (For ζ > 1, the derivative of $2x^2\mathcal G$ with respect to x = 1/ζ is $4x[(1+x^2)\,\mathrm{artanh}\,x-x]>0$; for ζ < 1, the first term is larger than 4ζ/(1 + ζ²) and the second is at most 2ζ in size.) On a bounded range everything is continuous in p, including the ratio of the slope to ζ at the centre, so for each fixed M there is no stationary point with 0 < ζ ≤ M once p is close enough to 2 from below. Far away, $\mathcal G=c(p)\zeta^{-p/(p-1)}+e(p)\zeta^{-3}+O(\zeta^{-4})$ holds uniformly in p, and also after differentiation (the estimate of the remainder is in the records), with $c(p)\sim-\frac{\pi^2}{2}(2-p)$ and $e(2)=\frac{8}{15}$. The balance of the two terms gives (11). The sign of the derivative at the balance is determined, so there is only one.
+(c) For the ball, (10) shows that the slope is positive for all ζ > 0. (For ζ > 1, the derivative of $2x^2\mathcal G$ with respect to x = 1/ζ is $4x[(1+x^2)\,\mathrm{artanh}\,x-x]>0$; for ζ < 1, the first term is larger than 4ζ/(1 + ζ²) and the second is at most 2ζ in size.) On a bounded range everything is continuous in p, including the ratio of the slope to ζ at the centre, so for each fixed M there is no stationary point with 0 < ζ ≤ M once p is close enough to 2 from below. Far away, $\mathcal G=c(p)\zeta^{-p/(p-1)}+e(p)\zeta^{-3}+O(\zeta^{-4})$ holds uniformly in p, and also after differentiation (shown below), with $c(p)\sim-\frac{\pi^2}{2}(2-p)$ and $e(2)=\frac{8}{15}$. The balance of the two terms gives (11). The sign of the derivative at the balance is determined, so there is only one.
 
-(d) For the Φ of (8) we showed by hand that Φ < 0 for 1 < p ≤ 1.006, and by interval arithmetic that Φ′ > 0 on [1.006, 1.35] and Φ > 0 on [1.35, 2]. The same interval arithmetic gives Φ(1.25) < −0.003 and Φ(1.262) > 0.008, so there is exactly one zero, and it lies in (1.25, 1.262). This is the checking role's proof; the design role also proved, with different estimates and a different program, that there is only one zero. The statements about inside and outside follow from the intermediate value theorem as in (b). For 1 < p < 2 the derivative of $\mathcal G$ with respect to ζ is continuous in (ζ, p) across the surface (Section 6). Its value at ζ = 1 is at most $3-2E[v/(1-v^2)]$. Let 1.25 ≤ p ≤ 1.262. For S ≤ 1/2 we have $v\ge2^{-a}\ge0.865$, and since 1 − v is a convex function of S, $1-v\le0.269\,S$; hence $2v/(1-v^2)\ge3.44/S$. As $E[1/S\,;\,S\le1/2]\ge1.75$, the derivative is smaller than 3 − 6, hence negative. At p₁ we also have Φ′ > 0, so by the implicit function theorem a single local branch of stationary points crosses the surface, with a speed that is not 0. ∎
+*The remainder.* Put x = 1/ζ and write the density of v as $2b\,\tau^bD(\tau)$ with $D(\tau)=(1-\tau^{1+b})^{2/p-1}$. We may take b close to 1. Split D into 1 and D − 1. For the part 1, extend the integral of J to infinity and subtract the tail. For the part D − 1, add and subtract 2/(3s³) to J(s). This gives
+$$e(p)=-2E[w^3]+\frac{4b}{3(2-b)}-\frac{4b}{3}\int_0^1\tau^{b-3}(D(\tau)-1)\,d\tau,$$
+which is continuous in p and equals 8/15 for b = 1, where D = 1. For τ < 2x put τ = xs; since $|D-1|+|\tau D'|=O(\tau^{1+b})$, the rest is $O(x^{2+2b})$ there. It is $O\bigl(x^5\int_{2x}^{1/2}\tau^{2b-4}d\tau\bigr)$ for 2x ≤ τ ≤ 1/2 and O(x⁵) for τ ≥ 1/2. The same estimates hold after differentiating in x and multiplying by x. As b is close to 1, all of these are bounded by O(x⁴).
+
+(d) Consider the Φ of (8), first for 1 < p ≤ 1.006. Since ρ² + w² ≤ 1, ρ² ≥ U/2 and E[−log U] = 1, the first term is at most (3/2)(log 8 + 1). Since 1 − v ≤ −a log(1 − S) and S ≤ √U, Jensen's inequality shows that the second term is at least −log a − log(3/2) in size. Together, Φ ≤ 5.03 + log(1 − 1/p) < 0. Next, we checked by interval arithmetic that Φ′ > 0 on [1.006, 1.35] and Φ > 0 on [1.35, 2]. The same interval arithmetic gives Φ(1.25) < −0.003 and Φ(1.262) > 0.008, so there is exactly one zero, and it lies in (1.25, 1.262). This is the checking role's proof; the design role also proved, with different estimates and a different program, that there is only one zero. The statements about inside and outside follow from the intermediate value theorem as in (b). For 1 < p < 2 the derivative of $\mathcal G$ with respect to ζ is continuous in (ζ, p) across the surface (Section 6). The derivative of the first term of (9) at ζ = 1 is $3E\bigl[\frac{1+w}{\rho^2+(1+w)^2}-\frac{1-w}{\rho^2+(1-w)^2}\bigr]\le3$, so its value there is at most $3-2E[v/(1-v^2)]$. Let 1.25 ≤ p ≤ 1.262. For S ≤ 1/2 we have $v\ge2^{-a}\ge0.865$, and since 1 − v is a convex function of S, $1-v\le0.269\,S$; hence $2v/(1-v^2)\ge3.44/S$. As $E[1/S\,;\,S\le1/2]\ge1.75$, the derivative is smaller than 3 − 6, hence negative. At p₁ we also have Φ′ > 0, so by the implicit function theorem a single local branch of stationary points crosses the surface, with a speed that is not 0. ∎
 
 \Needspace{9\baselineskip}
 
-**Table 3.** Height of the stationary point on the sharpened side (floating-point computation). The regular octahedron is p = 1.
+**Table 3.** Distance from the centre of the stationary point on the sharpened side (surface = 1, floating-point computation). The regular octahedron is p = 1.
 
 | p | 1 | 1.1 | 1.2 | p₁ | 1.3 | 1.5 | 1.8 | 1.9 | 1.99 |
 |:-------|:------|:------|:------|:----|:------|:------|:------|:------|:-----|
-| height | 0.776 | 0.897 | 0.974 | 1 | 1.015 | 1.102 | 1.458 | 1.999 | 11.79 |
+| distance | 0.776 | 0.897 | 0.974 | 1 | 1.015 | 1.102 | 1.458 | 1.999 | 11.79 |
 
 Together with Theorem 3 this shows that for p > 1, on the chosen half-axis, a stationary point is on the surface at only two values of p, namely p₁ and p\*. At p₁ one point passes through the surface without stopping. That it is connected without a break to the distant point found just below p = 2 is something seen by computation. At p\* two are born on the surface and move apart with a speed that starts from 0.
 
@@ -287,7 +291,7 @@ This paper has dealt with when and where stationary points are born. About their
 
 1. **The way of falling.** Within the range of Figure 3 the curve sinks as the body becomes squarer, and sinks more outside. Can this be proved?
 2. **The shape of the paths.** Just after the birth the sideways movement is like the p/2-th power of t. If the fall in value is proportional to t, the sideways movement is proportional to the p/2-th power of the fall. Are the paths after that similar for boxes, cylinders and the regular tetrahedron?
-3. **Where they end.** What determines the shape of the triangle?
+3. **Where they end.** What determines the positions of the two stationary points of the cube (the two lower points in Figure 3)?
 4. **The number.** Prove that on the whole half-axis from the centre outward there are no stationary points other than the centre and those of Tables 1 and 3 (this is proved for the cube and for p just below 2).
 5. **Other directions.** When and where are stationary points born in the directions of the edges and the corners?
 
@@ -309,9 +313,10 @@ The programs are in the records. Anyone can start from here.
 This research was carried out by one author and several AI systems with separate roles. The author posed the questions, chose the title and decided which results to accept, and is responsible for the content. The question "What happens at the border between inside and outside?" is the author's.
 
 - **Design** (ChatGPT Codex, OpenAI; the model, by the author's setting, is GPT-6.3 Astra): independent derivation of the parts of Theorems 1–5; the decision at the border, flatness 4; the proof that the cube has exactly two stationary points on the half-axis; numerical computation of the outer points.
-- **Checking** (Claude Code, Claude Opus 5.6, Anthropic): independent proofs of the parts of Theorems 1–5; counterexamples when assumptions are missing; the interval arithmetic for Theorem 3 (the proof used in the text); part of the earlier literature.
+- **Checking** (Claude Code, Claude Opus 5.6, Anthropic): independent proofs of the parts of Theorems 1–5; counterexamples when assumptions are missing; the interval arithmetic for Theorems 3 and 5 (the proofs used in the text); part of the earlier literature.
 - **Audit** (Claude, Claude Opus 5.6, Anthropic): first computations and drafts of proofs, figures, computations for boxes, cylinders and the regular tetrahedron, checking of references, drafting of this paper.
 - **Literature** (ChatGPT, OpenAI): search for earlier work.
+- **Outside reader** (Gemini, Google): reading of the Japanese draft 0.6 and a check of its formulas by hand; the interval arithmetic, the floating-point computations, the records and the references were not checked. The text was revised where the reader found the words unclear or the proofs too short. The reader pointed out that, except for the cube, the existence of the inner point after the birth had not been proved; the audit role then added the short proof in Theorem 5 (a).
 
 The design and the checking role first recorded their own answers without opening each other's answers or the audit role's proofs, and compared afterwards (by their own statement). The second task was done after the comparison of the first, in which they had read the audit role's drafts; the audit role's note on the second task was opened only after the answers had been recorded. The audit role's drafts contained errors and gaps: numbers of points were derived from an approximation of values alone, the assumptions for the outer formula were insufficient, and the heights of the outer points were computed too roughly. These were found through the two answers and corrected. The design role's proof of Theorem 3 contained one error of sign, which the audit role found; the text uses the checking role's proof of Theorem 3. The reviews of draft 0.3 contained fifteen points in all marked as "must be corrected", and the text was revised accordingly. The values of p for the tetrahedron were confirmed by both roles with separate programs. The final check of draft 0.5 brought six more such points, on the wording of ranges and similar matters, and the text was revised again.
 
@@ -379,8 +384,8 @@ Katsushi Furuta
 
 球を、少しずつ四角くしていく。ある所まで来ると、六つの面の真ん中に、それぞれ二つの点が、表面のちょうど上で同時に生まれる。一つは少し中へ、一つは少し外へ離れていく。反対に、球をとがらせていくと、計算では、点は一つだけで、はるか遠くから来て、表面を通り抜ける。
 
-1. **四角くすると、表面で生まれる。** 停留点が組で現れ、一つは少し中へ、一つは少し外へ離れる。どちらも有限の所にある。
+1. **四角くすると、表面で生まれる。** 停留点が組で現れ、一つは少し中へ、一つは少し外へ離れる。どちらも、無限の遠くへは行かない。
 2. **とがらせると、通り抜ける。** 計算では、停留点は一つで、遠くから来て表面を通り、中心のほうへ進む。中心には届かない。
-3. **分かれ目は、表面の平らさ。** 表面が接平面から、距離の p 乗で離れるとする。丸い所（p = 2）から p = 4 の手前までは、停留点は一つのまま通り抜ける。p が 4 より大きければ、組で生まれる（逆向きに変えれば、出会って消える）。
+3. **分かれ目は、表面の平らさ。** 表面が接平面から、接点からの距離の p 乗で離れるとする。軸の上の、表面のすぐそばでは、平らさが飛ばずに変わるように形を変えるとき、丸い所（p = 2）から p = 4 の手前までは、停留点は一つのまま通り抜ける。p が 4 より大きければ、組で生まれる（逆向きに変えれば、出会って消える）。
 
 \endgroup

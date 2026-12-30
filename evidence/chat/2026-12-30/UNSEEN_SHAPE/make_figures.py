@@ -15,20 +15,20 @@ def fig1():
     P = [5.3, 5.4, 5.5, 5.75, 6, 6.5, 7, 8, 9, 10, 12, 14, 17, 20, 25, 30, 40, 55, 80, 120, 200, 400, 1000, np.inf]; q = [pair(p) for p in P]; xr = np.r_[X(PS), [1 if np.isinf(p) else X(p) for p in P]]
     f = plt.figure(figsize=(7.2, 6)); ax = f.add_axes([.12, .08, .85, .56]); ax.axhspan(.75, 1, color=GY, lw=0); ax.axhline(1, color="#444444", lw=1.8); ax.plot(X(pl), hl, color=PU, lw=2.6); ax.plot(xr, np.r_[1, [a[1] for a in q]], color=OR, lw=2.6); ax.plot(xr, np.r_[1, [a[0] for a in q]], color=BL, lw=2.6, ls="--")
     ax.plot([X(P1)], [1], "o", color=PU, ms=7); ax.plot([X(PS)], [1], "o", color="k", ms=8, zorder=5); ax.axvline(.5, color="#999999", lw=1, ls=":", ymax=.93)
-    tk = w(["正八面体", "p = 1.26", "球", "p = 5.26", "立方体"], ["octahedron", "p = 1.26", "ball", "p = 5.26", "cube"]); ax.set(xlim=(-.015, 1.015), ylim=(.75, 1.25), ylabel=w("つり合う所の高さ（表面 = 1）", "height of the stationary point (surface = 1)")); ax.set_xticks([0, X(P1), .5, X(PS), 1]); ax.set_xticklabels(tk); ax.set_yticks([.8, .9, 1, 1.1, 1.2])
+    tk = w(["正八面体\np = 1", "p = 1.26", "球\np = 2", "p = 5.26", "立方体\np = ∞"], ["octahedron\np = 1", "p = 1.26", "ball\np = 2", "p = 5.26", "cube\np = ∞"]); ax.set(xlim=(-.015, 1.015), ylim=(.75, 1.25), ylabel=w("停留点の、中心からの距離（表面 = 1）", "distance from the centre (surface = 1)")); ax.set_xticks([0, X(P1), .5, X(PS), 1]); ax.set_xticklabels(tk); ax.set_yticks([.8, .9, 1, 1.1, 1.2])
     ax.text(.03, .765, w("境界内", "inside"), size=S); ax.text(.03, 1.215, w("境界外", "outside"), size=S); ax.text(.365, 1.10, w("遠くから来る", "comes from\nfar away"), color=PU, va="center", size=S, bbox=dict(fc="w", ec="none", pad=1)); ax.annotate(w("一つのまま\n通り抜ける", "passes through\nas one"), (X(P1), 1), (.27, .89), va="center", size=S, arrowprops=line("k", shrinkB=5))
     ax.annotate(w("表面の上で生まれる", "born on the surface"), (X(PS), 1), (.58, 1.15), size=S, arrowprops=line("k", shrinkB=5)); ax.text(.985, 1.08, w("外へ", "out"), color=OR, ha="right", size=S); ax.text(.985, .895, w("中へ", "in"), color=BL, ha="right", size=S); t = np.linspace(0, 2 * np.pi, 721); c, z = np.cos(t), np.sin(t)
     for i, (p, pts) in enumerate(((1., [(hl[0], PU)]), (P1, [(1, PU)]), (2., []), (PS, [(1, "k")]), (1000., [(cu[0], BL), (cu[1], OR)]))):
         s = f.add_axes([.03 + i * .195, .74, .16, .192]); r = (abs(c) ** p + abs(z) ** p) ** (-1 / p); s.fill(r * c, r * z, color=GY); s.plot(r * c, r * z, color="#444444", lw=1.6)
         for v, col in pts: [s.plot(*g, "o", color=col, ms=4.4, mew=0) for g in ((0, v), (0, -v), (v, 0), (-v, 0))]
-        s.set(xlim=(-1.15, 1.15), ylim=(-1.15, 1.15), aspect="equal"); s.axis("off"); f.text(.11 + i * .195, .71, tk[i], ha="center", fontsize=9)
+        s.set(xlim=(-1.15, 1.15), ylim=(-1.15, 1.15), aspect="equal"); s.axis("off"); f.text(.11 + i * .195, .735, tk[i], ha="center", va="top", fontsize=9)
     f.savefig(os.path.join(OUT, "fig1_%s.png" % L)); plt.close(f)
 g, gw = leggauss(12); k = np.geomspace(1e-7, .06, 22); zs = np.unique(np.r_[np.linspace(0, .94, 48), 1 - k, 1, 1 + k, np.linspace(1.06, 1.36, 21), cu])
 def curve(p):
     s = 1 / 6 if np.isinf(p) else 4 * gamma(1 + 1 / p) ** 2 / gamma(1 + 2 / p) / (24 * gamma(1 + 1 / p) ** 3 / gamma(1 + 3 / p)); v = [0.]
     for a, b in zip(zs, zs[1:]): v.append(v[-1] + s * (b - a) / 2 * sum(q * slope(a + (b - a) * (1 + x) / 2, p) for x, q in zip(g, gw)))
     return np.array(v)
-C = {p: curve(p) for p in (2., PS, np.inf)}; XL, YL = w("中心からの高さ（表面 = 1）", "height from the centre (surface = 1)"), w("測った値（中心を 0 とした差）", "value, minus the value at the centre")
+C = {p: curve(p) for p in (2., PS, np.inf)}; XL, YL = w("中心からの距離（表面 = 1）", "distance from the centre (surface = 1)"), w("測った値（中心を 0 とした差）", "value, minus the value at the centre")
 def fig2():
     f = plt.figure(figsize=(7.2, 5)); ax = f.add_axes([.11, .12, .86, .84]); ax.axvspan(.6, 1, color=GY, lw=0); ax.axvline(1, color="#444444", lw=1.8); v = C[np.inf]; m = (zs >= cu[0]) & (zs <= cu[1]); vi, vo = np.interp(cu, zs, v); RD = "#C2185B"
     for p, ls in ((2., ":"), (PS, "--"), (np.inf, "-")): ax.plot(zs, C[p], color="k", lw=2.4 if ls == "-" else 2, ls=ls)
