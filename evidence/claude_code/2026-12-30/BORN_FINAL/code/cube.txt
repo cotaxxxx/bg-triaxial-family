@@ -1,0 +1,4 @@
+inside: identity error 4.4e-16
+R decreasing: True R(0)=0.9185 R(.999)=-0.9993
+outside (1,4/3]: bound min 0.2589, bound<=dG: True
+zeta=4/3: first term/x >= 3.0968, second <= 2.5945
