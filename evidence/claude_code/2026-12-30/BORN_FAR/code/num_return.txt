@@ -1,0 +1,7 @@
+p->2-: z*(2-p) -> 16/(15 pi^2) = 0.10807592921849363
+0.1 quadrature 1.999317  two-term far field 1.851215  c/d(1+d log(c/d)) 1.089153  z*d 0.185121
+0.03 quadrature 4.530163  two-term far field 4.466629  c/d(1+d log(c/d)) 3.741045  z*d 0.133999
+0.01 quadrature 11.787975  two-term far field 11.763711  c/d(1+d log(c/d)) 11.064841  z*d 0.117637
+0.003 quadrature nan  two-term far field 37.095033  c/d(1+d log(c/d)) 36.412678  z*d 0.111285
+0.001 quadrature nan  two-term far field 109.257136  c/d(1+d log(c/d)) 108.582031  z*d 0.109257
+0.0001 quadrature nan  two-term far field 1082.184502  c/d(1+d log(c/d)) 1081.514248  z*d 0.108218

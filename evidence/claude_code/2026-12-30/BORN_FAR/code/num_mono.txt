@@ -1,0 +1,15 @@
+monotonicity on grids: p<2: f/z decreasing on (0,1);  p>=3: z^2 f increasing on (1,60)
+1 max increment of T/z -0.007111962126088223
+1.02 max increment of T/z -0.0068663336898691085
+1.1 max increment of T/z -0.006079111469153631
+1.25 max increment of T/z -0.005091922283129158
+1.4 max increment of T/z -0.0044383435661075055
+1.6 max increment of T/z -0.0038421792630547458
+1.8 max increment of T/z -0.0034300295623062027
+1.95 max increment of T/z -0.0031978263175602706
+3 min increment of z^2 T 0.10079573809346609
+4 min increment of z^2 T 1.0069401651165162
+5.27 min increment of z^2 T 1.37173888618634
+6 min increment of z^2 T 1.5159134497943336
+10 min increment of z^2 T 1.9374556487748684
+30 min increment of z^2 T 2.3450086804471475
