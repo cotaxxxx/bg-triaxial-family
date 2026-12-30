@@ -1,0 +1,3 @@
+76105d804cb8d66747001f53a79fa9fe  en/Research_note_01_gravity_v1_0_EN.pdf
+45531074d659be25bced48cad1125c43  Research_note_01_gravity_v1_0_JA.pdf
+426d19f7799f63306969821c563435b0  Research_note_01_gravity_v1_0_reproduction.zip
