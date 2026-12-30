@@ -20,6 +20,7 @@ None of these has been peer reviewed. / どれも査読を受けていません�
 | **Two More Points Each Time, Still One Island**<br>二つずつ増えても、島は一つ | −log cos θ; every dimension d ≥ 2; by hand / −log cos θ、二次元以上のすべての次元、手の証明 | 2026-12-30 | [10.5281/zenodo.25767533](https://doi.org/10.5281/zenodo.25767533) |
 | **The Way Back to the Ball**<br>球への帰り道 | −log cos θ; the shape itself moves, main theorem for d ≥ 3; by hand / −log cos θ、形のほうが動く、主定理は三次元以上、手の証明 | 2026-12-30 | [10.5281/zenodo.25768527](https://doi.org/10.5281/zenodo.25768527) |
 | **Squeeze It, and They Come In from Outside**<br>潰すと、外から中に入ってくる | −log cos θ extended to the outside; three dimensions by hand; for d ≥ 4 stated without proof / 外へ広げた −log cos θ、三次元は手の証明、四次元以上は証明を載せずに述べる | 2026-12-30 | [10.5281/zenodo.25772763](https://doi.org/10.5281/zenodo.25772763) |
+| **Born on the Surface, Parting Inside and Out**<br>表面で生まれて、中と外に分かれる | Convex bodies other than ellipsoids, on an axis; by hand with interval arithmetic for parts; other curves and shapes computed only / 楕円体でない凸体、軸の上だけ。手の証明と一部に区間計算、ほかの曲線と形は計算だけ | 2026-12-30 | [10.5281/zenodo.25784347](https://doi.org/10.5281/zenodo.25784347) |
 
 **Research note / 研究ノート** (computation, not a proof / 計算によるもので、証明ではない)
 
