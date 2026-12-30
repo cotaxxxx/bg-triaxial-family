@@ -1,0 +1,19 @@
+p=5.4 inside 1.712190e-05 outside 2.038211e-04 ratio 11.9041 ; law at p=5.4 12.1895 ; limit at p* 13.8675
+box c= 1.0 z*F' at z=1e4: 0.6666666622313824  expected 2/3
+box c= 0.5 z*F' at z=1e4: 0.666666660542164  expected 2/3
+finer rule outer: 0.00020382114789504747
+depth outside 0.000197 3Vf/A main -8.037939e-04 independent -8.037939e-04
+depth outside 0.0002038211 3Vf/A main -5.585207e-09 independent -5.585196e-09
+audit log outer heights vs main; independent quad evaluates f at both (zero expected at the true one)
+5.5 audit 1.00061 main 1.00067086 indep f at audit -3.828e-03 at main -2.2e-13
+6 audit 1.00511 main 1.00520091 indep f at audit -2.150e-03 at main 8.1e-14
+8 audit 1.02551 main 1.02373584 indep f at audit 2.551e-02 at main 9.8e-15
+20 audit 1.0524 main 1.05294963 indep f at audit -7.746e-03 at main -3.6e-11
+change of slope outside/inside at distance 1e-4: audit log vs main
+3 -0.469 -0.4764
+3.5 -0.2215 -0.2086
+4 0.0108 0.0085
+4.5 0.1905 0.1792
+5 0.3292 0.3128
+6 0.514 0.5020
+8 0.7056 0.7079

@@ -7,3 +7,4 @@
 - `extra.py` → `extra.txt` 別の座標による検算、平らさが保たれない模型
 - `rigorous.py`, `run_rigorous.sh` → `rigorous.txt` Arb の区間計算（数秒）
 - `nextterm.py` → `nextterm.txt` 次の項の係数（p=6、β=2）
+- `compare.py` → `compare.txt` 監査の担当の下書きにある数の検算（COMPARE.md 用）
