@@ -1,8 +1,10 @@
-# 依頼：研究ノート 01「重力では、境界で止まらない」の独立な計算
+# 依頼：研究ノート 01（重力と自転のつり合い）の独立な計算
 
-- リポジトリ：cotaxxxx/bg-triaxial-family。枝：origin/main から codex/research-note-01-gravity を切る。
-- 置き場所：evidence/codex/2026-12-30/RESEARCH_NOTE_01/
-- 第一段の答えを push するまで、枝 evidence/triaxial-chat を開かない。main、STATE、evidence/triaxial-chat には push しない。chat_checks と、名前に AUDIT が付く文書は開かない。
+同じ文を、設計役（Codex）と確認役（Claude Code）の両方に渡しています。互いの答えを見ずに、別々に進めてください。
+
+- リポジトリ：cotaxxxx/bg-triaxial-family。枝：origin/main から新しく切る。Codex は codex/research-note-01-gravity、Claude Code は claude-code/research-note-01-gravity。
+- 置き場所：evidence/<codex または claude_code>/2026-12-30/RESEARCH_NOTE_01/
+- 第一段の答えを push するまで、枝 evidence/triaxial-chat のほかのファイルを開かない（この依頼文は読んでよい）。もう一方の担当の枝は、最後まで開かない。main、STATE、evidence/triaxial-chat には push しない。chat_checks と、名前に AUDIT が付く文書は開かない。
 - 研究 PC の本走はしない。手元で数分以内の計算だけにする。証明は要らない。コミットの題に、正しい・誤りの判定を書かない。
 
 ## 定義
@@ -22,7 +24,7 @@ ANSWER.md とプログラムを push し、コミット番号を記録する。
 
 ## 第二段：草稿と比べる
   git fetch origin && git show 9b5967c:evidence/chat/2026-12-30/RESEARCH_NOTE_01_GRAVITY/v0_1/Note01_JA.md
-数、式 (1)〜(4)、「三種類」「一様な楕円体は境目」の言い方、限りの書き方、先行研究の書き方を見る。REVIEW.md に「必ず直す」「直すとよい」と、置き換える文を書いて push する。
+数、式 (1)〜(4)、結論の言い方（言い過ぎはないか）、限りの書き方、先行研究の書き方を見る。REVIEW.md に「必ず直す」「直すとよい」と、置き換える文を書いて push する。
 
 ## 報告（日本語で、短く）
 第一段の数の表、草稿との食い違い、「必ず直す」、「直すとよい」、知っている先行研究（題、著者、年、DOI。開いて読んだものと、読んでいないものを分ける）、公開してよいと考えるか、コミット番号、できなかったこと。
